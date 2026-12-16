@@ -36,6 +36,15 @@ python Code/scripts/bench_pipeline.py --experiments E2 E5 E7 --sizes 10
 
 `--warmup-steps` 与 `--steps` 分别覆盖预运行和采样步数。未覆盖目标负载会报错。
 无参数会遍历全部 29 个规模档，含大规模密集堆积，运行时间较长。
+
+正式统计由 `scripts/bench_formal.py` 执行，默认 5 次独立预热重复，记录中位数、P95、
+波动范围与相对 `brute` 宽阶段的加速比；纯运行计时、模块计时、cProfile 与诊断分开执行，
+并输出四张图表（规模-耗时、模块堆叠、TOI 事件-耗时、误差-效率）。
+
+```powershell
+python Code/scripts/bench_formal.py --trials 5 --profile --out results/performance/formal
+```
+
 详见[采样窗口、输出字段与验收记录](../docs/experiments/04_bench_pipeline.md)。
 
 ---
@@ -310,6 +319,7 @@ Code/
 │   ├── bench_massprops.py         质量属性误差研究（N 的影响、修正公式极限）
 │   ├── bench_warm_start.py        暖启动 A/B 对照（开/关 × 迭代次数）
 │   ├── bench_pipeline.py          逐子步分阶段计时与工作量（E1–E7）
+│   ├── bench_formal.py            正式统计、加速比与四类图表
 │   ├── bench_contact_load.py      接触负载基准（原始/独占阶段/cProfile 三遍）
 │   └── sync_docs.py               把能力表 / 基准数字 / 产物大小同步进文档
 └── tests/                        （节选：完整清单见上面的表格）

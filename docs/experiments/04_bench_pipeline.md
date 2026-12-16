@@ -63,4 +63,46 @@ E2 相邻盒子留 0.5 mm 正间隙。E5 默认同步启动，每 20 个球一�
 | 历史基准 | 13 份冻结输入均可重放，快照文件保持原样 |
 | 原始堆积场景 | 576 步、17,321 次探测、13,795 次确认事件，子步末峰值穿透 2.299 mm，终态最大穿透 0.098 mm，与 P2 一致 |
 
-本次检查用于验证采样与计数。完整 29 档的重复计时、分位数与优化对照属于后续实验。
+本次检查用于验证采样与计数。完整 29 档的重复计时、分位数与优化对照见下节。
+
+## 2.3 正式统计与图表
+
+正式实验入口为 [bench_formal.py](../../Code/scripts/bench_formal.py)，依赖 `numpy` 与 `matplotlib`：
+
+```powershell
+python Code/scripts/bench_formal.py --trials 5 --profile `
+  --windows '{"E4":{"warmup_steps":0,"steps":60}}' `
+  --out results/performance/formal
+```
+
+控制变量：每个试次都重新构造同一场景（固定种子 20261216），独立预热，物理步长、
+子步数、迭代次数、TOI、暖启动和碰撞容差均取自场景 JSON，不在实验脚本里覆盖。
+`config_fingerprint` 记录实际生效的 `simulation` 段，试次间必须一致。
+环境（Python、解释器、平台、CPU、Git HEAD）写入 `formal_measurements.json`。
+
+统计与分遍：
+
+- 纯运行计时：无插桩，重复 `--trials` 次（默认 5，脚本拒绝少于 5）；
+  记录中位数、P95、最小/最大、极差与原始样本。
+- 模块计时：只取单独 timing 遍的七个独占耗时，workload 遍只提供计数；两者按子步对齐。
+- `cProfile`：只在 `--profile` 时另起一遍，写 `profiles/*.prof` 与函数摘要，不参与墙钟统计。
+- 诊断遍：另算峰值穿透与终态速度，作为物理误差指标，不参与计时。
+- 加速比：默认以 `broadphase=brute` 为基线，只改宽阶段、物理配置逐字相同；
+  基线末态与优化路径比对后才计入。默认 `N ≤ 50` 才跑基线，更大档位记为 skipped。
+  `ratio = brute 中位数 / spatial_hash 中位数`，大于 1 表示哈希更快。
+
+`--windows` 可按实验覆盖默认窗口。E4 的 TOI 密集堆积代价极高，正式运行把它从
+360 步缩短为 60 步；该窗口仍需通过 `validate_load` 的 TOI 新事件与动态接触检查，
+缩短后的实际步数写在 `steps` 列中，所有 E4 档位保持一致。
+
+产物：
+
+| 文件 | 内容 |
+|---|---|
+| `formal_summary.csv` / `.txt` | 每档的中位数、P95、极差、峰值穿透、TOI 频率、加速比、模块占比 |
+| `formal_measurements.json` | 控制变量、环境、逐试次样本、模块汇总、诊断与 cProfile 摘要 |
+| `per_substep.csv`（来自 `bench_pipeline`） | 逐子步模块耗时与工作量明细 |
+| `01_steps_vs_N.png` | 刚体数量 vs 步耗时（点=中位数，棒=波动范围，虚线=P95） |
+| `02_module_stacked.png` | 各场景七个模块耗时占比堆叠 |
+| `03_toi_vs_cost.png` | 每步 TOI 新事件数 vs 步耗时 |
+| `04_error_vs_efficiency.png` | 峰值穿透 vs 步耗时 |

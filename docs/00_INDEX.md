@@ -27,7 +27,8 @@ docs/
 │   ├── 01_phase0_rendering.md        8 组渲染对比（原 03）
 │   ├── 02_broadphase.md              宽阶段加速比（原 08）
 │   ├── 03_warm_start.md              暖启动 A/B（原 05 §8）
-│   └── 04_bench_pipeline.md          E1–E7 采样窗口与指标验收
+│   ├── 04_bench_pipeline.md          E1–E7 采样窗口与指标验收
+│   └── 05_optimization_plan.md       性能瓶颈、优化方案与消融实验
 └── reviews/
     ├── p0_verification_2026-12-16.md        刚体仿真 P0 修复验收记录
     ├── p1_verification_2026-12-16.md        刚体仿真 P1 修复验收记录
@@ -43,6 +44,7 @@ docs/
 | 写 / 改场景 | `user-guide/02_场景JSON.md` | 能力表生成块（见 §4） |
 | 做性能分析场景 | `Code/scripts/make_bench_scenes.py` | `Code/scenes/bench/manifest.json`（E1–E7 规模档与计数口径） |
 | 拆分子步耗时 | [采样与验收](experiments/04_bench_pipeline.md) | `Code/src/physics/profiler.py`（模块边界与计数口径） |
+| 设计性能优化实验 | [瓶颈、实现与消融方案](experiments/05_optimization_plan.md) | `results/performance/formal/`（2.3 实测基线） |
 | 做资产、导出 | `user-guide/03_资产管道.md` | `Code/src/geom/asset.py` |
 | 理解代码怎么分层 | `design/01_architecture.md` | 各专题篇 |
 | 改碰撞、加几何 | `design/02_collision_pipeline.md`、`design/03_contact_manifold.md` | `Code/src/physics/capabilities.py` |
