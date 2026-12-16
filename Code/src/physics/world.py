@@ -41,6 +41,12 @@ _TOI_NUDGE = 1e-8
 _MIN_TOI_ADVANCE_BUDGET = 64
 
 
+def _snap_integer(value: float) -> float | int:
+    """消除时间换算在整数边界的舍入误差，如 0.29 × 100 略小于 29。"""
+    nearest = round(value)
+    return nearest if abs(value - nearest) <= 4 * math.ulp(value) else value
+
+
 class CollisionStepError(RuntimeError):
     """CCD 预算不足，子步未完成。状态已部分推进，调用者应停止并重新加载场景。"""
 
@@ -467,8 +473,12 @@ class PhysicsWorld:
         ----
         int : 本步内累计求解的接触点数
         """
+        return self._advance_step(self.simulation.physics_dt)
+
+    def _advance_step(self, dt: float) -> int:
+        """完整物理步与 run 末尾不足一步的区间共享子步和外力清理逻辑。"""
         substeps = self.simulation.substeps
-        h = self.simulation.physics_dt / substeps
+        h = dt / substeps
 
         total = 0
         for _ in range(substeps):
@@ -485,21 +495,25 @@ class PhysicsWorld:
         """所有动态物体的动能之和。"""
         return sum(b.kinetic_energy() for b in self.bodies)
 
-    def total_potential_energy(self) -> float:
-        """所有动态物体的重力势能之和（以地面高度为零点）。"""
-        gz = self.simulation.gravity[2]
-        base = self.ground.z if self.ground is not None else 0.0
+    def total_potential_energy(self, reference_position: vec3.Vec3 | None = None) -> float:
+        """均匀重力场中各动态物体的 -m g·(x - x_ref) 之和，单位 J。
+
+        参考点默认取 (0, 0, 地面高度)，无地面时取世界原点。
+        存在水平重力分量时，同一高度的不同位置可有不同势能。
+        """
+        if reference_position is None:
+            reference_position = (0.0, 0.0, self.ground.z if self.ground is not None else 0.0)
         energy = 0.0
         for body in self.bodies:
             if body.is_static:
                 continue
-            # U = -m * g · (x - 地面)，gz 为负时等价于 m·|g|·h
-            energy += -body.mass * gz * (body.position[2] - base)
+            displacement = vec3.sub(body.position, reference_position)
+            energy -= body.mass * vec3.dot(self.simulation.gravity, displacement)
         return energy
 
-    def total_energy(self) -> float:
-        """总机械能 = 动能 + 势能。用于验证"能量不得凭空增加"。"""
-        return self.total_kinetic_energy() + self.total_potential_energy()
+    def total_energy(self, reference_position: vec3.Vec3 | None = None) -> float:
+        """总机械能，势能零点与 total_potential_energy 一致。"""
+        return self.total_kinetic_energy() + self.total_potential_energy(reference_position)
 
     def max_penetration(self) -> float:
         """当前所有接触中最深的穿透深度（米），**取最大**。
@@ -556,8 +570,24 @@ class PhysicsWorld:
         """导出当前所有刚体的位姿，供渲染脚本使用。"""
         return [body.to_pose() for body in self.bodies]
 
+    def _interpolated_snapshot(self, previous, fraction: float) -> list[dict]:
+        """在相邻物理步端点间采样。只生成导出数据，不回写刚体。"""
+        poses = []
+        for body, (position, orientation) in zip(self.bodies, previous):
+            delta = vec3.sub(body.position, position)
+            poses.append({
+                "name": body.name,
+                "position": list(vec3.madd(position, delta, fraction)),
+                "orientation": list(quat.quat_slerp(orientation, body.orientation, fraction)),
+            })
+        return poses
+
     def run(self, duration: float | None = None, fps: int | None = None) -> dict:
         """运行仿真并导出位姿序列。
+
+        第 k 帧对应本次运行起点之后的 k / fps 秒，包含零帧和恰好落在
+        终点的帧。末尾不足一个物理步时按剩余时长完成积分。帧率只影响
+        采样，steps_per_frame 表示名义步数比，允许非整数。
 
         参数
         ----
@@ -573,22 +603,44 @@ class PhysicsWorld:
         total_duration = sim.duration if duration is None else float(duration)
         frame_rate = sim.render_fps if fps is None else int(fps)
 
-        # 每个渲染帧之间要跑多少个物理步
-        steps_per_frame = max(1, int(round(1.0 / (frame_rate * sim.physics_dt))))
-        total_steps = int(round(total_duration / sim.physics_dt))
+        if not math.isfinite(total_duration) or total_duration < 0:
+            raise ValueError("duration 必须是非负有限秒数")
+        if frame_rate <= 0:
+            raise ValueError("fps 必须为正整数")
+        dt = sim.physics_dt
+        steps_per_frame = _snap_integer(1.0 / (frame_rate * dt))
+        step_count = _snap_integer(total_duration / dt)
+        total_steps = math.ceil(step_count)
 
         frames: list[dict] = [
             {"frame": 0, "time": 0.0, "poses": self.snapshot()}
         ]
 
         for step_index in range(1, total_steps + 1):
-            self.step()
-            if step_index % steps_per_frame == 0:
-                frame_index = step_index // steps_per_frame
+            start = (step_index - 1) * dt
+            end = total_duration if step_index == total_steps else step_index * dt
+            # 以帧为单位比较终点，仅当有帧严格落在步内时保留左端位姿。
+            end_frame = _snap_integer(end * frame_rate)
+            previous = []
+            if len(frames) < end_frame:
+                previous = [(b.position, b.orientation) for b in self.bodies]
+
+            if step_index > step_count:
+                self._advance_step(end - start)
+            else:
+                self.step()
+
+            while len(frames) <= end_frame:
+                frame_index = len(frames)
+                target = frame_index / frame_rate
+                if frame_index == end_frame:
+                    poses = self.snapshot()
+                else:
+                    poses = self._interpolated_snapshot(previous, (target - start) / (end - start))
                 frames.append({
                     "frame": frame_index,
-                    "time": step_index * sim.physics_dt,
-                    "poses": self.snapshot(),
+                    "time": target,
+                    "poses": poses,
                 })
 
         return {

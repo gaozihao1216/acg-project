@@ -152,8 +152,10 @@ class RigidBody:
             friction=spec.physics.friction,
             is_static=spec.physics.is_static,
         )
-        body.linear_velocity = tuple(spec.physics.linear_velocity)
-        body.angular_velocity = tuple(spec.physics.angular_velocity)
+        # 静态刚体保持构造时的零速度，确保 TOI 与不推进位姿的积分路径一致。
+        if not body.is_static:
+            body.linear_velocity = tuple(spec.physics.linear_velocity)
+            body.angular_velocity = tuple(spec.physics.angular_velocity)
         return body
 
     # -- 几何辅助 ---------------------------------------------------------

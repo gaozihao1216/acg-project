@@ -434,7 +434,7 @@ def asset_to_object_spec(asset: dict[str, Any]) -> dict[str, Any]:
         },
         "transform": {
             "position": [0.0, 0.0, _clean(engine["ground_z_offset"])],
-            "orientation": [0.0, 0.0, 0.0, 1.0],
+            "orientation": list(quat.quat_identity()),
         },
         "mass": asset["mass_properties"]["mass"],
         # 资产里带了渲染材质，场景就该用它，而不是让每个调用方各写一套颜色。

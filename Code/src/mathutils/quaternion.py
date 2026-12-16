@@ -102,6 +102,24 @@ def quat_dot(a: Quat, b: Quat) -> float:
     return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3])
 
 
+def quat_slerp(a: Quat, b: Quat, t: float) -> tuple[float, float, float, float]:
+    """按最短旋转弧插值，t 在 [0, 1] 内。q 与 -q 表示同一姿态。"""
+    a, b = quat_normalize(a), quat_normalize(b)
+    cosine = quat_dot(a, b)
+    if cosine < 0.0:
+        b = tuple(-value for value in b)
+        cosine = -cosine
+    if cosine > 1.0 - 1e-8:
+        # 几乎重合时避免除以接近零的 sin(theta)，也容纳点积的舍入误差。
+        left, right = 1.0 - t, t
+    else:
+        theta = math.acos(cosine)
+        sine = math.sin(theta)
+        left = math.sin((1.0 - t) * theta) / sine
+        right = math.sin(t * theta) / sine
+    return quat_normalize(tuple(left * x + right * y for x, y in zip(a, b)))
+
+
 # ---------------------------------------------------------------------------
 # 从角度构造旋转
 # ---------------------------------------------------------------------------

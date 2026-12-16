@@ -19,6 +19,7 @@ from .quaternion import (
     quat_multiply,
     quat_normalize,
     quat_rotate_vector,
+    quat_slerp,
     quat_to_matrix,
 )
 
@@ -35,6 +36,7 @@ __all__ = [
     "quat_from_euler_xyz",
     "quat_from_euler_degrees",
     "quat_rotate_vector",
+    "quat_slerp",
     "quat_to_matrix",
     "quat_integrate",
 ]

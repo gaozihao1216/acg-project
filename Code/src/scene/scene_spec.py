@@ -825,10 +825,12 @@ class SceneSpec:
                         "emissive": ob.material.emissive,
                     },
                     "mass": ob.mass,
+                    **({"inertia": list(ob.inertia)} if ob.inertia is not None else {}),
                     "physics": ob.physics.to_dict(),
                 }
                 for ob in self.objects
             ],
+            "simulation": self.simulation.to_dict(),
             "render": {
                 "resolution": list(self.render.resolution),
                 "samples": self.render.samples,

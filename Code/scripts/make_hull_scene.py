@@ -75,7 +75,7 @@ def body(name, points, position, euler_deg, color, mass):
         },
         "transform": {
             "position": list(position),
-            "euler_degrees": list(euler_deg),
+            "orientation_euler_deg": list(euler_deg),
         },
         "mass": mass,
         "material": {"base_color": color, "roughness": 0.45, "metallic": 0.05},
@@ -111,8 +111,8 @@ def build() -> dict:
             "prism", asymmetric_prism(), (0.02, 0.10, 3.10),
             (-15.0, 35.0, -8.0), (0.35, 0.72, 0.40), 3.0,
         ),
-        # 球从侧上方砸下来，验证球-凸包分支
-        sphere("ball", 0.22, (-1.18, 0.34, 1.10), (0.92, 0.84, 0.30), 2.2),
+        # 预留旋转后四面体的角点间隙，避免球在首帧就嵌入。
+        sphere("ball", 0.22, (-1.20, 0.34, 1.10), (0.92, 0.84, 0.30), 2.2),
     ]
 
     return {
@@ -157,7 +157,7 @@ def build() -> dict:
 
 def main() -> int:
     scene = build()
-    with open(SCENE_PATH, "w", encoding="utf-8") as handle:
+    with open(SCENE_PATH, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(scene, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     print(f"已写出 {SCENE_PATH}")

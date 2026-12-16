@@ -32,7 +32,9 @@ import json
 import os
 from typing import Any, Sequence
 
+from ..mathutils.quaternion import quat_identity
 from .asset import asset_to_object_spec, load_asset, relpath, sha256_file
+from .transform import TransformSpec
 
 #: 场景资产 schema 标识
 SCENE_SCHEMA = "scene_asset/1"
@@ -85,7 +87,8 @@ def build_scene_asset(
 
         transform = dict(item.get("transform") or {})
         transform.setdefault("position", [0.0, 0.0, 0.0])
-        transform.setdefault("orientation", [0.0, 0.0, 0.0, 1.0])
+        if "orientation_euler_deg" not in transform and "orientation" not in transform:
+            transform["orientation"] = list(quat_identity())
         entry["transform"] = transform
 
         # 只允许**场景级覆盖**，不允许把物品级数据搬进来
@@ -281,9 +284,8 @@ def scene_asset_to_objects(scene: dict[str, Any], *, clearance: float = 0.02):
         spec["transform"]["position"] = [
             float(position[0]), float(position[1]), float(position[2]) + clearance,
         ]
-        spec["transform"]["orientation"] = list(
-            transform.get("orientation") or [0.0, 0.0, 0.0, 1.0]
-        )
+        # 与场景解析共用 WXYZ 约定。旧文件显式的 [0,0,0,1] 仍是绕 Z 旋转半周。
+        spec["transform"]["orientation"] = list(TransformSpec.from_dict(transform).orientation)
 
         if item.get("material"):
             spec["material"] = item["material"]

@@ -33,10 +33,14 @@ from src.geom.geometry import (
     BoxGeometry,
     CapsuleGeometry,
     CompoundGeometry,
+    ConeGeometry,
     ConvexHullGeometry,
     CylinderGeometry,
+    EllipsoidGeometry,
+    FrustumGeometry,
     GeometrySpec,
     SphereGeometry,
+    SphericalCapGeometry,
 )
 from src.scene.scene_spec import (
     CameraSpec,
@@ -193,6 +197,61 @@ def _create_cylinder(geom: CylinderGeometry) -> bpy.types.Object:
     return obj
 
 
+def _create_tapered(geom: ConeGeometry | FrustumGeometry) -> bpy.types.Object:
+    """Blender 的圆锥原点在高度中点，将顶点平移到物理质心系。"""
+    if isinstance(geom, ConeGeometry):
+        bottom, top = geom.radius, 0.0
+    else:
+        bottom, top = geom.bottom_radius, geom.top_radius
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=CYLINDER_VERTICES, radius1=bottom, radius2=top,
+        depth=geom.height, location=(0.0, 0.0, 0.0),
+    )
+    obj = bpy.context.active_object
+    offset = geom.support((0, 0, -1))[2] + geom.height / 2
+    for vertex in obj.data.vertices:
+        vertex.co.z += offset
+    for face in obj.data.polygons:
+        face.use_smooth = len(face.vertices) <= 4
+    obj.data.update()
+    return obj
+
+
+def _create_spherical_cap(geom: SphericalCapGeometry) -> bpy.types.Object:
+    """从北极到截面采样球面。超过半球时保留赤道环，整球复用 UV 球。"""
+    radius = geom.radius
+    if geom.height >= 2 * radius:
+        return _create_sphere(SphereGeometry(radius))
+
+    pole = geom.support((0, 0, 1))[2]
+    theta = math.acos(1 - geom.height / radius)
+    rings = max(1, math.ceil(SPHERE_RINGS * theta / math.pi))
+    # 固定纬线使跨过赤道的球冠保留最大半径，末环精确落在截面上。
+    angles = [i * math.pi / SPHERE_RINGS for i in range(1, rings)] + [theta]
+
+    n = SPHERE_SEGMENTS
+    vertices = [(0, 0, pole)]
+    faces = []
+    for angle in angles:
+        r = radius * math.sin(angle)
+        z = pole - radius * (1 - math.cos(angle))
+        start = len(vertices)
+        for i in range(n):
+            phi = math.tau * i / n
+            vertices.append((r * math.cos(phi), r * math.sin(phi), z))
+            a, b = start + i, start + (i + 1) % n
+            faces.append((0, a, b) if start == 1 else (a - n, a, b, b - n))
+    faces.append(tuple(reversed(range(len(vertices) - n, len(vertices)))))
+    mesh = bpy.data.meshes.new(geom.type_name)
+    mesh.from_pydata(vertices, [], faces)
+    for face in mesh.polygons:
+        face.use_smooth = face.index < len(faces) - 1
+    mesh.update()
+    obj = bpy.data.objects.new(geom.type_name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
 def _create_capsule(geom: CapsuleGeometry) -> bpy.types.Object:
     """创建胶囊体。
 
@@ -272,6 +331,7 @@ def _create_compound(geom: CompoundGeometry) -> bpy.types.Object:
     """
     vertices: list[tuple[float, float, float]] = []
     faces: list[tuple[int, ...]] = []
+    smooth = []
 
     for part in geom.parts:
         child = _create_mesh(part.geometry)
@@ -284,17 +344,19 @@ def _create_compound(geom: CompoundGeometry) -> bpy.types.Object:
             vertices.append(tuple(offset + rotation @ (vertex.co * scale)))
         for polygon in mesh.polygons:
             faces.append(tuple(base + index for index in polygon.vertices))
+            smooth.append(polygon.use_smooth)
         bpy.data.objects.remove(child, do_unlink=True)
         bpy.data.meshes.remove(mesh)
 
     combined = bpy.data.meshes.new("compound")
     combined.from_pydata(vertices, [], faces)
+    for polygon, use_smooth in zip(combined.polygons, smooth):
+        polygon.use_smooth = use_smooth
     combined.validate()
     combined.update()
 
     obj = bpy.data.objects.new("compound", combined)
     bpy.context.collection.objects.link(obj)
-    _shade_smooth(obj)
     return obj
 
 
@@ -311,6 +373,14 @@ def _create_mesh(geom: GeometrySpec) -> bpy.types.Object:
         return _create_sphere(geom)
     if isinstance(geom, CylinderGeometry):
         return _create_cylinder(geom)
+    if isinstance(geom, (ConeGeometry, FrustumGeometry)):
+        return _create_tapered(geom)
+    if isinstance(geom, EllipsoidGeometry):
+        obj = _create_sphere(SphereGeometry(1.0))
+        obj.scale = geom.radii
+        return obj
+    if isinstance(geom, SphericalCapGeometry):
+        return _create_spherical_cap(geom)
     if isinstance(geom, CapsuleGeometry):
         return _create_capsule(geom)
     if isinstance(geom, ConvexHullGeometry):

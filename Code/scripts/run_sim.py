@@ -42,8 +42,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -175,6 +177,20 @@ def find_blender(explicit: str | None) -> str:
     raise FileNotFoundError("找不到 blender.exe，请用 --blender 指定路径")
 
 
+def _check_render_output(path: Path) -> None:
+    """校验本次渲染的文件存在且具有预期容器头，不执行完整解码。"""
+    if not path.is_file():
+        raise RuntimeError(f"Blender 未生成预期文件 {path.name}")
+    with path.open("rb") as stream:
+        header = stream.read(16)
+    if path.suffix == ".png":
+        valid = header.startswith(b"\x89PNG\r\n\x1a\n")
+    else:
+        valid = header[4:8] == b"ftyp"
+    if len(header) < 16 or not valid:
+        raise RuntimeError(f"Blender 输出为空或格式异常 {path.name}")
+
+
 def render_video(
     blender: str,
     scene_path: str,
@@ -182,24 +198,37 @@ def render_video(
     out_path: str,
     still_frames: list[int] | None,
 ) -> None:
-    """调用 Blender 把位姿序列渲染成视频（或指定帧的静帧）。"""
-    cmd = [
-        blender,
-        "--background",
-        "--factory-startup",
-        "--python", RENDER_SCRIPT,
-        "--",
-        "--scene", os.path.abspath(scene_path),
-        "--poses", os.path.abspath(poses_path),
-        "--out", os.path.abspath(out_path),
-    ]
-    if still_frames:
-        cmd += ["--still-frames", ",".join(str(f) for f in still_frames)]
+    """在独立目录渲染，全部产物通过校验后才替换目标，避免误用旧文件。"""
+    video = Path(out_path).absolute().with_suffix(".mp4")
+    video.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=video.parent, prefix=".render-") as tmp:
+        staged = Path(tmp) / video.name
+        cmd = [
+            blender, "--background", "--factory-startup",
+            "--python-exit-code", "1", "--python", RENDER_SCRIPT,
+            "--",
+            "--scene", os.path.abspath(scene_path),
+            "--poses", os.path.abspath(poses_path),
+            "--out", str(staged),
+        ]
+        if still_frames:
+            indices = list(dict.fromkeys(still_frames))
+            cmd += ["--still-frames", ",".join(map(str, indices))]
+            outputs = [Path("stills") / f"frame_{i:04d}.png" for i in indices]
+        else:
+            outputs = [Path(video.name)]
 
-    print("执行：", " ".join(f'"{c}"' if " " in c else c for c in cmd))
-    completed = subprocess.run(cmd, cwd=PROJECT_ROOT)
-    if completed.returncode != 0:
-        raise RuntimeError(f"Blender 渲染失败，退出码 {completed.returncode}")
+        print("执行：", subprocess.list2cmdline(cmd))
+        completed = subprocess.run(cmd, cwd=PROJECT_ROOT)
+        if completed.returncode != 0:
+            raise RuntimeError(f"Blender 渲染失败，退出码 {completed.returncode}")
+        for relative in outputs:
+            _check_render_output(staged.parent / relative)
+        for relative in outputs:
+            target = video.parent / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (staged.parent / relative).replace(target)
+            print(f"渲染输出 -> {target}")
 
 
 def main() -> int:

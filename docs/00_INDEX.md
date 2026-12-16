@@ -29,6 +29,8 @@ docs/
 │   └── 03_warm_start.md              暖启动 A/B（原 05 §8）
 └── reviews/
     ├── p0_verification_2026-12-16.md        刚体仿真 P0 修复验收记录
+    ├── p1_verification_2026-12-16.md        刚体仿真 P1 修复验收记录
+    ├── p2_verification_2026-12-16.md        刚体仿真 P2 修复验收记录
     └── architecture_review_2026-11-01.md   （原仓库根目录的 ACG 审阅）
 ```
 
@@ -46,6 +48,8 @@ docs/
 | 看"为什么这么定" | `experiments/` 三篇 | `results/` 里的基准存档 |
 | 看别人怎么挑毛病 | `reviews/architecture_review_2026-11-01.md` | 文首的"当前进度状态表" |
 | 查看 P0 修复验收 | [2026-12-16 验收记录](reviews/p0_verification_2026-12-16.md) | 碰撞、堆积与 Blender 测试结果 |
+| 查看 P1 修复验收 | [2026-12-16 验收记录](reviews/p1_verification_2026-12-16.md) | 场景往返、资产朝向与渲染链路 |
+| 查看 P2 修复验收 | [2026-12-16 验收记录](reviews/p2_verification_2026-12-16.md) | 位姿采样、视频时间轴与重力势能 |
 
 ## 2. 每篇一句话
 
