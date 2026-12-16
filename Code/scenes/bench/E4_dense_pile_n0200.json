@@ -1,0 +1,8340 @@
+{
+  "name": "E4_dense_pile_200",
+  "ground": {
+    "enabled": true
+  },
+  "objects": [
+    {
+      "name": "wall_x_neg",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.14,
+          4.24,
+          2.03
+        ]
+      },
+      "transform": {
+        "position": [
+          -2.05,
+          0.0,
+          1.015
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.75,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "wall_x_pos",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.14,
+          4.24,
+          2.03
+        ]
+      },
+      "transform": {
+        "position": [
+          2.05,
+          0.0,
+          1.015
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.75,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "wall_y_neg",
+      "geometry": {
+        "type": "box",
+        "size": [
+          3.96,
+          0.14,
+          2.03
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -2.05,
+          1.015
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.75,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "wall_y_pos",
+      "geometry": {
+        "type": "box",
+        "size": [
+          3.96,
+          0.14,
+          2.03
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          2.05,
+          1.015
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.75,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "pile_0000",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11962605340843814
+      },
+      "transform": {
+        "position": [
+          -1.4650383099830142,
+          -1.462512428982719,
+          0.26908067507951916
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0001",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1314408680525082
+      },
+      "transform": {
+        "position": [
+          -1.04626882889131,
+          -1.479678553084171,
+          0.25936172927498147
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0002",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14467314292238193
+      },
+      "transform": {
+        "position": [
+          -0.6356633640314961,
+          -1.4686250162120371,
+          0.26789382517552107
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0003",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22587773081055215,
+          0.22587773081055215,
+          0.22587773081055215
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.20461319740475029,
+          -1.479851216145204,
+          0.25742840526728505
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0004",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.27888461323710395,
+          0.27888461323710395,
+          0.27888461323710395
+        ]
+      },
+      "transform": {
+        "position": [
+          0.2166976762343835,
+          -1.4638546458826176,
+          0.2637928893233219
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0005",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2941598298614186,
+          0.2941598298614186,
+          0.2941598298614186
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6383495954401937,
+          -1.4690863504983085,
+          0.2652995673395551
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0006",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28241372604734805,
+          0.28241372604734805,
+          0.28241372604734805
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0410161197856318,
+          -1.4753594248984285,
+          0.2514971529270215
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0007",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14001205902399302
+      },
+      "transform": {
+        "position": [
+          1.464934528433578,
+          -1.467878248509065,
+          0.2509755431773995
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0008",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11798299950037669
+      },
+      "transform": {
+        "position": [
+          -1.479352246310641,
+          -1.0407827098843998,
+          0.2688653528879389
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0009",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23407324752130826,
+          0.23407324752130826,
+          0.23407324752130826
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0540583200267437,
+          -1.0449655056140121,
+          0.2620469693391213
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0010",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12334250150685831
+      },
+      "transform": {
+        "position": [
+          -0.6397377244570868,
+          -1.047126058295616,
+          0.2656434530003849
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0011",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23127557252489805,
+          0.23127557252489805,
+          0.23127557252489805
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2145690623259188,
+          -1.0421539077332127,
+          0.26684330108455173
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0012",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2659167222255847,
+          0.2659167222255847,
+          0.2659167222255847
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20798152506610404,
+          -1.0482882279107975,
+          0.2655709049111752
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0013",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1089493522812148
+      },
+      "transform": {
+        "position": [
+          0.6240852954668399,
+          -1.0447907738017739,
+          0.2553337981337141
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0014",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2680286762006706,
+          0.2680286762006706,
+          0.2680286762006706
+        ]
+      },
+      "transform": {
+        "position": [
+          1.05906224214103,
+          -1.055573244106331,
+          0.2544684052045644
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0015",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23184950147546646,
+          0.23184950147546646,
+          0.23184950147546646
+        ]
+      },
+      "transform": {
+        "position": [
+          1.46767588870497,
+          -1.0562391736282617,
+          0.2592496216692091
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0016",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13973975921433154
+      },
+      "transform": {
+        "position": [
+          -1.4719803419015884,
+          -0.6392221436306591,
+          0.2608737808045988
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0017",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26500831020790855,
+          0.26500831020790855,
+          0.26500831020790855
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0538477480700446,
+          -0.6305609765364867,
+          0.26713252452747105
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0018",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14744731866892619
+      },
+      "transform": {
+        "position": [
+          -0.6243302202235351,
+          -0.6218292578792436,
+          0.25800507449537907
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0019",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22795280578084112,
+          0.22795280578084112,
+          0.22795280578084112
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.21464805867179268,
+          -0.6394717204855077,
+          0.2664116826925529
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0020",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2294396343615463,
+          0.2294396343615463,
+          0.2294396343615463
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20723483638264262,
+          -0.623157736609816,
+          0.2692326989457003
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0021",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1020171575510918
+      },
+      "transform": {
+        "position": [
+          0.6281900975166888,
+          -0.637996215027335,
+          0.2551258496407336
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0022",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14592249294002455
+      },
+      "transform": {
+        "position": [
+          1.0479652723114223,
+          -0.6360787588301835,
+          0.2684842819359929
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0023",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14887219636805676
+      },
+      "transform": {
+        "position": [
+          1.47481918945032,
+          -0.6301850225386275,
+          0.26995022614383385
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0024",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10099931013063364
+      },
+      "transform": {
+        "position": [
+          -1.4695786358660845,
+          -0.2010979724556041,
+          0.25263182060835415
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0025",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25328472669050445,
+          0.25328472669050445,
+          0.25328472669050445
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0454571083522552,
+          -0.21200858343795576,
+          0.261202589928753
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0026",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28732334745028865,
+          0.28732334745028865,
+          0.28732334745028865
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6372717508235257,
+          -0.20167463281223919,
+          0.2573372920027009
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0027",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2201527747617772,
+          0.2201527747617772,
+          0.2201527747617772
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.20522844729561196,
+          -0.21153291982306616,
+          0.2603756772540629
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0028",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13458643162867218
+      },
+      "transform": {
+        "position": [
+          0.2120298954221842,
+          -0.20254268361775524,
+          0.25127751512617785
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0029",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10341446477951578
+      },
+      "transform": {
+        "position": [
+          0.6264346925327591,
+          -0.21983697069510846,
+          0.26362314777718876
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0030",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14184413559613684
+      },
+      "transform": {
+        "position": [
+          1.0431766730728167,
+          -0.2154835956454387,
+          0.25080157748353393
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0031",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1274640375237012
+      },
+      "transform": {
+        "position": [
+          1.4724662209474404,
+          -0.20506699806115053,
+          0.25017741356297707
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0032",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1179663558809871
+      },
+      "transform": {
+        "position": [
+          -1.4722567465321221,
+          0.20425247097521498,
+          0.25489137737480694
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0033",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2365430561648027,
+          0.2365430561648027,
+          0.2365430561648027
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0557957416300965,
+          0.21400523498619373,
+          0.2684195475206172
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0034",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11704254601787845
+      },
+      "transform": {
+        "position": [
+          -0.6327879604296056,
+          0.21494910731245076,
+          0.26789826191579214
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0035",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23229406021054172,
+          0.23229406021054172,
+          0.23229406021054172
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.20245564553671477,
+          0.20252616965156425,
+          0.2652978551460111
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0036",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10614566406772379
+      },
+      "transform": {
+        "position": [
+          0.2121356386904955,
+          0.2047172686010558,
+          0.26493225914497354
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0037",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14751939413755838
+      },
+      "transform": {
+        "position": [
+          0.6294630350946571,
+          0.20056662263067976,
+          0.2603930322387188
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0038",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13884660957950465
+      },
+      "transform": {
+        "position": [
+          1.0456754537246418,
+          0.20795925367920903,
+          0.25991271311220665
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0039",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12665196752728922
+      },
+      "transform": {
+        "position": [
+          1.4733873280133205,
+          0.20304243233367789,
+          0.26437700562369876
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0040",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13604565251760292
+      },
+      "transform": {
+        "position": [
+          -1.47165866264082,
+          0.6322433548045359,
+          0.26528982030877624
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0041",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1412018459804257
+      },
+      "transform": {
+        "position": [
+          -1.0467468611113164,
+          0.6366641513563259,
+          0.25786592875713815
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0042",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1181461587942017
+      },
+      "transform": {
+        "position": [
+          -0.6245602243906777,
+          0.6302078041360446,
+          0.2578617540167987
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0043",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1302364556653881
+      },
+      "transform": {
+        "position": [
+          -0.2124258851708685,
+          0.6328646865791223,
+          0.26703461419893315
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0044",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29165204307454223,
+          0.29165204307454223,
+          0.29165204307454223
+        ]
+      },
+      "transform": {
+        "position": [
+          0.21523582115223,
+          0.6216811014362305,
+          0.25368211423116044
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0045",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22686311689639138,
+          0.22686311689639138,
+          0.22686311689639138
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6252263798578973,
+          0.6366326315862552,
+          0.26963637535046775
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0046",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2212609481152289,
+          0.2212609481152289,
+          0.2212609481152289
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0536798437178958,
+          0.6314710645771524,
+          0.26045943559892853
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0047",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2844929289472137,
+          0.2844929289472137,
+          0.2844929289472137
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4725131486687628,
+          0.6330082899757811,
+          0.2526829975764469
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0048",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2429698847494427,
+          0.2429698847494427,
+          0.2429698847494427
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.4683066481070672,
+          1.0556542807698759,
+          0.2542767200554239
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0049",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12070566183338013
+      },
+      "transform": {
+        "position": [
+          -1.0434757974639515,
+          1.040793313372976,
+          0.2667303055610756
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0050",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10421680866577082
+      },
+      "transform": {
+        "position": [
+          -0.6243363759294397,
+          1.0574727496834802,
+          0.25374795413531065
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0051",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26014056319568774,
+          0.26014056319568774,
+          0.26014056319568774
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2064874612712026,
+          1.0507686298568573,
+          0.25536363048118393
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0052",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23982180869990524,
+          0.23982180869990524,
+          0.23982180869990524
+        ]
+      },
+      "transform": {
+        "position": [
+          0.21381477014762137,
+          1.0423645652547464,
+          0.26225914230929454
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0053",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12801078631645144
+      },
+      "transform": {
+        "position": [
+          0.6251859355316366,
+          1.0589756424659489,
+          0.2641990648296633
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0054",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29316912195421085,
+          0.29316912195421085,
+          0.29316912195421085
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0425766937093148,
+          1.056187969179947,
+          0.2689641116604324
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0055",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23777977933879138,
+          0.23777977933879138,
+          0.23777977933879138
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4794961328552325,
+          1.0570065362464074,
+          0.26686495440262764
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0056",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11568618410778558
+      },
+      "transform": {
+        "position": [
+          -1.4618486623634297,
+          1.4682903156250007,
+          0.2613967255051193
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0057",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1013430685412966
+      },
+      "transform": {
+        "position": [
+          -1.0599521542745953,
+          1.4637662658949742,
+          0.2536717489850978
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0058",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10374481728251886
+      },
+      "transform": {
+        "position": [
+          -0.633724648697832,
+          1.471509562426474,
+          0.25653676815953524
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0059",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14137363163846553
+      },
+      "transform": {
+        "position": [
+          -0.20469231936893287,
+          1.4664870534075352,
+          0.25696231628459343
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0060",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11257770271669525
+      },
+      "transform": {
+        "position": [
+          0.20384982225275428,
+          1.4609331674427275,
+          0.25450953763482376
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0061",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23414152829168192,
+          0.23414152829168192,
+          0.23414152829168192
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6376211979045261,
+          1.4651845680748494,
+          0.26535567669906585
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0062",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12145340324617847
+      },
+      "transform": {
+        "position": [
+          1.044783446488266,
+          1.4669846523477963,
+          0.2674158504701905
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0063",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10763381347796244
+      },
+      "transform": {
+        "position": [
+          1.476343278700337,
+          1.4684466560260767,
+          0.26729977643849073
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0064",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1011587811939963
+      },
+      "transform": {
+        "position": [
+          -1.4698777420536904,
+          -1.4652914769023904,
+          0.6828416373361229
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0065",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14884361963106096
+      },
+      "transform": {
+        "position": [
+          -1.0466918857824605,
+          -1.4729737729635946,
+          0.6821618712465358
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0066",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28607434696143474,
+          0.28607434696143474,
+          0.28607434696143474
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6354922436924176,
+          -1.461135167846956,
+          0.6778760723286872
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0067",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25644396996534263,
+          0.25644396996534263,
+          0.25644396996534263
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.21903111287782165,
+          -1.4605529130193913,
+          0.6700582146242745
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0068",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.253236215751218,
+          0.253236215751218,
+          0.253236215751218
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20741275515386498,
+          -1.4657850087043018,
+          0.6735786007172069
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0069",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1312304703364985
+      },
+      "transform": {
+        "position": [
+          0.6273196858383244,
+          -1.4708758907280532,
+          0.6786764404393337
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0070",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11103980021987986
+      },
+      "transform": {
+        "position": [
+          1.050081037447153,
+          -1.479710682396114,
+          0.6713037620262658
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0071",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.255578541933589,
+          0.255578541933589,
+          0.255578541933589
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4607378046048787,
+          -1.4698603269570183,
+          0.6741977371969914
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0072",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10448210305839396
+      },
+      "transform": {
+        "position": [
+          -1.4792550759020417,
+          -1.0474965376800291,
+          0.6774778044901743
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0073",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14383230976452438
+      },
+      "transform": {
+        "position": [
+          -1.0549474648826276,
+          -1.0507500192900734,
+          0.6863039716336896
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0074",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2731668999628018,
+          0.2731668999628018,
+          0.2731668999628018
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6377172129156671,
+          -1.048809060005466,
+          0.6853097845778234
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0075",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11219454372641151
+      },
+      "transform": {
+        "position": [
+          -0.20197689550688053,
+          -1.0581079350941613,
+          0.6869610088237743
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0076",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10567744722206868
+      },
+      "transform": {
+        "position": [
+          0.20207882569378446,
+          -1.0494096213024118,
+          0.670187794515607
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0077",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2911215971368386,
+          0.2911215971368386,
+          0.2911215971368386
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6319261041921859,
+          -1.041859294699468,
+          0.6815890283646917
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0078",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2530715438412449,
+          0.2530715438412449,
+          0.2530715438412449
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0571985860034305,
+          -1.0583784436354515,
+          0.6797811778848628
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0079",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29408007438377215,
+          0.29408007438377215,
+          0.29408007438377215
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4741616517601006,
+          -1.0551113634211788,
+          0.6832329702806307
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0080",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2716843871453867,
+          0.2716843871453867,
+          0.2716843871453867
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.474409500970817,
+          -0.6272495624294816,
+          0.6870241409842993
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0081",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11542824164377667
+      },
+      "transform": {
+        "position": [
+          -1.0544961079738309,
+          -0.6262365075953241,
+          0.675080180603874
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0082",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10856456310180268
+      },
+      "transform": {
+        "position": [
+          -0.6235065015246654,
+          -0.6399405159711734,
+          0.6771161980425947
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0083",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11927802077067409
+      },
+      "transform": {
+        "position": [
+          -0.21075289603768396,
+          -0.6394120461160753,
+          0.6788535977250284
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0084",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23857555823271687,
+          0.23857555823271687,
+          0.23857555823271687
+        ]
+      },
+      "transform": {
+        "position": [
+          0.2076705234675893,
+          -0.6246529683988933,
+          0.6803739270805805
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0085",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.264575406779006,
+          0.264575406779006,
+          0.264575406779006
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6246264855128949,
+          -0.6311737396930638,
+          0.6869586643487089
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0086",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25180921953854357,
+          0.25180921953854357,
+          0.25180921953854357
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0518431826035257,
+          -0.6340185984360509,
+          0.681202169988002
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0087",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1405264729296783
+      },
+      "transform": {
+        "position": [
+          1.4775711724199958,
+          -0.6297691228819838,
+          0.6789557422685708
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0088",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14918177579062997
+      },
+      "transform": {
+        "position": [
+          -1.4611490748520306,
+          -0.21681923520482738,
+          0.6785717365772982
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0089",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2726293902465649,
+          0.2726293902465649,
+          0.2726293902465649
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0449343785918206,
+          -0.20107992109854855,
+          0.6745163398230315
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0090",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13655226395300285
+      },
+      "transform": {
+        "position": [
+          -0.6391362333297098,
+          -0.2027196023703861,
+          0.6748030471774783
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0091",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25446745366071283,
+          0.25446745366071283,
+          0.25446745366071283
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.20970147294094227,
+          -0.2074242649909102,
+          0.6809621719914689
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0092",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1471608942221944
+      },
+      "transform": {
+        "position": [
+          0.21132109875684468,
+          -0.21470748257845926,
+          0.6709002671914137
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0093",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29653836231936137,
+          0.29653836231936137,
+          0.29653836231936137
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6216294203481715,
+          -0.21579801144679164,
+          0.6867721068052083
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0094",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.250623447113023,
+          0.250623447113023,
+          0.250623447113023
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0438807759311381,
+          -0.2083005705780911,
+          0.6704979088208465
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0095",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22739876148406335,
+          0.22739876148406335,
+          0.22739876148406335
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4704527476812308,
+          -0.20651604237797203,
+          0.683594656057899
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0096",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22807244677310887,
+          0.22807244677310887,
+          0.22807244677310887
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.4769793346986817,
+          0.2190161461138972,
+          0.6804541834186221
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0097",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11953942266764467
+      },
+      "transform": {
+        "position": [
+          -1.0416517640338632,
+          0.20771574884369517,
+          0.6829195992407502
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0098",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2545507850772237,
+          0.2545507850772237,
+          0.2545507850772237
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.626796561128532,
+          0.20800818159633558,
+          0.671690809077871
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0099",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2993755240815376,
+          0.2993755240815376,
+          0.2993755240815376
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2107535813404989,
+          0.20885709327324498,
+          0.6848742079784321
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0100",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1387088255332635
+      },
+      "transform": {
+        "position": [
+          0.2093954295609925,
+          0.20557844774819853,
+          0.670964039408114
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0101",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2664377220995142,
+          0.2664377220995142,
+          0.2664377220995142
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6348915576319211,
+          0.20765389656481037,
+          0.6852734546966429
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0102",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26114881877799584,
+          0.26114881877799584,
+          0.26114881877799584
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0542766237758623,
+          0.21713135848974766,
+          0.6768884701633083
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0103",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29131276690213886,
+          0.29131276690213886,
+          0.29131276690213886
+        ]
+      },
+      "transform": {
+        "position": [
+          1.466152918988025,
+          0.20669152635561486,
+          0.688198713760411
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0104",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13744307274206083
+      },
+      "transform": {
+        "position": [
+          -1.4704268947923245,
+          0.625410862182508,
+          0.6851322252836086
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0105",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.23480520572648095,
+          0.23480520572648095,
+          0.23480520572648095
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0477175089462716,
+          0.6263469233619072,
+          0.6879787087102086
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0106",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12361659614099839
+      },
+      "transform": {
+        "position": [
+          -0.6254291303201067,
+          0.6333465605802174,
+          0.6745919632628606
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0107",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.27448726008915547,
+          0.27448726008915547,
+          0.27448726008915547
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.21411780849360323,
+          0.6261886239680633,
+          0.6898614347621734
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0108",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28617124711229536,
+          0.28617124711229536,
+          0.28617124711229536
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20795003376962362,
+          0.6213421801240206,
+          0.6793350503407033
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0109",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2623907801172745,
+          0.2623907801172745,
+          0.2623907801172745
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6221886233548705,
+          0.6271874884667622,
+          0.6881562182890578
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0110",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13737589526666072
+      },
+      "transform": {
+        "position": [
+          1.059738044464083,
+          0.627874331863376,
+          0.6864889865918552
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0111",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2491692574452105,
+          0.2491692574452105,
+          0.2491692574452105
+        ]
+      },
+      "transform": {
+        "position": [
+          1.472763838899841,
+          0.6224933599999442,
+          0.6732373167176137
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0112",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13290774487939225
+      },
+      "transform": {
+        "position": [
+          -1.4604268235242417,
+          1.0539458585259318,
+          0.6874307111834697
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0113",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1417780571336546
+      },
+      "transform": {
+        "position": [
+          -1.0501928296482206,
+          1.0416313083521884,
+          0.6844597893893297
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0114",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1079922492853774
+      },
+      "transform": {
+        "position": [
+          -0.6212981010422294,
+          1.0430002051253027,
+          0.6784998309353871
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0115",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2794048219645592,
+          0.2794048219645592,
+          0.2794048219645592
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.21125823387309375,
+          1.0552940484255595,
+          0.6773681569535102
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0116",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.27159888156304285,
+          0.27159888156304285,
+          0.27159888156304285
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20452148487406568,
+          1.0541812614171944,
+          0.6770586210437161
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0117",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10268659700815436
+      },
+      "transform": {
+        "position": [
+          0.6273193394434629,
+          1.0455121459254728,
+          0.6801757459131501
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0118",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2627950303676047,
+          0.2627950303676047,
+          0.2627950303676047
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0538823068395615,
+          1.0519369820299904,
+          0.6745381236612481
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0119",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2796059585958621,
+          0.2796059585958621,
+          0.2796059585958621
+        ]
+      },
+      "transform": {
+        "position": [
+          1.468568632499537,
+          1.0532961080661447,
+          0.6709759702453099
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0120",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.29150319582288714,
+          0.29150319582288714,
+          0.29150319582288714
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.46457360036278,
+          1.4761482742803382,
+          0.677081822750783
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0121",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25757252893912674,
+          0.25757252893912674,
+          0.25757252893912674
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.0480312065599253,
+          1.468821730068279,
+          0.6728021738407036
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0122",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10129762113824964
+      },
+      "transform": {
+        "position": [
+          -0.6352991829805937,
+          1.4760429666585662,
+          0.6803900541484742
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0123",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11640950085226759
+      },
+      "transform": {
+        "position": [
+          -0.2179486719149299,
+          1.4670432542150245,
+          0.6730816242579812
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0124",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11974790520095951
+      },
+      "transform": {
+        "position": [
+          0.21551872126212093,
+          1.4741423146463453,
+          0.6711206399416187
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0125",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14336099738561328
+      },
+      "transform": {
+        "position": [
+          0.637081845323686,
+          1.465606497552658,
+          0.6731377390736422
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0126",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24908419231735232,
+          0.24908419231735232,
+          0.24908419231735232
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0598510401246357,
+          1.466088876146407,
+          0.6705872741403569
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0127",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.27978790543684295,
+          0.27978790543684295,
+          0.27978790543684295
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4749618221599228,
+          1.4749013833321518,
+          0.6714391040846601
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0128",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13066789940425116
+      },
+      "transform": {
+        "position": [
+          -1.4715889226726109,
+          -1.4613402570947047,
+          1.0993506337841097
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0129",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10738190767762348
+      },
+      "transform": {
+        "position": [
+          -1.041631134779614,
+          -1.4632027467662587,
+          1.104199202140416
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0130",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1492015703052133
+      },
+      "transform": {
+        "position": [
+          -0.6202847927388981,
+          -1.4702728139871497,
+          1.1037888460103944
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0131",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14802162658731288
+      },
+      "transform": {
+        "position": [
+          -0.2060663754197371,
+          -1.4781260743536997,
+          1.1098256643192492
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0132",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10963604373748415
+      },
+      "transform": {
+        "position": [
+          0.20734524384146472,
+          -1.4778312197133108,
+          1.1002565961743065
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0133",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11656156155280738
+      },
+      "transform": {
+        "position": [
+          0.6374972203023916,
+          -1.4727288954606652,
+          1.0938025476929591
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0134",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11006503027988991
+      },
+      "transform": {
+        "position": [
+          1.058891275195857,
+          -1.4701483815593752,
+          1.1031622719919227
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0135",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10254822590047424
+      },
+      "transform": {
+        "position": [
+          1.464016248975965,
+          -1.4728671295856937,
+          1.1055784086706755
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0136",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14620636501442952
+      },
+      "transform": {
+        "position": [
+          -1.4684818049749038,
+          -1.0589161427332345,
+          1.1099689016301768
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0137",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1395796904256596
+      },
+      "transform": {
+        "position": [
+          -1.0549226113681212,
+          -1.052960785626858,
+          1.1052557525953197
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0138",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2986077002818255,
+          0.2986077002818255,
+          0.2986077002818255
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.639530685480509,
+          -1.0401453888139383,
+          1.096196383873848
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0139",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24735140857682286,
+          0.24735140857682286,
+          0.24735140857682286
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2110558184801394,
+          -1.0544586800634148,
+          1.098378163252888
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0140",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12747251038187732
+      },
+      "transform": {
+        "position": [
+          0.2166833278074208,
+          -1.057554453159831,
+          1.1040580928235817
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0141",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14877068805982724
+      },
+      "transform": {
+        "position": [
+          0.6225493327085856,
+          -1.0525360742307985,
+          1.094716777104284
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0142",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10435038943959599
+      },
+      "transform": {
+        "position": [
+          1.0586361646949698,
+          -1.0484779446838204,
+          1.1092207377815766
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0143",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.229082590294635,
+          0.229082590294635,
+          0.229082590294635
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4699573567329631,
+          -1.0492300436620894,
+          1.0926095233111175
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0144",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12541211982706435
+      },
+      "transform": {
+        "position": [
+          -1.4628832939618297,
+          -0.6264223466597839,
+          1.1060951918475712
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0145",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2358337111588389,
+          0.2358337111588389,
+          0.2358337111588389
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.047423999603971,
+          -0.6275579135547797,
+          1.109514681558789
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0146",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11923402955188216
+      },
+      "transform": {
+        "position": [
+          -0.6363705353144381,
+          -0.6397817911719148,
+          1.0915376826148055
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0147",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10332724590171993
+      },
+      "transform": {
+        "position": [
+          -0.20019272342704547,
+          -0.636990324019252,
+          1.0986593313613837
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0148",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2559218234553341,
+          0.2559218234553341,
+          0.2559218234553341
+        ]
+      },
+      "transform": {
+        "position": [
+          0.20971001463741046,
+          -0.6318467831396596,
+          1.1064845187821697
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0149",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12331558303326498
+      },
+      "transform": {
+        "position": [
+          0.6264140738041052,
+          -0.6247747347928331,
+          1.0933991467676587
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0150",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14115114117691677
+      },
+      "transform": {
+        "position": [
+          1.0459466551199965,
+          -0.6345928743079697,
+          1.097074926757666
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0151",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10905103153972642
+      },
+      "transform": {
+        "position": [
+          1.4733530996030486,
+          -0.6352352860614858,
+          1.1062664039027406
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0152",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24972304921556615,
+          0.24972304921556615,
+          0.24972304921556615
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.472169523273691,
+          -0.21982665175322458,
+          1.093723334735325
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0153",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12171557273566558
+      },
+      "transform": {
+        "position": [
+          -1.0431953391793212,
+          -0.21393230752691655,
+          1.1002700998037567
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0154",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22715408466409234,
+          0.22715408466409234,
+          0.22715408466409234
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6262169869205813,
+          -0.20029915507154095,
+          1.1065193231195967
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0155",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22221973716038998,
+          0.22221973716038998,
+          0.22221973716038998
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2008172159487609,
+          -0.2007007139010723,
+          1.104445696216106
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0156",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2594684595161938,
+          0.2594684595161938,
+          0.2594684595161938
+        ]
+      },
+      "transform": {
+        "position": [
+          0.2171092150320371,
+          -0.20471423563689067,
+          1.0986711464759618
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0157",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10634620382816079
+      },
+      "transform": {
+        "position": [
+          0.6248768324736709,
+          -0.20795094770885092,
+          1.0969154225761455
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0158",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.27946536103745145,
+          0.27946536103745145,
+          0.27946536103745145
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0446613355568495,
+          -0.21731760581148574,
+          1.1026395468008645
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0159",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1287606531091221
+      },
+      "transform": {
+        "position": [
+          1.474197783294366,
+          -0.20492816166691677,
+          1.0915209494008327
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0160",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12392369650098256
+      },
+      "transform": {
+        "position": [
+          -1.4772478994610898,
+          0.2191438123369878,
+          1.0925025268342519
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0161",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13615451105843318
+      },
+      "transform": {
+        "position": [
+          -1.04251338255795,
+          0.2153648072021943,
+          1.0976168371448995
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0162",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10740621452902385
+      },
+      "transform": {
+        "position": [
+          -0.6345811616931208,
+          0.20861534741273938,
+          1.1028077703911388
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0163",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24151736121087142,
+          0.24151736121087142,
+          0.24151736121087142
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.2140428910208362,
+          0.2083708917588236,
+          1.093391940973362
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0164",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25574657185495103,
+          0.25574657185495103,
+          0.25574657185495103
+        ]
+      },
+      "transform": {
+        "position": [
+          0.2065526834940586,
+          0.21234700092607736,
+          1.0924338442001023
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0165",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2510838769331688,
+          0.2510838769331688,
+          0.2510838769331688
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6215174645214802,
+          0.20040117563251572,
+          1.0993659859002025
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0166",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13049727626828095
+      },
+      "transform": {
+        "position": [
+          1.0490034651729674,
+          0.20855240714147902,
+          1.098647575612088
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0167",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11203278488528465
+      },
+      "transform": {
+        "position": [
+          1.4697742937931426,
+          0.20245742198003552,
+          1.0924439500630214
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0168",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1204387269595573
+      },
+      "transform": {
+        "position": [
+          -1.4715532309631858,
+          0.6379947545907646,
+          1.0987946225846397
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0169",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13543460576375294
+      },
+      "transform": {
+        "position": [
+          -1.0424020847522384,
+          0.630647055759018,
+          1.0940869381122986
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0170",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2915073042013822,
+          0.2915073042013822,
+          0.2915073042013822
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6267681995921823,
+          0.6399254909552825,
+          1.0909409110389452
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0171",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11286034634633671
+      },
+      "transform": {
+        "position": [
+          -0.20525523084683525,
+          0.6206045453943847,
+          1.091950962356803
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0172",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12479847599892763
+      },
+      "transform": {
+        "position": [
+          0.21560648035663119,
+          0.6243661343957538,
+          1.094835956469017
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0173",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13603544361309927
+      },
+      "transform": {
+        "position": [
+          0.6227221711516054,
+          0.6389096975559122,
+          1.0946416730051018
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0174",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24596000985756264,
+          0.24596000985756264,
+          0.24596000985756264
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0454625714996453,
+          0.6339167073095309,
+          1.1064213684576802
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0175",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2529062178822654,
+          0.2529062178822654,
+          0.2529062178822654
+        ]
+      },
+      "transform": {
+        "position": [
+          1.469351498177004,
+          0.6346264248359574,
+          1.1049288195261484
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0176",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13143342659434976
+      },
+      "transform": {
+        "position": [
+          -1.476733739010427,
+          1.0418284076990276,
+          1.0919066909798127
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0177",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10666078515766161
+      },
+      "transform": {
+        "position": [
+          -1.0429915299023056,
+          1.0576206076993326,
+          1.1014570642236
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0178",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10024747763216271
+      },
+      "transform": {
+        "position": [
+          -0.6288480385775139,
+          1.0483612604819665,
+          1.0931638668476458
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0179",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11306196820305191
+      },
+      "transform": {
+        "position": [
+          -0.21379671155786006,
+          1.0456840443482502,
+          1.0959880278232628
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0180",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.14726257284085764
+      },
+      "transform": {
+        "position": [
+          0.21295051938979812,
+          1.0524728366206482,
+          1.1027343235939575
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0181",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28750013316247547,
+          0.28750013316247547,
+          0.28750013316247547
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6293077716944493,
+          1.046393816951751,
+          1.1092009777918996
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0182",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11813927336700215
+      },
+      "transform": {
+        "position": [
+          1.0423859488537544,
+          1.0530468126949828,
+          1.106307506778562
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0183",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11540449077622954
+      },
+      "transform": {
+        "position": [
+          1.4714844348013294,
+          1.0401299663176207,
+          1.1088895142971784
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0184",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12881344937247638
+      },
+      "transform": {
+        "position": [
+          -1.470978691286735,
+          1.468905050503973,
+          1.1053305779271965
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0185",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12008229403895507
+      },
+      "transform": {
+        "position": [
+          -1.0550787633403096,
+          1.4623382006641052,
+          1.1012498825100996
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0186",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10866082142337191
+      },
+      "transform": {
+        "position": [
+          -0.6271025517336379,
+          1.4701402296541255,
+          1.0981458547972993
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0187",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10240246233807766
+      },
+      "transform": {
+        "position": [
+          -0.2123822653226007,
+          1.4710286205555356,
+          1.1026990343566263
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0188",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10465356920977552
+      },
+      "transform": {
+        "position": [
+          0.20871618939362177,
+          1.470040778910887,
+          1.1090686213156646
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0189",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.13960517346786294
+      },
+      "transform": {
+        "position": [
+          0.6303018252403292,
+          1.4636761296379155,
+          1.10720321191833
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0190",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11540014612086226
+      },
+      "transform": {
+        "position": [
+          1.0597309214794812,
+          1.4757456237757718,
+          1.1074120704404204
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0191",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.11811713721524177
+      },
+      "transform": {
+        "position": [
+          1.4740141303372218,
+          1.4600033586616388,
+          1.0987070598205058
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0192",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12173903492121241
+      },
+      "transform": {
+        "position": [
+          -1.475887970703593,
+          -1.4645550884788587,
+          1.5282025312174894
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0193",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10423791600578042
+      },
+      "transform": {
+        "position": [
+          -1.0541200896740495,
+          -1.4753492985214438,
+          1.519755181037596
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0194",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.28848160351503505,
+          0.28848160351503505,
+          0.28848160351503505
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.6241668863898785,
+          -1.472006315792286,
+          1.5172482142321453
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0195",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1419346091991033
+      },
+      "transform": {
+        "position": [
+          -0.21749366376394613,
+          -1.4789119337751506,
+          1.5156757897586193
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0196",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.10664154400082695
+      },
+      "transform": {
+        "position": [
+          0.21150927773159936,
+          -1.4623605170063,
+          1.5240340009775242
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0197",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.2290107194803607,
+          0.2290107194803607,
+          0.2290107194803607
+        ]
+      },
+      "transform": {
+        "position": [
+          0.6235202617545496,
+          -1.4705987958119522,
+          1.5157166418070356
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0198",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24740406154806152,
+          0.24740406154806152,
+          0.24740406154806152
+        ]
+      },
+      "transform": {
+        "position": [
+          1.0400731313612634,
+          -1.4683161996424035,
+          1.5176488653579712
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    },
+    {
+      "name": "pile_0199",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.1476529802767243
+      },
+      "transform": {
+        "position": [
+          1.4608350712688185,
+          -1.475653519808789,
+          1.51199441805586
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.12,
+        "friction": 0.65
+      },
+      "mass": 2.0
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "physics_dt": 0.004166666666666667,
+    "substeps": 3,
+    "iterations": 8,
+    "baumgarte": 0.25,
+    "slop": 0.002,
+    "restitution_threshold": 0.6,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "ground_z": 0.0,
+    "ground_friction": 0.72,
+    "ground_restitution": 0.05,
+    "linear_damping": 0.05,
+    "angular_damping": 1.0,
+    "use_toi_splitting": true,
+    "warm_start": true,
+    "broadphase": "spatial_hash",
+    "render_fps": 24,
+    "duration": 1.5
+  }
+}

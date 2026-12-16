@@ -1,0 +1,2726 @@
+{
+  "name": "E6_mixed_geometry_60",
+  "ground": {
+    "enabled": true
+  },
+  "objects": [
+    {
+      "name": "mixed_0000",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0001",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.34874291623145787,
+          0.488240082724041,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0002",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.23635157914750057,
+          0.5514870180108348,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0003",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0848528137423857,
+          0.5939696961966999,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0004",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          0.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.0848528137423857,
+          0.5939696961966999,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0005",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          1.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.23635157914750057,
+          0.5514870180108348,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0006",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          2.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.34874291623145787,
+          0.488240082724041,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0007",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          3.5,
+          -3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0008",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.488240082724041,
+          0.34874291623145787,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0009",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0010",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.3086974532565159,
+          0.5144957554275265,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0011",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.11766968108291043,
+          0.5883484054145521,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0012",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          0.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.11766968108291043,
+          0.5883484054145521,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0013",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          1.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.3086974532565159,
+          0.5144957554275265,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0014",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          2.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0015",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          3.5,
+          -2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.488240082724041,
+          0.34874291623145787,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0016",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5514870180108348,
+          0.23635157914750057,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0017",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5144957554275265,
+          0.3086974532565159,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0018",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0019",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.18973665961010275,
+          0.5692099788303082,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0020",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          0.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.18973665961010275,
+          0.5692099788303082,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0021",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          1.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.4242640687119285,
+          0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0022",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          2.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5144957554275265,
+          0.3086974532565159,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0023",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          3.5,
+          -1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5514870180108348,
+          0.23635157914750057,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0024",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5939696961966999,
+          0.0848528137423857,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0025",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5883484054145521,
+          0.11766968108291043,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0026",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5692099788303082,
+          0.18973665961010275,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0027",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.42426406871192845,
+          0.42426406871192845,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0028",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          0.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.42426406871192845,
+          0.42426406871192845,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0029",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          1.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5692099788303082,
+          0.18973665961010275,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0030",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          2.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5883484054145521,
+          0.11766968108291043,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0031",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          3.5,
+          -0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5939696961966999,
+          0.0848528137423857,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0032",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5939696961966999,
+          -0.0848528137423857,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0033",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5883484054145521,
+          -0.11766968108291043,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0034",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5692099788303082,
+          -0.18973665961010275,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0035",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.42426406871192845,
+          -0.42426406871192845,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0036",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          0.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.42426406871192845,
+          -0.42426406871192845,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0037",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          1.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5692099788303082,
+          -0.18973665961010275,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0038",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          2.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5883484054145521,
+          -0.11766968108291043,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0039",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          3.5,
+          0.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5939696961966999,
+          -0.0848528137423857,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0040",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5514870180108348,
+          -0.23635157914750057,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0041",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.5144957554275265,
+          -0.3086974532565159,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0042",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          -0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0043",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.18973665961010275,
+          -0.5692099788303082,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0044",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          0.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.18973665961010275,
+          -0.5692099788303082,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0045",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          1.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.4242640687119285,
+          -0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0046",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          2.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5144957554275265,
+          -0.3086974532565159,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0047",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          3.5,
+          1.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.5514870180108348,
+          -0.23635157914750057,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0048",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.488240082724041,
+          -0.34874291623145787,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0049",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          -0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0050",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.22
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.3086974532565159,
+          -0.5144957554275265,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0051",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.11766968108291043,
+          -0.5883484054145521,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0052",
+      "geometry": {
+        "type": "cylinder",
+        "radius": 0.22,
+        "height": 0.4
+      },
+      "transform": {
+        "position": [
+          0.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.11766968108291043,
+          -0.5883484054145521,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0053",
+      "geometry": {
+        "type": "capsule",
+        "radius": 0.16,
+        "height": 0.3
+      },
+      "transform": {
+        "position": [
+          1.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.3086974532565159,
+          -0.5144957554275265,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0054",
+      "geometry": {
+        "type": "cone",
+        "radius": 0.25,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          2.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.4242640687119285,
+          -0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0055",
+      "geometry": {
+        "type": "frustum",
+        "bottom_radius": 0.25,
+        "top_radius": 0.12,
+        "height": 0.45
+      },
+      "transform": {
+        "position": [
+          3.5,
+          2.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          -0.488240082724041,
+          -0.34874291623145787,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0056",
+      "geometry": {
+        "type": "ellipsoid",
+        "radii": [
+          0.28,
+          0.2,
+          0.18
+        ]
+      },
+      "transform": {
+        "position": [
+          -3.5,
+          3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.4242640687119285,
+          -0.4242640687119285,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0057",
+      "geometry": {
+        "type": "spherical_cap",
+        "radius": 0.28,
+        "height": 0.16
+      },
+      "transform": {
+        "position": [
+          -2.5,
+          3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.34874291623145787,
+          -0.488240082724041,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0058",
+      "geometry": {
+        "type": "hull",
+        "points": [
+          [
+            0.3,
+            0.3,
+            0.3
+          ],
+          [
+            0.3,
+            -0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            0.3,
+            -0.3
+          ],
+          [
+            -0.3,
+            -0.3,
+            0.3
+          ]
+        ]
+      },
+      "transform": {
+        "position": [
+          -1.5,
+          3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.23635157914750057,
+          -0.5514870180108348,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "mixed_0059",
+      "geometry": {
+        "type": "compound",
+        "overlap": "disjoint",
+        "parts": [
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              -0.25,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "sphere",
+              "radius": 0.14
+            },
+            "position": [
+              0.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          3.5,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0848528137423857,
+          -0.5939696961966999,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.25,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "physics_dt": 0.004166666666666667,
+    "substeps": 3,
+    "iterations": 8,
+    "baumgarte": 0.25,
+    "slop": 0.002,
+    "restitution_threshold": 0.6,
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ground_z": -5.0,
+    "ground_friction": 0.6,
+    "ground_restitution": 0.05,
+    "linear_damping": 0.05,
+    "angular_damping": 1.0,
+    "use_toi_splitting": true,
+    "warm_start": true,
+    "broadphase": "spatial_hash",
+    "render_fps": 24,
+    "duration": 1.2
+  }
+}

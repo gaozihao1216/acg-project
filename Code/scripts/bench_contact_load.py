@@ -34,6 +34,7 @@ from src.physics.body import RigidBody
 from src.physics.broadphase import SpatialHashBroadphase, BruteForceBroadphase
 from src.physics.contact_cache import ContactManager
 from src.physics.narrowphase import GroundPlane
+from src.physics.profiler import StepProfiler
 from src.physics.solver import SequentialImpulseSolver
 from src.physics.world import PhysicsWorld
 from src.scene.scene_spec import SimulationSpec, load_scene
@@ -176,7 +177,8 @@ def profile_world(base, steps, directory, key):
     return dict(wall_seconds=elapsed, steps=steps, functions=entries), state_hash(world)
 
 
-def measure(case, count, trials, directory, profile, inputs=None, write_inputs=False):
+def measure(case, count, trials, directory, profile, inputs=None, write_inputs=False,
+            stage_profile=False):
     key = f"{case}_{count}"
     start = time.perf_counter()
     snapshot = None if inputs is None else inputs / f"{key}.pickle"
@@ -242,6 +244,16 @@ def measure(case, count, trials, directory, profile, inputs=None, write_inputs=F
         result["profile"], profile_hash = profile_world(base, steps, directory, key)
         if profile_hash != trial_hashes[0]:
             raise AssertionError(f"{key}: cProfile changed physics")
+    if stage_profile:
+        # 与 Stage 独占计时不同的第二套口径：逐子步记录七个模块与工作量。
+        profiled = copy.deepcopy(base)
+        with StepProfiler(profiled) as collector:
+            for _ in range(steps):
+                profiled.step()
+        if state_hash(profiled) != trial_hashes[0]:
+            raise AssertionError(f"{key}: stage profiling changed physics")
+        result["stage_profile"] = collector.summary()
+        collector.to_csv(directory / f"{key}.per_substep.csv")
     return result
 
 
@@ -293,6 +305,8 @@ def main():
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--profile-size", type=int, default=125)
     parser.add_argument("--include-curved", action="store_true")
+    parser.add_argument("--stage-profile", action="store_true",
+                        help="额外逐子步记录七个模块的独占耗时与工作量")
     parser.add_argument("--out", default="results/performance/2026-11-27")
     parser.add_argument("--inputs", help="Frozen baseline-world directory for cross-version comparisons")
     parser.add_argument("--write-inputs", action="store_true", help="Create immutable baseline input snapshots")
@@ -314,7 +328,7 @@ def main():
         schedule.append(("curved_demo", 5))
     for case, count in schedule:
         result = measure(case, count, args.trials, directory, count == args.profile_size or case == "curved_demo",
-                         inputs, args.write_inputs)
+                         inputs, args.write_inputs, args.stage_profile)
         payload["results"].append(result)
         write_outputs(directory, payload)
         print(f"{case} N={result['bodies']} median={result['median_step_ms']:.3f}ms "

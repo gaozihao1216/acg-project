@@ -1,0 +1,432 @@
+{
+  "name": "E7_islands_10",
+  "ground": {
+    "enabled": true
+  },
+  "objects": [
+    {
+      "name": "island_000_tray",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.2,
+          1.2,
+          0.2
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.7,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "island_000_ball_0",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          -0.25,
+          -0.25,
+          1.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_000_ball_1",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          0.25,
+          -0.25,
+          1.25
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_000_ball_2",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          -0.25,
+          0.25,
+          1.5
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_000_ball_3",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          0.25,
+          0.25,
+          1.75
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_001_tray",
+      "geometry": {
+        "type": "box",
+        "size": [
+          1.2,
+          1.2,
+          0.2
+        ]
+      },
+      "transform": {
+        "position": [
+          4.0,
+          0.0,
+          0.1
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.7,
+        "static": true
+      },
+      "mass": 500.0
+    },
+    {
+      "name": "island_001_ball_0",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          3.75,
+          -0.25,
+          1.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_001_ball_1",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          4.25,
+          -0.25,
+          1.25
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_001_ball_2",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          3.75,
+          0.25,
+          1.5
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "island_001_ball_3",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "transform": {
+        "position": [
+          4.25,
+          0.25,
+          1.75
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.1,
+        "friction": 0.6
+      },
+      "mass": 1.0
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "physics_dt": 0.004166666666666667,
+    "substeps": 3,
+    "iterations": 8,
+    "baumgarte": 0.25,
+    "slop": 0.002,
+    "restitution_threshold": 0.6,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "ground_z": 0.0,
+    "ground_friction": 0.6,
+    "ground_restitution": 0.05,
+    "linear_damping": 0.05,
+    "angular_damping": 1.0,
+    "use_toi_splitting": false,
+    "warm_start": true,
+    "broadphase": "spatial_hash",
+    "render_fps": 24,
+    "duration": 0.8
+  }
+}

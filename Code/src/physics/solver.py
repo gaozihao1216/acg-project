@@ -477,6 +477,9 @@ class SequentialImpulseSolver:
             hits += 1
             entry.warm_epoch = self.contacts.epoch
 
+        if self.contacts.stats is not None:
+            self.contacts.stats["warm_candidates"] += len(constraints)
+            self.contacts.stats["warm_hits"] += hits
         return hits
 
     def _store_impulses(self, constraints: list[_Constraint]) -> None:

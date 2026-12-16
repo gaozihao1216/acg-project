@@ -1,0 +1,4332 @@
+{
+  "name": "E2_sync_landing_100",
+  "ground": {
+    "enabled": true
+  },
+  "objects": [
+    {
+      "name": "drop_0000",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0001",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0002",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0003",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0004",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0005",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0006",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0007",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0008",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0009",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          0.0,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0010",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0011",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0012",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0013",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0014",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0015",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0016",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0017",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0018",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0019",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          0.4995,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0020",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0021",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0022",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0023",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0024",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0025",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0026",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0027",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0028",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0029",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          0.999,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0030",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0031",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0032",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0033",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0034",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0035",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0036",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0037",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0038",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0039",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          1.4985,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0040",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0041",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0042",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0043",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0044",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0045",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0046",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0047",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0048",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0049",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          1.998,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0050",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0051",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0052",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0053",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0054",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0055",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0056",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0057",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0058",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0059",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          2.4975,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0060",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0061",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0062",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0063",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0064",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0065",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0066",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0067",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0068",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0069",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          2.997,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0070",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0071",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0072",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0073",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0074",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0075",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0076",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0077",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0078",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0079",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          3.4965,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0080",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0081",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0082",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0083",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0084",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0085",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0086",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0087",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0088",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0089",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          3.996,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0090",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.0,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0091",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.4995,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0092",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          0.999,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0093",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.4985,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0094",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          1.998,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0095",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.4975,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_5",
+        "base_color": [
+          0.72,
+          0.72,
+          0.74
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0096",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          2.997,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0097",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.4965,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0098",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          3.996,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "drop_0099",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "transform": {
+        "position": [
+          4.4955,
+          4.4955,
+          3.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.05,
+        "friction": 0.5
+      },
+      "mass": 1.0
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "physics_dt": 0.004166666666666667,
+    "substeps": 3,
+    "iterations": 8,
+    "baumgarte": 0.25,
+    "slop": 0.002,
+    "restitution_threshold": 0.6,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "ground_z": 0.0,
+    "ground_friction": 0.6,
+    "ground_restitution": 0.05,
+    "linear_damping": 0.05,
+    "angular_damping": 1.0,
+    "use_toi_splitting": false,
+    "warm_start": true,
+    "broadphase": "spatial_hash",
+    "render_fps": 24,
+    "duration": 1.0
+  }
+}

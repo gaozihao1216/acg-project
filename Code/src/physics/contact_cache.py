@@ -48,6 +48,8 @@ class ContactManager:
         self.entries = {}
         self.claimed = set()
         self.by_pair = {}
+        #: 可选性能统计；None 时不做任何计数（默认路径零额外开销）
+        self.stats = None
 
     def clear(self):
         self.entries.clear()
@@ -92,6 +94,10 @@ class ContactManager:
                 best, best_score = entry, score
         if best is not None:
             self.claimed.add(id(best))
+        if self.stats is not None:
+            self.stats["cache_binds"] += 1
+            if best is not None:
+                self.stats["cache_hits"] += 1
         return best
 
     def store(self, constraints, h):

@@ -23,6 +23,16 @@ W4 暖启动 + 文档守卫 ✅ / W5 曲面与参数化图元 + 动力学修复 
 | `experiments/03_warm_start.md` | 暖启动开/关的穿透、收敛、耗时对照 |
 | `reviews/architecture_review_2026-11-01.md` | 外部架构审阅基线（带当前进度状态表） |
 
+性能分析场景 E1–E7 由 `scripts/make_bench_scenes.py` 确定性生成，共 29 个规模档；
+编号、研究问题、规模与文件清单见 `scenes/bench/manifest.json`。E4 的核心验收场景
+仍是 `scenes/demo_pile.json`，生成脚本只产出同构的规模变体。
+
+分阶段计时由 `scripts/bench_pipeline.py` 执行：`python Code/scripts/bench_pipeline.py --steps 12`。
+它先无插桩测原始耗时，再用 `src/physics/profiler.py` 采集每个子步的 Integration /
+Broadphase / TOI / Narrowphase / Solver / Contact Cache / Other 独占耗时与工作量，
+并逐位比对两遍末态；输出 `per_substep.csv`、`summary.csv`、`measurements.json`、`summary.txt`。
+空探测、持续接触与新事件由引擎钩子直接分类，不能用 `探测数 - 事件数` 反推。
+
 ---
 
 ## 快速开始
@@ -35,7 +45,7 @@ W4 暖启动 + 文档守卫 ✅ / W5 曲面与参数化图元 + 动力学修复 
 python Code\tests\run_all.py
 ```
 
-33 个模块共 308 项检查，含 23 组碰撞可靠性回归和 2 项 Blender 后台测试。
+34 个模块共 315 项检查，含 23 组碰撞可靠性回归、7 项分阶段计时检查和 2 项 Blender 后台测试。
 可用 `BLENDER_EXE` 指定可执行文件。未找到 Blender 时仅跳过这两项，物理测试仍可独立运行。
 `run_all.py` 启动时会核对清单与 `tests/test_*.py` 是否一一对应，漏登记时直接报错。
 
@@ -69,6 +79,7 @@ python Code\tests\run_all.py
 | `test_support_patch.py` | **端面 patch 按半径自适应且内缩 ≤ 0.5 mm**、圆台两端各按自身半径取边数、**盒端面按环序给出**、点/线段分类、**高密度 patch 不带身份标签**（身份路径仍是 0..3 / 4..7）、`mesh_error` 是实参、**边数上限是已记录的边界**、零方向退化 |
 | `test_patch.py` | **P0-1 场景的交集落在搭接带内**（x∈[0.8,1.0]、深度 0.1）、**退化类别以投影结果为准**（三维多边形压成线段）、交换 A/B 位置一致、**稀疏到 4 点且确定性**（射线插值，不是极值顶点）、空交集原因可区分（`disjoint` / `missing_patch`）、**标签一对一分配**、接触路径的边数预算、**倾斜 2° 端面逐点深度（高侧不建约束）**、**近边缘交换后回退不偏力臂**、**倾斜母线按端点插值算深度（分离端不建约束）**、**两点裁剪不产生重合锚点** |
 | `test_diagnostics.py` | **自由空间两球重叠 0.05 m 量得出来**、自由空间不接触才是 0、有地面时地面穿透仍被报出、**地面与物-物同时存在时取二者最大值**（两组数据互为对照，防止"只取地面"或"只取物体对"）、**多点流形取最深点**（倾斜盒四角两档深度 15.9 / 3.9 mm，指标必须等于最深那档） |
+| `test_profiler.py` | 采集器不改变物理末态且能还原绑定、七个模块独占耗时相加为 100%、候选对/窄相/流形工作量、空探测与持续接触和新事件三分、逐事件状态变化与重测重解刚体数、缓存命中率、CSV/JSON 输出 |
 | `test_object_input.py` | OBJ 负索引/多面写法/三角化、**二进制 STL 头部写 solid 也能识别**、STL 顶点去重、开网格诊断、点云 `auto` 修正判定、点云文件格式容错、**命令生成的场景可加载并静置** |
 | `test_asset.py` | **QΛQᵀ 还原张量**、**两个四元数互为共轭**、主轴 det=+1、碰撞点在 body 系（体积自洽）、贴地高度精确、**资产 → 引擎主惯量一致且静置**、碰撞点未经二次变换、点云无碰撞代理、**JSON 逐字节确定**、读写无损、未知版本被拒绝、案例目录 input/output 约定、源文件复制进 input 且自包含、**空心盒的真实惯量能传到引擎**、输入卡记录不可复现的输入、**场景资产只存引用**、材质分量数 RGBA→RGB |
 | `test_capabilities.py` | 能力矩阵自洽、**表里的函数名真实存在**、`is_supported`/`supported_pair`/`body_toi`/`ground_toi` 逐格与表一致（含双向）、未支持几何在加载阶段被拒绝、**文档生成块与表逐字一致** |
@@ -277,6 +288,7 @@ Code/
 │   ├── demo_hull.json       三种凸体 + 球落下互撞（W3，由脚本生成）
 │   ├── demo_prism.json      由 analyze_object.py 生成的单物体场景（W3）
 │   ├── demo_curved.json     柱 + 胶囊落上平台（W5，GJK/EPA 演示）
+│   ├── bench/               性能分析场景 E1–E7（29 个规模档 + manifest.json）
 │   └── generated/           实验生成的场景（自动产生）
 ├── assets/                  测试用美术资源（不规则棱柱的 OBJ/STL、点阵点云）
 ├── scripts/
@@ -287,10 +299,13 @@ Code/
 │   ├── reproduce.py               重放所有案例并逐字节校验产物
 │   ├── make_pile_scene.py         生成容器堆积场景（确定性、防初始嵌入）
 │   ├── make_hull_scene.py         生成凸包演示场景（四面体/八面体/棱柱/球）
+│   ├── make_bench_scenes.py       生成性能分析场景 E1–E7（确定性、可复现）
 │   ├── bench_solver_strategy.py   求解器策略决策实验（迭代 vs 子步）
 │   ├── bench_broadphase.py        宽阶段加速比基准（空间哈希 vs 暴力）
 │   ├── bench_massprops.py         质量属性误差研究（N 的影响、修正公式极限）
 │   ├── bench_warm_start.py        暖启动 A/B 对照（开/关 × 迭代次数）
+│   ├── bench_pipeline.py          逐子步分阶段计时与工作量（E1–E7）
+│   ├── bench_contact_load.py      接触负载基准（原始/独占阶段/cProfile 三遍）
 │   └── sync_docs.py               把能力表 / 基准数字 / 产物大小同步进文档
 └── tests/                        （节选：完整清单见上面的表格）
     ├── run_all.py                  一键运行全部测试

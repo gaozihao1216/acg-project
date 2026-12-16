@@ -50,6 +50,7 @@ TEST_MODULES = [
     "test_support_patch",
     "test_patch",
     "test_diagnostics",
+    "test_profiler",
     "test_world_output",
     "test_object_input",
     "test_asset",

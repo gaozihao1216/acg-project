@@ -1,0 +1,227 @@
+{
+  "name": "E5_high_speed_chain_5",
+  "ground": {
+    "enabled": true
+  },
+  "objects": [
+    {
+      "name": "chain_0000",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12
+      },
+      "transform": {
+        "position": [
+          -0.54,
+          0.0,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_0",
+        "base_color": [
+          0.16,
+          0.4,
+          0.78
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.95,
+        "friction": 0.0
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "chain_0001",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12
+      },
+      "transform": {
+        "position": [
+          -0.27,
+          0.0,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_1",
+        "base_color": [
+          0.78,
+          0.28,
+          0.2
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.95,
+        "friction": 0.0
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "chain_0002",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_2",
+        "base_color": [
+          0.2,
+          0.55,
+          0.42
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.95,
+        "friction": 0.0
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "chain_0003",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12
+      },
+      "transform": {
+        "position": [
+          0.27,
+          0.0,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_3",
+        "base_color": [
+          0.82,
+          0.62,
+          0.22
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.95,
+        "friction": 0.0
+      },
+      "mass": 1.0
+    },
+    {
+      "name": "chain_0004",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.12
+      },
+      "transform": {
+        "position": [
+          0.54,
+          0.0,
+          0.0
+        ]
+      },
+      "material": {
+        "name": "bench_mat_4",
+        "base_color": [
+          0.5,
+          0.32,
+          0.7
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0
+      },
+      "physics": {
+        "linear_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "restitution": 0.95,
+        "friction": 0.0
+      },
+      "mass": 1.0
+    }
+  ],
+  "simulation": {
+    "enabled": true,
+    "physics_dt": 0.004166666666666667,
+    "substeps": 3,
+    "iterations": 8,
+    "baumgarte": 0.25,
+    "slop": 0.002,
+    "restitution_threshold": 0.0,
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ground_z": -10.0,
+    "ground_friction": 0.6,
+    "ground_restitution": 0.05,
+    "linear_damping": 0.05,
+    "angular_damping": 1.0,
+    "use_toi_splitting": true,
+    "warm_start": true,
+    "broadphase": "spatial_hash",
+    "render_fps": 24,
+    "duration": 0.4
+  }
+}

@@ -65,6 +65,7 @@ class PhysicsWorld:
         "last_event_count",
         "last_probe_count",
         "last_candidate_count",
+        "profiler",
         "_ground_proxy",
         "_name_to_index",
     )
@@ -113,6 +114,8 @@ class PhysicsWorld:
         self.last_probe_count = 0
         #: 最近一次宽阶段产生的候选对数（用于诊断与加速比分析）
         self.last_candidate_count = 0
+        #: 可选性能采集器；None 时 CCD 路径不产生任何额外调用
+        self.profiler = None
         self._ground_proxy = make_ground_proxy()
         self._name_to_index = {b.name: i for i, b in enumerate(self.bodies)}
 
@@ -279,6 +282,8 @@ class PhysicsWorld:
             传 None 时自行调用宽阶段，保持"一子步一次检测"的老路径不变。
         """
         manifolds = self._current_contacts(pairs)
+        if self.profiler is not None:
+            self.profiler.record_persistent_contacts(manifolds)
         if not manifolds:
             return 0
         return self.solver.solve(manifolds, self.get_body, h)
@@ -399,6 +404,8 @@ class PhysicsWorld:
         pairs = self._swept_pairs(h)
 
         initial = self._current_contacts(pairs)
+        if self.profiler is not None:
+            self.profiler.record_persistent_contacts(initial)
         active = {(m.body_a, m.body_b) for m in initial}
         previous_contacts = active.copy()
         total = 0
@@ -432,9 +439,15 @@ class PhysicsWorld:
                 )
 
             pair = (hit.body_a, hit.body_b)
+            profiler = self.profiler
+            if profiler is not None:
+                # 快照必须在推进前取：事件结束后要比较"这一事件到底改了哪些刚体"。
+                profiler.begin_toi_probe(pair, hit.time, remaining, getattr(hit, "label", ""))
             # 空探测之间不刷新全部流形，目标对可能已在上一次推进后分离。
             if pair in active and detect_pair(self.bodies, self.ground, pair) is None:
                 active.remove(pair)
+                if profiler is not None:
+                    profiler.record_persistent_separated(pair)
             step_time = min(hit.time + _TOI_NUDGE, remaining)
             self._integrate_positions(step_time)
             remaining -= step_time
@@ -442,6 +455,8 @@ class PhysicsWorld:
 
             if detect_pair(self.bodies, self.ground, pair) is None:
                 active.discard(pair)
+                if profiler is not None:
+                    profiler.record_empty_probe(pair)
             else:
                 if pair not in active:
                     if self.last_event_count >= max_events:
@@ -450,12 +465,19 @@ class PhysicsWorld:
                             f"remaining={remaining:.9g}s, next={hit.label}"
                         )
                     self.last_event_count += 1
+                    kind = "new"
+                else:
+                    kind = "persistent"
                 # 联立求解也覆盖经其他物体传来的冲量。用本次流形替换旧集合，
                 # 这样已经分开的物体对在下次撞击时可以重新计数。
                 manifolds = self._current_contacts(pairs)
+                if profiler is not None:
+                    profiler.record_toi_event(pair, kind, manifolds, hit.time)
                 active = {(m.body_a, m.body_b) for m in manifolds}
                 previous_contacts.update(active)
                 total += self.solver.solve(manifolds, self.get_body, h)
+                if profiler is not None:
+                    profiler.finish_toi_event()
             if remaining > _MIN_TIME:
                 pairs = self._swept_pairs(remaining)
 

@@ -40,6 +40,8 @@ docs/
 |---|---|---|
 | 跑起来 | `user-guide/01_运行指南.md` | `Code/README.md` 的"快速开始" |
 | 写 / 改场景 | `user-guide/02_场景JSON.md` | 能力表生成块（见 §4） |
+| 做性能分析场景 | `Code/scripts/make_bench_scenes.py` | `Code/scenes/bench/manifest.json`（E1–E7 规模档与计数口径） |
+| 拆分子步耗时 | `Code/scripts/bench_pipeline.py` | `Code/src/physics/profiler.py`（模块边界与计数口径） |
 | 做资产、导出 | `user-guide/03_资产管道.md` | `Code/src/geom/asset.py` |
 | 理解代码怎么分层 | `design/01_architecture.md` | 各专题篇 |
 | 改碰撞、加几何 | `design/02_collision_pipeline.md`、`design/03_contact_manifold.md` | `Code/src/physics/capabilities.py` |
@@ -99,7 +101,7 @@ docs/
 
 ## 4. 数值入口
 
-- 一键测试：`python Code/tests/run_all.py`（29 个模块、278 项检查，含碰撞可靠性回归与 `demo_pile` 场景回归；
+- 一键测试：`python Code/tests/run_all.py`（34 个模块、315 项检查，含碰撞可靠性回归、`demo_pile` 场景回归与 7 项分阶段计时检查；
   P0-1 的 4 项已于 2026-11-15 转正）。`run_all.py` 会先核对清单与
   `tests/test_*.py` 是否一一对应，漏登记直接失败。
 - 文档同步：`python Code/scripts/sync_docs.py`（改能力矩阵 / 重跑基准后必须执行）。
