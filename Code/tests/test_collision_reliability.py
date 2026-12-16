@@ -9,12 +9,15 @@ import math
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.geom.geometry import BoxGeometry, ConvexHullGeometry, CylinderGeometry, SphereGeometry
+from src.geom.geometry import (
+    BoxGeometry, CompoundGeometry, CompoundPart, ConvexHullGeometry,
+    CylinderGeometry, SphereGeometry,
+)
 from src.geom.inertia import compute_inertia
 from src.mathutils import quaternion as quat
 from src.physics.body import RigidBody
 from src.physics.narrowphase import GroundPlane
-from src.physics.toi import body_toi, ground_toi
+from src.physics.toi import _omega_bound, body_toi, earliest_toi_event, ground_toi
 from src.physics.support import support_world
 from src.physics.world import PhysicsWorld
 from src.scene.scene_spec import SimulationSpec
@@ -46,6 +49,116 @@ def hull(size):
 
 
 class CollisionReliabilityTests(unittest.TestCase):
+    def test_reimpact_after_separation(self):
+        for mode in ("brute", "spatial_hash"):
+            # Second run starts slightly inside the right stop, moving away.
+            for start, vx, dt, count in ((0, 10, .08, 4), (.10001, -10, .05, 2)):
+                with self.subTest(mode=mode, start=start):
+                    ball = body("ball", SphereGeometry(.1), (start, 0, 0),
+                                (vx, 0, 0), restitution=1)
+                    stops = [body(str(x), SphereGeometry(.1), (x, 0, 0),
+                                  static=True, restitution=1) for x in (-.3, .3)]
+                    sim = world([ball, *stops], mode)
+                    sim.simulation.slop = .002  # 完全弹性回撞仍应保持解析精度。
+                    sim.substep(dt)
+                    self.assertEqual(sim.last_event_count, count)
+                    self.assertLess(abs(ball.position[0]), 1e-4)
+                    self.assertAlmostEqual(ball.linear_velocity[0], vx)
+
+    @staticmethod
+    def grazing_pair():
+        cube = body("cube", BoxGeometry((1, 1, 1)), (0, 0, 1))
+        cube.angular_velocity = (10, 0, 0)
+        return [cube, body("near", SphereGeometry(.01), (.5101, 0, 1), static=True)]
+
+    def test_unrelated_motion(self):
+        for mode in ("brute", "spatial_hash"):
+            for extra in (False, True):
+                with self.subTest(mode=mode, extra=extra):
+                    ball = body("fast", SphereGeometry(.001), (0, 2, 1), (100, 0, 0))
+                    target = body("stop", SphereGeometry(.001), (.007, 2, 1), static=True)
+                    bodies = self.grazing_pair() if extra else []
+                    sim = world([*bodies, ball, target], mode)
+                    sim.substep(.00015)
+                    self.assertEqual(sim.last_event_count, 1)
+                    self.assertAlmostEqual(ball.position[0], .005, delta=2e-6)
+                    self.assertAlmostEqual(ball.linear_velocity[0], 0)
+
+    def test_unrelated_ground(self):
+        for mode in ("brute", "spatial_hash"):
+            for extra in (False, True):
+                with self.subTest(mode=mode, extra=extra):
+                    bodies = self.grazing_pair()
+                    if extra:
+                        bodies.append(body("resting", SphereGeometry(.1), (0, 2, .09999)))
+                    sim = world(bodies, mode, ground=GroundPlane(z=0))
+                    sim.substep(.004)
+                    self.assertGreaterEqual(sim.last_probe_count, 2)
+                    self.assertEqual(sim.last_event_count, 0)
+
+    def test_reimpact_margin_cannot_hide_another_hit(self):
+        # A 的回撞在 10 µs，容差使探测推迟到 110 µs。B 在 50 µs 先被确认。
+        balls = [body("a", SphereGeometry(.1), (0, 0, 0), (1, 0, 0)),
+                 body("a-stop", SphereGeometry(.1), (.20001, 0, 0), static=True),
+                 body("b", SphereGeometry(.001), (0, 2, 0), (100, 0, 0)),
+                 body("b-stop", SphereGeometry(.001), (.007, 2, 0), static=True)]
+        hit = earliest_toi_event(balls, None, .00015, previous_contacts={(0, 1)}, slop=.002)
+        self.assertEqual((hit.body_a, hit.body_b), (2, 3))
+        self.assertAlmostEqual(hit.time, .00005)
+
+    def test_rotating_box_hit_at_end_of_window(self):
+        cube, ball = self.grazing_pair()
+        cube.linear_velocity = (1, 0, 0)
+        sim = world([cube, ball])
+        sim.substep(.000105)  # 只比真实接触晚 5 µs，穿透仍小于探测余量。
+        self.assertEqual(sim.last_event_count, 1)
+        self.assertAlmostEqual(cube.linear_velocity[0], 0)
+
+    def test_rotating_compound_matches_fine_steps(self):
+        speeds = []
+        for steps in (1, 64):
+            geom = CompoundGeometry([CompoundPart(SphereGeometry(.03), (x, 0, 0))
+                                     for x in (-1, 1)])
+            spinner = body("spinner", geom, (0, 0, 0), restitution=.25)
+            spinner.angular_velocity = (0, 0, 10)
+            target = body("target", SphereGeometry(.03), (math.cos(.5), math.sin(.5), 0),
+                          static=True)
+            sim = world([spinner, target])
+            sim.simulation.physics_dt = .1
+            sim.simulation.substeps = steps
+            sim.step()
+            speeds.append(spinner.angular_velocity[2])
+        self.assertAlmostEqual(speeds[0], 3.753939, places=5)
+        self.assertAlmostEqual(*speeds, places=5)
+
+    def test_omega_bound_covers_free_rotation(self):
+        for dt in (.005, .05):
+            with self.subTest(dt=dt):
+                box = body("box", BoxGeometry((.2, .5, 1)), (0, 0, 0))
+                box.angular_velocity = (1, 2, 3)
+                bound = _omega_bound(box, dt)
+                for _ in range(100):
+                    box.integrate_pose(dt / 100)
+                    self.assertLessEqual(math.hypot(*box.angular_velocity), bound + 1e-12)
+
+    def test_compound_pairs_choose_earliest_and_both_respond(self):
+        bodies = []
+        for y, width in ((0, .2), (3, 1.2)):
+            shape = CompoundGeometry([CompoundPart(BoxGeometry((width, .2, .2)), (0, 0, 0))])
+            bodies.extend([body(f"moving{y}", shape, (0, y, 0), (10, 0, 0)),
+                           body(f"stop{y}", BoxGeometry((.2, 1, 1)), (1, y, 0), static=True)])
+        pairs = [(0, 1), (2, 3)]
+        times = [body_toi(bodies[i], bodies[j], .1) for i, j in pairs]
+        self.assertLess(times[1], times[0])
+        hit = earliest_toi_event(bodies, None, .1, pairs)
+        self.assertEqual((hit.body_a, hit.body_b), pairs[1])
+        self.assertAlmostEqual(hit.time, times[1])
+        sim = world(bodies)
+        sim.substep(.1)
+        self.assertEqual(sim.last_event_count, 2)
+        for moving in bodies[::2]:
+            self.assertLess(moving.linear_velocity[0], 1e-4)
+
     def test_support_transform_cache_tracks_pose_translation_and_geometry(self):
         moving = body("shape", CylinderGeometry(.2, .8), (1, 2, 3))
         direction = (.3, -.7, 1.2)

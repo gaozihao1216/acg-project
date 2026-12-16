@@ -28,6 +28,7 @@ docs/
 │   ├── 02_broadphase.md              宽阶段加速比（原 08）
 │   └── 03_warm_start.md              暖启动 A/B（原 05 §8）
 └── reviews/
+    ├── p0_verification_2026-12-16.md        刚体仿真 P0 修复验收记录
     └── architecture_review_2026-11-01.md   （原仓库根目录的 ACG 审阅）
 ```
 
@@ -44,6 +45,7 @@ docs/
 | 改惯量 / 点云 | `design/05_mass_properties.md` | `geom/massprops.py` |
 | 看"为什么这么定" | `experiments/` 三篇 | `results/` 里的基准存档 |
 | 看别人怎么挑毛病 | `reviews/architecture_review_2026-11-01.md` | 文首的"当前进度状态表" |
+| 查看 P0 修复验收 | [2026-12-16 验收记录](reviews/p0_verification_2026-12-16.md) | 碰撞、堆积与 Blender 测试结果 |
 
 ## 2. 每篇一句话
 

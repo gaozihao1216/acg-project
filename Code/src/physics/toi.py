@@ -33,7 +33,6 @@ from __future__ import annotations
 import math
 from typing import NamedTuple
 
-from ..mathutils import quaternion as quat
 from ..mathutils import vec3
 from ..geom.geometry import (
     BoxGeometry,
@@ -420,6 +419,32 @@ def hull_ground_toi(
     return best
 
 
+def _rotating_plane_time(sphere, hull, normal, gap: float, max_time: float) -> float:
+    """在随多面体转动的分离平面上，界定球心到平面的最早到达时间。
+
+    只用于单段中点积分。令 B=|L|/I_min，r、v 为相对位置和速度。
+    在初始坐标系下，逆旋转后的球心为 r + (v - ω×r)t + 余项。
+    中点姿态相对初始旋转至多 Bt/2，逆惯量矩阵左右各一次旋转，
+    因而 |ω_mid - ω| ≤ B²t。归一化四元数更新的旋转矩阵减去
+    一阶项的范数 ≤ (Bt)²/2，平移旋转交叉项 ≤ B|v|t²。
+    用合计误差上界解二次式；长窗口和走圆弧的部件沿用原速度界。
+    """
+    if not isinstance(sphere, RigidBody) or not isinstance(hull, RigidBody):
+        return 0.0
+    bound = hull.angular_speed_bound
+    if bound == 0.0 or bound * max_time > .25 or gap <= 0.0:
+        return 0.0
+    r = vec3.sub(sphere.position, hull.position)
+    v = vec3.sub(sphere.linear_velocity, hull.linear_velocity)
+    closing = vec3.dot(normal, vec3.sub(vec3.cross(hull.angular_velocity, r), v))
+    error = bound * (1.5 * bound * vec3.length(r) + vec3.length(v))
+    # gap - closing*t - error*t² = 0 的正根，按符号避免相消。
+    root = math.sqrt(closing * closing + 4.0 * error * gap)
+    if closing >= 0.0:
+        return 2.0 * gap / (root + closing)
+    return (root - closing) / (2.0 * error)
+
+
 def sphere_hull_toi(
     sphere_body: RigidBody,
     polytope_body: RigidBody,
@@ -461,9 +486,19 @@ def sphere_hull_toi(
         return None
 
     t = gap / closing
-    if t < 0.0 or t > max_time:
+    if t > max_time:
         return None
-    return t
+    if polytope_body.angular_speed_bound == 0.0:
+        return t
+
+    # 同一对的两个时间下界取较大者。先判断无余量的窗口，再计算探测时刻，
+    # 避免余量把窗口末尾的真实撞击直接排除。全场仍由所有候选取最小值。
+    if _rotating_plane_time(sphere_body, polytope_body, normal, gap, max_time) > max_time:
+        return None
+    probe_gap = gap + min(_CONTACT_OVERLAP, .001 * sphere_body.geometry.radius)
+    probe = max(probe_gap / closing,
+                _rotating_plane_time(sphere_body, polytope_body, normal, probe_gap, max_time))
+    return min(max_time, probe)
 
 
 def curved_pair_toi(
@@ -562,28 +597,17 @@ def curved_ground_toi(
 
 
 def _omega_bound(body: RigidBody, max_time: float) -> float:
-    """窗口内 |omega| 的上界；与 ``integrate_pose`` 同阶的中点积分采样。
+    """固定世界角动量段取 |L| / I_min。冲量后随新查询重算。
 
-    保守推进要的是整个窗口的最大转速，不能只取起始角速度。这里不修改物体状态，
-    只沿自由转动路径采样若干姿态（最多 64 段），避免误用 ``angular_speed_bound``
-    那种由最小主惯量给出的、对细长体大几个数量级的松界。
+    若角速度与角动量平行，绕主轴的自由转动不改变角速度，中点积分也
+    保持这个解。此时使用恒定转速，避免细长哑铃的最小惯量导致大量空探测。
     """
     if body.is_static or max_time <= 0.0:
         return 0.0
-    if not hasattr(body, "inverse_inertia_world") or not hasattr(body, "angular_momentum"):
-        return vec3.length(getattr(body, "angular_velocity", (0.0, 0.0, 0.0)))
-    peak = vec3.length(body.angular_velocity)
-    if peak == 0.0:
-        return 0.0
-    segments = min(64, max(1, math.ceil(peak * max_time / 0.25)))
-    dt = max_time / segments
-    orientation = body.orientation
-    for _ in range(segments):
-        midpoint = quat.quat_integrate(orientation, body.angular_velocity, 0.5 * dt)
-        omega_mid = body.inverse_inertia_world(body.angular_momentum, orientation=midpoint)
-        peak = max(peak, vec3.length(omega_mid))
-        orientation = quat.quat_integrate(orientation, omega_mid, dt)
-    return peak
+    omega = body.angular_velocity
+    if vec3.cross(omega, body.angular_momentum) == (0.0, 0.0, 0.0):
+        return vec3.length(omega)
+    return body.angular_speed_bound
 
 
 def _compound_conservative_toi(
@@ -593,8 +617,8 @@ def _compound_conservative_toi(
 
     部件中心绕父质心走半径 rho 的圆弧。切到 v + omega×r 当常速度会丢掉
     二阶量；但任意表面点相对父质心的速度不超过 ``omega*(rho + R)``，于是用
-    当前间隙除以这个上界得到的时刻不会晚于真实接触。它只兜住旋转带来的
-    额外接近量，平移部分仍由委托分派路径的法向投影负责。
+    当前间隙除以闭合速度上界得到无余量的时间下界。实际返回值在分子
+    加入 200 µm 接触余量，探测可能晚于首次相切，仍需窄相确认。
     """
     if omega_a <= 0.0 and omega_b <= 0.0:
         return None
@@ -649,8 +673,7 @@ def compound_pair_toi(
     ``ω × r`` 只切线近似圆弧轨迹，二阶误差仍会漏碰撞；这里再用
     ``ω·(ρ + R)`` 的保守上界兜底，取两者更早的时刻。
 
-    代价是旋转组合体可能多切几刀（偏早只做一次空探测，不扣事件预算），
-    换的是不漏切分。
+    空探测只消耗推进预算。含接触余量的探测时刻不保证早于首次相切。
     """
     earliest: float | None = None
     window = max_time
@@ -675,7 +698,7 @@ def compound_pair_toi(
 def _compound_conservative_ground_toi(
     view, omega: float, ground: GroundPlane, max_time: float
 ) -> float | None:
-    """与物体对同款的旋转保守上界，只是法向固定为 +Z。"""
+    """法向固定为 +Z，沿用物体对的转速界和 200 µm 探测余量。"""
     if omega <= 0.0 or isinstance(view.geometry, CompoundGeometry):
         return None
     lowest = support_world(view, (0.0, 0.0, -1.0))
@@ -906,6 +929,9 @@ def earliest_toi_event(
     ground: GroundPlane | None,
     max_time: float,
     pairs: list[tuple[int, int]] | None = None,
+    *,
+    previous_contacts: set[tuple[int, int]] | None = None,
+    slop: float = 0.0,
 ) -> TOIEvent | None:
     """找出整个场景中最早发生的接触事件。
 
@@ -917,6 +943,8 @@ def earliest_toi_event(
     pairs    : 可选候选对。给定后只检查这些对——由宽阶段把 AABB 按"本子步最大
                位移"膨胀后给出，是**超集**（不会漏事件），但把 O(N²) 降成了 O(邻居)。
                为 ``None`` 时退化为全枚举，供单元测试与小型场景使用。
+    previous_contacts : 子步内曾确认的物体对，仅影响非完全弹性球的再次探测容差。
+    slop : 回撞允许的接触余量上限（米）。默认 0，球的独立查询仍返回解析时刻。
 
     返回
     ----
@@ -952,6 +980,11 @@ def earliest_toi_event(
             if body.is_static:
                 continue
             t = ground_toi(body, ground, max_time, cache)
+            if (t is not None and previous_contacts and (-1, index) in previous_contacts
+                    and isinstance(body.geometry, SphereGeometry)
+                    and max(body.restitution, ground.restitution) < 1.0):
+                overlap = min(_CONTACT_OVERLAP, slop, .001 * body.geometry.radius)
+                t = min(max_time, t + overlap / -body.linear_velocity[2])
             if t is not None and (best_time is None or t < best_time):
                 best_time = t
                 best_label = f"地面 <-> '{body.name}'"
@@ -986,6 +1019,17 @@ def earliest_toi_event(
             continue
 
         t = _dispatch_toi(bodies[i], bodies[j], window, cache)
+        if (t is not None and previous_contacts and (i, j) in previous_contacts
+                and isinstance(bodies[i].geometry, SphereGeometry)
+                and isinstance(bodies[j].geometry, SphereGeometry)
+                and max(bodies[i].restitution, bodies[j].restitution) < 1.0):
+            # 非弹性堆积会在极小间隙内反复回撞。只给该对加有界的接触余量，
+            # 不越过最近点，且在与其他物体对取最小值之前完成计算。
+            dv = (vxj - vxi, vyj - vyi, vzj - vzi)
+            speed = vec3.length(dv)
+            closest = -(dx * dv[0] + dy * dv[1] + dz * dv[2]) / (speed * speed)
+            overlap = min(_CONTACT_OVERLAP, slop, .001 * min(ri, rj))
+            t = min(max_time, max(t, closest), t + overlap / speed)
         if t is not None and (best_time is None or t < best_time):
             best_time = t
             best_label = f"'{bodies[i].name}' <-> '{bodies[j].name}'"

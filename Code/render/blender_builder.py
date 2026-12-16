@@ -266,7 +266,7 @@ def _create_compound(geom: CompoundGeometry) -> bpy.types.Object:
     ``create_object`` 又把物体 origin 改成物理质心，于是整张网格相对
     碰撞形状偏移了第一个部件的位姿（实测可达 0.5 m）。
 
-    这里不再依赖活动对象：每个顶点按 ``v_local = R_part·v + p_part`` 烘进
+    这里不再依赖活动对象：每个顶点按 ``v_local = R_part·(S_child·v) + p_part`` 烘进
     质心系，得到一个 origin 就在质心的独立 Mesh。``create_object`` 随后
     写入的刚体位姿因此可以逐位对应物理引擎的 ``RigidBody.position``。
     """
@@ -278,9 +278,10 @@ def _create_compound(geom: CompoundGeometry) -> bpy.types.Object:
         mesh = child.data
         rotation = Quaternion(tuple(part.orientation))
         offset = Vector(tuple(part.position))
+        scale = child.scale.copy()  # _create_box 把边长保存在对象上，网格仍是单位立方体。
         base = len(vertices)
         for vertex in mesh.vertices:
-            vertices.append(tuple(offset + rotation @ vertex.co))
+            vertices.append(tuple(offset + rotation @ (vertex.co * scale)))
         for polygon in mesh.polygons:
             faces.append(tuple(base + index for index in polygon.vertices))
         bpy.data.objects.remove(child, do_unlink=True)

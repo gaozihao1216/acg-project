@@ -268,7 +268,7 @@ Phase 0 不参与渲染，只是先把这个字段解析好，避免以后改 JS
 | `allow_initial_overlap` | bool | `false` | 允许初始互相嵌入（默认**拒绝**，见 7.3） |
 | `overlap_tolerance` | number | `0.001` | 初始穿透的容许上限（米） |
 | `use_toi_splitting` | bool | `true` | 按预测接触时刻切分子步（见 7.4） |
-| `max_events_per_substep` | int | `8` | 每子步最多处理的窄相确认接触事件数；未接触的保守探测另有工作量上限 |
+| `max_events_per_substep` | int | `8` | 每子步新事件的基础预算。密集堆积时按初始接触对数调整，探测另有上限 |
 | `broadphase` | string | `"spatial_hash"` | `"spatial_hash"` 或 `"brute"`（后者仅供加速比对照） |
 | `broadphase_cell_size` | number | `0` | 空间哈希格子边长（米）；`0` 表示按物体尺寸自动估算 |
 | `render_fps` | int | `24` | 位姿导出帧率 |
@@ -401,13 +401,14 @@ EPA 求穿透，TOI 用"GJK 距离 + 保守推进"。要新增一种几何，只
    约 1/3 的法向速度（实测 -7.22 → -4.95 m/s），所以 `_CONTACT_OVERLAP` 故意多
    推进 200 µm 把流形撑开。副作用：TOI 返回的时刻不是接触时刻
    （解析 `0.375000` → 读到 `0.375100`），**不要按解析解逐位比对**。
-   球没有裁剪退化问题，不吃这个余量。
-2. **`max_events_per_substep`（默认 8）是硬上限**。达到上限后按更新后的速度再次
-   查询剩余窗口，没有后续事件才推进；若仍有预测碰撞则抛出 `CollisionStepError`，
-   不再跳过碰撞直接走完。异常时状态已部分推进，该子步没有完成；请重新加载场景，
-   增加事件预算、减小 `physics_dt` 或增加 `substeps` 后重跑，不能直接继续原世界。
-   未接触的保守探测不计入碰撞事件，但另受 `max(64, 16 × max_events_per_substep)`
-   次推进限制，耗尽且仍需探测时同样明确停止；`last_event_count` 只统计实际确认的接触。
+   球与球、球与地面的首次相切使用解析解。非完全弹性回撞、球与旋转多面体的探测
+   另有受半径限制的余量，详见[碰撞设计](../design/02_collision_pipeline.md)第 15 节。
+2. **事件和探测分别计数**。子步事件预算为
+   `max(max_events_per_substep, min(64, 初始接触对数))`，探测预算为
+   `max(64, 16 × 事件预算)`。`last_probe_count` 记录最近子步的预测推进次数，包含空探测。
+   `last_event_count` 只记录目标对经窄相确认的新事件，同一对分离后再次命中会重新计数。
+   超出任一预算会抛出 `CollisionStepError`。子步可能已部分推进，请检查报错中的物体对，
+   从原场景重新加载，可尝试减小 `physics_dt` 或增加 `substeps`。
 3. **TOI 已接入扫掠宽阶段**。候选按当前速度和角速度膨胀，持续接触求解和每次
    事件求解之后都重新计算。直接调用 `earliest_toi(..., pairs=None)` 才全枚举物体对；
    暴力宽阶段也支持同一个扫掠接口，便于与哈希路径比较。

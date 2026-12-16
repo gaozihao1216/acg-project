@@ -890,6 +890,36 @@ def _collide_pair(
     )
 
 
+def detect_pair(
+    bodies: list[RigidBody],
+    ground: GroundPlane | None,
+    pair: tuple[int, int],
+) -> ContactManifold | None:
+    """只查询指定物体对。地面必须显式写成 (GROUND_BODY, i)。"""
+    i, j = pair
+    body = bodies[j]
+    if i != GROUND_BODY:
+        if bodies[i].is_static and body.is_static:
+            return None
+        return _collide_pair(i, bodies[i], j, body)
+
+    if ground is None or body.is_static:
+        return None
+    if isinstance(body.geometry, CompoundGeometry):
+        points = collide_compound_ground(body, ground)
+    else:
+        points = _part_ground_points(body, ground)
+    if not points:
+        return None
+    restitution, friction = merge_pair_materials(
+        ground.restitution, body.restitution, ground.friction, body.friction,
+    )
+    return ContactManifold(
+        body_a=GROUND_BODY, body_b=j, points=points,
+        friction=friction, restitution=restitution,
+    )
+
+
 def detect_contacts(
     bodies: list[RigidBody],
     ground: GroundPlane | None,
@@ -938,24 +968,9 @@ def detect_contacts(
 
         # --- 与地面 ---
         if ground is not None and not body_i.is_static:
-            if isinstance(body_i.geometry, CompoundGeometry):
-                ground_points = collide_compound_ground(body_i, ground)
-            else:
-                ground_points = _part_ground_points(body_i, ground)
-
-            if ground_points:
-                restitution, friction = merge_pair_materials(
-                    ground.restitution, body_i.restitution, ground.friction, body_i.friction,
-                )
-                manifolds.append(
-                    ContactManifold(
-                        body_a=GROUND_BODY,
-                        body_b=i,
-                        points=ground_points,
-                        friction=friction,
-                        restitution=restitution,
-                    )
-                )
+            manifold = detect_pair(bodies, ground, (GROUND_BODY, i))
+            if manifold is not None:
+                manifolds.append(manifold)
 
         # --- 两两之间 ---
         if grouped is None:
