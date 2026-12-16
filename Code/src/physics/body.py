@@ -356,6 +356,8 @@ class PartView:
         "restitution",
         "is_static",
         "angular_speed_bound",
+        "orbit_radius",
+        "com_velocity",
         "_support_rotation",
     )
 
@@ -369,6 +371,10 @@ class PartView:
         )
         self.angular_velocity = body.angular_velocity
         self.angular_speed_bound = body.angular_speed_bound
+        # 相对父刚体质心的轨道半径 / 父质心速度：保守 TOI 要用它们界定
+        # 「部件中心走圆弧而非切线」带来的额外接近量（见 toi.compound_pair_toi）。
+        self.orbit_radius = vec3.length(part.position)
+        self.com_velocity = body.linear_velocity
         self.friction = body.friction
         self.restitution = body.restitution
         self.is_static = body.is_static

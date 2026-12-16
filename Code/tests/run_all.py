@@ -40,6 +40,7 @@ TEST_MODULES = [
     "test_hull",
     "test_curved",
     "test_compound",
+    "test_demo_pile",
     "test_inertia_modes",
     "test_ground_generic",
     "test_contact_identity",

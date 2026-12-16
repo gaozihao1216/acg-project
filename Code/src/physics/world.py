@@ -39,6 +39,13 @@ _TOI_NUDGE = 1e-8
 # 单独限制探测工作量，耗尽时明确停止，避免退化查询死循环。
 _MIN_TOI_ADVANCE_BUDGET = 64
 
+#: 近邻状态：预测时刻小于该阈值时，若窄相连续未确认接触，就按“即将接触 /
+#: 擦边近邻”处理，改用自适应推进段，而不是每次只走几十纳秒。
+_NEAR_CONTACT_TIME = 1e-4
+_TOI_NEAR_PROBE_LIMIT = 2
+_TOI_ADAPTIVE_GROWTH = 8.0
+_MIN_ADAPTIVE_ADVANCE = 5e-5
+
 
 class CollisionStepError(RuntimeError):
     """CCD 预算不足，子步未完成。状态已部分推进，调用者应停止并重新加载场景。"""
@@ -132,14 +139,13 @@ class PhysicsWorld:
             if not is_supported(spec.geometry):
                 raise ValueError(
                     f"物体 '{spec.name}' 的几何类型 {spec.geometry.type_name!r} "
-                    f"暂未被窄相支持。当前支持球 / 盒 / 凸包的任意两两组合，"
-                    f"以及三者各自与地面；柱与胶囊尚未实现。"
+                    f"暂未被窄相支持。实际覆盖范围请以 capabilities.py 的能力表为准。"
                 )
             bodies.append(RigidBody.from_object_spec(spec))
 
         # 物体对层面的校验：单个几何体都被支持，不代表任意**组合**都被支持。
-        # 目前球-球、球-盒、盒-盒、以及各自与地面的组合都已实现，
-        # 但保留这一层检查，以便将来加入"单独支持、组合未支持"的几何时
+        # 能力表当前覆盖全部 10 种几何的物体对与地面组合；保留这一层检查，
+        # 以便将来加入"单独支持、组合未支持"的几何时
         # 能在加载阶段就拦下，而不是让物体在仿真里静默穿过彼此。
         #
         # 判据用**包围球是否相交**：不相交 ⇒ 必然不接触，可以放行；
@@ -367,6 +373,11 @@ class PhysicsWorld:
         保守探测另受 max(64, 16 × 事件预算) 的推进次数限制。达到任一上限后
         若还有预测事件就抛出 CollisionStepError，禁止静默穿过后续障碍。
 
+        近邻状态分三类：已确认接触（扣事件预算并解算）、预测后确认的即将接触
+        （正常切分）、预测极小时刻但窄相始终不确认的擦边近邻。第三类连续出现
+        两次后改用自适应推进段，而不是把预算耗在几十纳秒的空探测上；既不无限
+        提高事件预算，也不在预算耗尽后跳过剩余碰撞。
+
         参数
         ----
         h : 子步时长
@@ -384,16 +395,31 @@ class PhysicsWorld:
         # 速度有效；包括阶段 A 在内，任何接触求解都可能使它失效。
         pairs = self._swept_pairs(h)
 
-        total = self._solve_current_contacts(h, pairs)
+        # 阶段 A：本子步开始时已经贴合的持续接触先解算，并记入 settled_pairs；
+        # 后续 TOI 再命中同一对时不重复计费、也不重复施加冲量。
+        total = 0
+        settled_pairs: set[tuple[int, int]] = set()
+        initial_manifolds = self._current_contacts(pairs)
+        if initial_manifolds:
+            total += self.solver.solve(initial_manifolds, self.get_body, h)
+            settled_pairs = {(m.body_a, m.body_b) for m in initial_manifolds}
         if total:
             pairs = self._swept_pairs(h)
 
         remaining = h
         events = 0
         advances = 0
-        max_events = self.simulation.max_events_per_substep
+        # 密集堆积里“新撞击数”与当前持续接触数同量级；固定 8 会把正常接触
+        # 误判为预算耗尽。预算下限随本子步持续接触数自适应，但封顶 64，避免
+        # 把上限当成无限大的兜底。
+        max_events = max(
+            self.simulation.max_events_per_substep,
+            min(64, len(settled_pairs)),
+        )
         max_advances = max(_MIN_TOI_ADVANCE_BUDGET, max_events * 16)
         self.last_event_count = 0
+        # 同一子步内“预测到却没被窄相确认”的极小事件计数：区分擦边近邻与真实撞击。
+        near_probes: dict[tuple[int, int], int] = {}
 
         while remaining > _MIN_TIME:
             hit = earliest_toi_event(self.bodies, self.ground, remaining, pairs)
@@ -406,20 +432,41 @@ class PhysicsWorld:
                     f"CCD exceeded max_events_per_substep={max_events} "
                     f"or advancement budget={max_advances}; "
                     f"events={events}, advances={advances}, remaining={remaining:.9g}s, "
-                    f"next={hit.label}. Reload the scene and increase "
-                    "max_events_per_substep or reduce physics_dt."
+                    f"next={hit.label}. Reload the scene and inspect near-contact "
+                    "pairs; raising the budget alone does not fix them."
                 )
 
+            pair = (hit.body_a, hit.body_b)
+            misses = near_probes.get(pair, 0)
             step_time = min(hit.time + _TOI_NUDGE, remaining)
+            # 连续两次未确认且预测时刻极小：这是保守旋转上界造成的擦边近邻，
+            # 不再每次只走几十纳秒。真实撞击在前两次就会被窄相确认。
+            if misses >= _TOI_NEAR_PROBE_LIMIT and hit.time < _NEAR_CONTACT_TIME:
+                step_time = min(
+                    remaining,
+                    max(step_time * _TOI_ADAPTIVE_GROWTH, _MIN_ADAPTIVE_ADVANCE),
+                )
             self._integrate_positions(step_time)
             remaining -= step_time
 
-            manifolds = self._current_contacts(pairs)
-            if manifolds:
-                total += self.solver.solve(manifolds, self.get_body, h)
-            # 既有地面接触不能把另一个物体对的保守探测伪装成实际撞击。
-            if any((m.body_a, m.body_b) == (hit.body_a, hit.body_b) for m in manifolds):
-                events += 1
+            if pair in settled_pairs:
+                # 持续接触：阶段 A 已经解算过，不能伪装成新撞击重复计费。
+                if hit.time < _NEAR_CONTACT_TIME:
+                    near_probes[pair] = misses + 1
+            else:
+                # 先只窄相确认这一个物体对；未确认时不做全场景接触查询。
+                # 密集堆积里这能把每次保守探测的 O(P) 宽相筛选省掉。
+                confirmed = bool(detect_contacts(self.bodies, self.ground, [pair]))
+                if confirmed:
+                    # 即将接触并被确认：这是本子步的新事件。
+                    manifolds = self._current_contacts(pairs)
+                    if manifolds:
+                        total += self.solver.solve(manifolds, self.get_body, h)
+                    settled_pairs.add(pair)
+                    events += 1
+                    near_probes.clear()   # 速度已改变，之前的近邻判断作废
+                elif hit.time < _NEAR_CONTACT_TIME:
+                    near_probes[pair] = misses + 1
             advances += 1
             self.last_event_count = events
             if remaining > _MIN_TIME:

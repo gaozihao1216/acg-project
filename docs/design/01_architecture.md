@@ -53,8 +53,9 @@ mathutils ──► geom / scene ──► physics ──► evidence / render
 
 三处容易搞错的边界：
 
-1. **宽相只负责"不可能相碰"的排除**，判据用包围球（不旋转、保守）；AABB 只用于
-   空间哈希的桶。详见 `docs/experiments/02_broadphase.md`。
+1. **宽相只负责"不可能相碰"的排除**，判据用世界 AABB（按朝向计算，哈希分桶并
+   再做重叠筛选）；包围球用于 `from_scene` 的加载闸门和 TOI 剪枝。
+   详见 `docs/experiments/02_broadphase.md`。
 2. **窄相有三条并行路径**，谁负责哪一种由 `physics/capabilities.py` 决定，不是
    写在 `if` 里。加几何体时要同时改能力表，否则"能解析但没有路径"。
 3. **TOI 与流形是两件事**：TOI 决定"切到哪一刻"，流形决定"这一刻有哪些接触点"。
@@ -67,8 +68,8 @@ mathutils ──► geom / scene ──► physics ──► evidence / render
 | 真值 | 位置 | 谁在读 |
 |---|---|---|
 | 碰撞能力边界（哪种几何 × 哪种几何有窄相 / 有 TOI） | `physics/capabilities.py` 的 `NARROWPHASE_IMPL` / `TOI_IMPL` / `GROUND_IMPL` | `narrowphase.is_supported`、`docs/user-guide/02_场景JSON.md` 的能力表（生成块） |
-| 支撑映射（沿方向的最远点） | 各 `GeometrySpec.support_local`；`physics/support.py` 只做世界变换与特征采样 | GJK / EPA / 流形 / 地面窄相 |
-| 接触点身份（暖启动键） | `physics/support.py` 的 `_TAG_*` 与 `patch.match_tags` | `gjk._build_manifold`、`contact.py` 的缓存 |
+| 支撑映射（沿方向的最远点） | 各 `GeometrySpec.support`；`physics/support.py` 的 `support_local` 只做委托，并负责世界变换与特征采样 | GJK / EPA / 流形 / 地面窄相 |
+| 接触点身份（暖启动键） | `physics/support.py` 的 `_TAG_*` 与 `patch.match_tags` | `gjk._build_manifold`、`contact_cache.py` 的 `ContactManager` |
 | 基准数字 | `results/` 下的存档文件 | `evidence.py` → 文档生成块 |
 | 场景字段 | `scene/scene_spec.py` 的解析与默认值 | `docs/user-guide/02_场景JSON.md` |
 
@@ -81,7 +82,7 @@ mathutils ──► geom / scene ──► physics ──► evidence / render
 |---|---|---|
 | 跑起来 / 加一个实验脚本 | `docs/user-guide/01_运行指南.md` | `Code/scripts/` |
 | 加场景字段 / 改默认值 | `docs/user-guide/02_场景JSON.md` | `scene/scene_spec.py`、`docs/…` 生成块 |
-| 从 OBJ/STL/点云做资产 | `docs/user-guide/03_资产管道.md` | `geom/mesh_io.py`、`geom/massprops.py`、`geom/asset.py` |
+| 从 OBJ/STL/点云做资产 | `docs/user-guide/03_资产管道.md` | `geom/meshio.py`、`geom/massprops.py`、`geom/asset.py` |
 | 加一种几何体 | 本篇 §3 + `docs/design/02_collision_pipeline.md` | `geom/geometry.py`、`physics/capabilities.py`、`physics/support.py` |
 | 改窄相判定 / TOI | `docs/design/02_collision_pipeline.md` | `physics/narrowphase.py`、`physics/sat.py`、`physics/gjk.py`、`physics/toi.py` |
 | 改接触点数量 / 位置 / 身份 | `docs/design/03_contact_manifold.md` | `physics/patch.py`、`physics/gjk.py`、`physics/support.py` |

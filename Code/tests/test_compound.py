@@ -19,6 +19,8 @@
 8. 同一对刚体上不同部件的特征 ID 不撞号（暖启动的前提）
 9. 宽阶段 AABB 等于各部件 AABB 的并集
 10. 自转的组合体：TOI 靠 v + ω × r 报出事件（用质心速度则永远为 0）
+11. TOI 多面体缓存按对象身份区分临时 PartView，避免 id 复用导致几何串味
+12. 旋转组合体按圆弧轨迹的保守 TOI：单子步也不漏检
 
 运行::
 
@@ -414,9 +416,109 @@ def test_rotating_compound_toi() -> tuple[bool, str]:
     )
     return ok, (
         f"逐部件 TOI={None if pair_time is None else round(pair_time, 6)} s"
-        f"（解析 {(0.6 - 0.3) / 3.0:.4f} s），"
+        f"（切线近似 {(0.6 - 0.3) / 3.0:.4f} s，旋转保守上界会提前），"
         f"场景最早事件={None if world_time is None else round(world_time[0], 6)} s"
         f"（质心线速度=0，能报出来只可能来自 v + ω × r）"
+    )
+
+
+# ---------------------------------------------------------------------------
+# 11. TOI 缓存的键
+# ---------------------------------------------------------------------------
+
+def test_toi_cache_keeps_part_views_alive() -> tuple[bool, str]:
+    """缓存键必须是对象本身，不能是 ``id(body)``。
+
+    ``earliest_toi_event`` 的 cache 跨物体对共享，``compound_pair_toi`` 每次
+    循环都新建一批 PartView。若只存 id，上一批视图释放后地址被下一批复用，
+    就会把旧部件的世界多面体当成新部件的：TOI 可能偏早或偏晚，直接表现为穿模。
+    """
+    def box_compound(size, offset):
+        return CompoundGeometry([CompoundPart(BoxGeometry(size), offset)])
+
+    body_a = make_body(
+        "a", box_compound((1.0, 1.0, 1.0), (0.0, 0.0, 0.0)), (0.0, 0.0, 0.0)
+    )
+    body_b = make_body(
+        "b", box_compound((2.0, 2.0, 2.0), (0.0, 0.0, 0.0)), (10.0, 0.0, 0.0)
+    )
+    view_a = iter_parts(body_a)[0][1]
+    view_b = iter_parts(body_b)[0][1]
+
+    cache: dict = {}
+    original_id = getattr(toi_module, "id", None)
+    had_original = hasattr(toi_module, "id")
+    # 强制让旧实现里的 key = id(body) 发生碰撞
+    toi_module.id = lambda _obj: 4242
+    try:
+        poly_a = toi_module._cached_polytope(view_a, cache)
+        poly_b = toi_module._cached_polytope(view_b, cache)
+    finally:
+        if had_original:
+            toi_module.id = original_id
+        else:
+            del toi_module.id
+
+    separated = abs(poly_a.vertices[0][0] - poly_b.vertices[0][0]) > 1.0
+    ok = (
+        poly_a is not None
+        and poly_b is not None
+        and poly_a is not poly_b
+        and separated
+        and view_a in cache
+        and view_b in cache
+    )
+    return ok, (
+        f"缓存键为对象本身={view_a in cache and view_b in cache}，"
+        f"两个 PartView 的多面体独立={poly_a is not poly_b}，"
+        f"顶点 x={poly_a.vertices[0][0]:.1f} / {poly_b.vertices[0][0]:.1f}"
+    )
+
+
+# ---------------------------------------------------------------------------
+# 12. 旋转组合体的圆弧 TOI（单子步漏碰撞反例）
+# ---------------------------------------------------------------------------
+
+def test_rotating_compound_arc_toi() -> tuple[bool, str]:
+    """r=1 m、ω=10 rad/s、窗口 0.1 s：切线近似会把整段圆弧碰撞漏掉。
+
+    部件中心走圆弧，只有起始瞬时速度的直线近似会与静态目标擦肩而过。
+    保守上界必须给出不晚于真实接触的时刻，让世界层切分子步。
+    """
+    radius, orbit, omega, theta = 0.03, 1.0, 10.0, 0.5
+    spinner = make_body(
+        "spinner",
+        CompoundGeometry([
+            CompoundPart(SphereGeometry(radius), (-orbit, 0.0, 0.0)),
+            CompoundPart(SphereGeometry(radius), (orbit, 0.0, 0.0)),
+        ]),
+        (0.0, 0.0, 0.0),
+        mass=1.0,
+    )
+    spinner.angular_velocity = (0.0, 0.0, omega)
+    target = make_body(
+        "target",
+        SphereGeometry(radius),
+        (orbit * math.cos(theta), orbit * math.sin(theta), 0.0),
+        static=True,
+    )
+
+    # 弦长降到 2*radius 时接触；目标在角 theta，部件从角 0 出发
+    true_t = (theta - 2.0 * math.asin(radius / orbit)) / omega
+    pair_t = toi_module.compound_pair_toi(spinner, target, 0.1)
+    world = toi_module.earliest_toi([spinner, target], None, 0.1)
+
+    ok = (
+        pair_t is not None
+        and 0.0 < pair_t <= true_t + 1e-9
+        and world is not None
+        and abs(world[0] - pair_t) < 1e-12
+    )
+    return ok, (
+        f"解析首次接触={true_t:.6f} s，保守 TOI="
+        f"{None if pair_t is None else round(pair_t, 6)} s，"
+        f"场景最早事件={None if world is None else round(world[0], 6)} s"
+        f"（修复前单子步返回 None）"
     )
 
 
@@ -431,6 +533,8 @@ CHECKS = [
     ("8. 地面接触的特征 ID 不撞号", test_feature_ids_unique_on_ground),
     ("9. 宽阶段 AABB 是部件并集", test_broadphase_aabb_union),
     ("10. 自转复合体靠 ω×r 报出 TOI", test_rotating_compound_toi),
+    ("11. TOI 缓存按对象身份区分 PartView", test_toi_cache_keeps_part_views_alive),
+    ("12. 旋转组合体按圆弧轨迹的保守 TOI", test_rotating_compound_arc_toi),
 ]
 
 

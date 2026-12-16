@@ -438,12 +438,12 @@ manifold = ContactManifold(
 
 | 限制 | 说明 |
 |---|---|
-| 只有球体 | **已过期**：盒与凸包在 W3 接入（`docs/design/03_contact_manifold.md`、`docs/design/02_collision_pipeline.md`），柱与胶囊在 W5 通过"支撑映射 + GJK/EPA"接入，现在五种几何两两之间都有窄相与 TOI |
+| 只有球体 | **已过期**：盒与凸包在 W3 接入，柱与胶囊在 W5 通过"支撑映射 + GJK/EPA"接入，锥/台/椭球/球冠/组合体也已加入；现在十种几何两两之间都有窄相与 TOI（真值见 `src/physics/capabilities.py`） |
 | 单一静态平面 | 还没有盒子地面、容器、斜面 |
 | 无暖启动 | 每次求解从零累积冲量；**堆叠前必须补上**（见第 4.4 节的收敛表） |
 | 接触数多时收敛慢 | 8 个接触需要 30+ 次迭代，堆叠会塌陷 |
 | 无睡眠机制 | 静置物体仍每步参与求解；当前规模无影响 |
-| O(N²) 检测 | 窄相已由空间哈希接管（`docs/experiments/02_broadphase.md`）；**`earliest_toi` 仍是 O(N²)**，物体多时它是新瓶颈 |
+| O(N²) 检测 | 窄相已由空间哈希接管（`docs/experiments/02_broadphase.md`）；TOI 也接入了按位移膨胀的扫掠候选对（O(邻居)），但仍需逐子步重跑，500 体实测见 `results/performance/2026-11-27/` |
 | 单点接触 | 球天然如此；盒-盒必须补流形裁剪 |
 | 严格同时多体碰撞 | 刚性模型不适定，只表达"波传播"一档（第 6.4 节） |
 
@@ -457,7 +457,7 @@ manifold = ContactManifold(
 | **盒-球**：球心到盒最近点 | 已完成，见 `docs/design/02_collision_pipeline.md`（含偏心产生力矩的验证） |
 | **盒-盒 SAT**：15 轴 + 参考面/入射面裁剪 | 已完成，见 `docs/design/03_contact_manifold.md`（4 点流形，跨帧稳定 `feature_id`） |
 | **自碰撞**：全部刚体两两检测 | 已完成（含宽阶段筛对，见 `docs/experiments/02_broadphase.md`） |
-| **空间哈希宽阶段** | 已完成，见 `docs/experiments/02_broadphase.md`（密集 7.7×、散开 39×） |
+| **空间哈希宽阶段** | 已完成，见 `docs/experiments/02_broadphase.md`（端到端密集 7.8×、散开 36×） |
 
 顺序的理由当时是"先用盒-球验证姿态积分与转动惯量，再上 SAT"——事后看是对的：
 窄相出问题时范围确实只剩窄相本身。但暖启动被排到最后是个误判，它不依赖几何类型，

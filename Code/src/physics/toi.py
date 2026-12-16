@@ -33,6 +33,7 @@ from __future__ import annotations
 import math
 from typing import NamedTuple
 
+from ..mathutils import quaternion as quat
 from ..mathutils import vec3
 from ..geom.geometry import (
     BoxGeometry,
@@ -219,10 +220,12 @@ def _cached_polytope(body: RigidBody, cache: dict | None) -> Polytope | None:
     """
     if cache is None:
         return _polytope(body)
-    key = id(body)
-    if key not in cache:
-        cache[key] = _polytope(body)
-    return cache[key]
+    # 不能用 id(body)：复合体的 PartView 是临时对象，上一对部件释放后地址可能被
+    # 下一对复用，而缓存里还留着旧部件的世界多面体——会把 A 的几何当成 B 的。
+    # 用对象本身作键会让缓存持有强引用，地址在缓存生命周期内就不再被复用。
+    if body not in cache:
+        cache[body] = _polytope(body)
+    return cache[body]
 
 
 def _polytope(body: RigidBody) -> Polytope | None:
@@ -558,6 +561,77 @@ def curved_ground_toi(
     return t
 
 
+def _omega_bound(body: RigidBody, max_time: float) -> float:
+    """窗口内 |omega| 的上界；与 ``integrate_pose`` 同阶的中点积分采样。
+
+    保守推进要的是整个窗口的最大转速，不能只取起始角速度。这里不修改物体状态，
+    只沿自由转动路径采样若干姿态（最多 64 段），避免误用 ``angular_speed_bound``
+    那种由最小主惯量给出的、对细长体大几个数量级的松界。
+    """
+    if body.is_static or max_time <= 0.0:
+        return 0.0
+    if not hasattr(body, "inverse_inertia_world") or not hasattr(body, "angular_momentum"):
+        return vec3.length(getattr(body, "angular_velocity", (0.0, 0.0, 0.0)))
+    peak = vec3.length(body.angular_velocity)
+    if peak == 0.0:
+        return 0.0
+    segments = min(64, max(1, math.ceil(peak * max_time / 0.25)))
+    dt = max_time / segments
+    orientation = body.orientation
+    for _ in range(segments):
+        midpoint = quat.quat_integrate(orientation, body.angular_velocity, 0.5 * dt)
+        omega_mid = body.inverse_inertia_world(body.angular_momentum, orientation=midpoint)
+        peak = max(peak, vec3.length(omega_mid))
+        orientation = quat.quat_integrate(orientation, omega_mid, dt)
+    return peak
+
+
+def _compound_conservative_toi(
+    view_a, view_b, omega_a: float, omega_b: float, max_time: float
+) -> float | None:
+    """旋转部件的圆弧轨迹相对切线近似的保守推进时刻。
+
+    部件中心绕父质心走半径 rho 的圆弧。切到 v + omega×r 当常速度会丢掉
+    二阶量；但任意表面点相对父质心的速度不超过 ``omega*(rho + R)``，于是用
+    当前间隙除以这个上界得到的时刻不会晚于真实接触。它只兜住旋转带来的
+    额外接近量，平移部分仍由委托分派路径的法向投影负责。
+    """
+    if omega_a <= 0.0 and omega_b <= 0.0:
+        return None
+    if isinstance(view_a.geometry, CompoundGeometry) or isinstance(view_b.geometry, CompoundGeometry):
+        return None
+    gap, point_a, point_b, _simplex = _gjk.distance(view_a, view_b)
+    if gap <= 0.0:
+        return None
+    delta = vec3.sub(point_b, point_a)
+    length = vec3.length(delta)
+    if length <= 1e-12:
+        return None
+    normal = vec3.scale(delta, 1.0 / length)
+
+    com_a = getattr(view_a, "com_velocity", view_a.linear_velocity)
+    com_b = getattr(view_b, "com_velocity", view_b.linear_velocity)
+    relative = vec3.sub(com_b, com_a)
+    approach = -(
+        relative[0] * normal[0]
+        + relative[1] * normal[1]
+        + relative[2] * normal[2]
+    )
+    orbit_a = getattr(view_a, "orbit_radius", 0.0)
+    orbit_b = getattr(view_b, "orbit_radius", 0.0)
+    closing = (
+        max(0.0, approach)
+        + omega_a * (orbit_a + view_a.geometry.bounding_radius())
+        + omega_b * (orbit_b + view_b.geometry.bounding_radius())
+    )
+    if closing <= _MIN_CLOSING:
+        return None
+    t = (gap + _CONTACT_OVERLAP) / closing
+    if t < 0.0 or t > max_time:
+        return None
+    return t
+
+
 def compound_pair_toi(
     body_a: RigidBody,
     body_b: RigidBody,
@@ -571,19 +645,52 @@ def compound_pair_toi(
     表现为"还没接触就被弹开"。
 
     部件速度用 ``v + ω × r`` 换算（见 ``body.PartView``）。用整体质心速度会
-    得出"旋转中的哑铃没有接近"——高速自转的复合体就会穿模。
+    得出"旋转中的哑铃没有接近"——高速自转的复合体就会穿模。但瞬时的
+    ``ω × r`` 只切线近似圆弧轨迹，二阶误差仍会漏碰撞；这里再用
+    ``ω·(ρ + R)`` 的保守上界兜底，取两者更早的时刻。
+
+    代价是旋转组合体可能多切几刀（偏早只做一次空探测，不扣事件预算），
+    换的是不漏切分。
     """
     earliest: float | None = None
     window = max_time
+    omega_a = _omega_bound(body_a, max_time)
+    omega_b = _omega_bound(body_b, max_time)
 
     for _index_a, view_a in iter_parts(body_a):
         for _index_b, view_b in iter_parts(body_b):
             t = _dispatch_toi(view_a, view_b, window, cache)
+            conservative = _compound_conservative_toi(
+                view_a, view_b, omega_a, omega_b, window
+            )
+            if conservative is not None and (t is None or conservative < t):
+                t = conservative
             if t is not None and (earliest is None or t < earliest):
                 earliest = t
                 window = t    # 窗口收窄：后续只关心更早的事件
 
     return earliest
+
+
+def _compound_conservative_ground_toi(
+    view, omega: float, ground: GroundPlane, max_time: float
+) -> float | None:
+    """与物体对同款的旋转保守上界，只是法向固定为 +Z。"""
+    if omega <= 0.0 or isinstance(view.geometry, CompoundGeometry):
+        return None
+    lowest = support_world(view, (0.0, 0.0, -1.0))
+    gap = lowest[2] - ground.z
+    if gap < 0.0:
+        return None
+    com_v = getattr(view, "com_velocity", view.linear_velocity)
+    orbit = getattr(view, "orbit_radius", 0.0)
+    closing = max(0.0, -com_v[2]) + omega * (orbit + view.geometry.bounding_radius())
+    if closing <= _MIN_CLOSING:
+        return None
+    t = (gap + _CONTACT_OVERLAP) / closing
+    if t < 0.0 or t > max_time:
+        return None
+    return t
 
 
 def compound_ground_toi(
@@ -592,12 +699,16 @@ def compound_ground_toi(
     max_time: float,
     cache: dict | None = None,
 ) -> float | None:
-    """复合体与地面：逐部件预测，取最早时刻。"""
+    """复合体与地面：逐部件预测，取最早时刻（含旋转保守上界）。"""
     earliest: float | None = None
     window = max_time
+    omega = _omega_bound(body, max_time)
 
     for _index, view in iter_parts(body):
         t = ground_toi(view, ground, window, cache)
+        conservative = _compound_conservative_ground_toi(view, omega, ground, window)
+        if conservative is not None and (t is None or conservative < t):
+            t = conservative
         if t is not None and (earliest is None or t < earliest):
             earliest = t
             window = t

@@ -27,7 +27,7 @@ import math
 import os
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 from src.geom.geometry import (
     BoxGeometry,
@@ -260,28 +260,39 @@ def _create_hull(geom: ConvexHullGeometry) -> bpy.types.Object:
 
 
 def _create_compound(geom: CompoundGeometry) -> bpy.types.Object:
-    """组合体：逐部件建网格 → 按部件位姿摆好 → join 成一个物体。
+    """组合体：把各部件顶点直接变换到**质心坐标系**后合成一张网格。
 
-    必须用 ``geom.parts`` 而不是场景里的原始部件位姿：构造复合几何时，
-    整体已经被平移到质心、旋转到惯量主轴系，部件的局部位姿也一并换了坐标系。
-    用原始位姿渲染，形状会和碰撞形状整体错开（同一个坑见 ``_create_hull``）。
+    旧做法用 ``join()``：Blender 会保留活动部件的 origin/旋转，随后
+    ``create_object`` 又把物体 origin 改成物理质心，于是整张网格相对
+    碰撞形状偏移了第一个部件的位姿（实测可达 0.5 m）。
+
+    这里不再依赖活动对象：每个顶点按 ``v_local = R_part·v + p_part`` 烘进
+    质心系，得到一个 origin 就在质心的独立 Mesh。``create_object`` 随后
+    写入的刚体位姿因此可以逐位对应物理引擎的 ``RigidBody.position``。
     """
-    pieces: list[bpy.types.Object] = []
+    vertices: list[tuple[float, float, float]] = []
+    faces: list[tuple[int, ...]] = []
+
     for part in geom.parts:
         child = _create_mesh(part.geometry)
-        child.rotation_mode = "QUATERNION"
-        child.rotation_quaternion = part.orientation
-        child.location = part.position
-        pieces.append(child)
+        mesh = child.data
+        rotation = Quaternion(tuple(part.orientation))
+        offset = Vector(tuple(part.position))
+        base = len(vertices)
+        for vertex in mesh.vertices:
+            vertices.append(tuple(offset + rotation @ vertex.co))
+        for polygon in mesh.polygons:
+            faces.append(tuple(base + index for index in polygon.vertices))
+        bpy.data.objects.remove(child, do_unlink=True)
+        bpy.data.meshes.remove(mesh)
 
-    bpy.ops.object.select_all(action="DESELECT")
-    for piece in pieces:
-        piece.select_set(True)
-    bpy.context.view_layer.objects.active = pieces[0]
-    if len(pieces) > 1:
-        bpy.ops.object.join()
+    combined = bpy.data.meshes.new("compound")
+    combined.from_pydata(vertices, [], faces)
+    combined.validate()
+    combined.update()
 
-    obj = bpy.context.active_object
+    obj = bpy.data.objects.new("compound", combined)
+    bpy.context.collection.objects.link(obj)
     _shade_smooth(obj)
     return obj
 
