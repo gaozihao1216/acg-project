@@ -45,7 +45,15 @@ python Code/scripts/bench_pipeline.py --experiments E2 E5 E7 --sizes 10
 python Code/scripts/bench_formal.py --trials 5 --profile --out results/performance/formal
 ```
 
-详见[采样窗口、输出字段与验收记录](../docs/experiments/04_bench_pipeline.md)。
+V0 与候选的正式对照由 `scripts/bench_paired.py` 完成：默认 10 轮交替、bootstrap 95%
+置信区间、单独逐步 P95，并逐物理步比对状态与接触缓存摘要。
+
+```powershell
+python Code/scripts/bench_paired.py --experiment E7 --size 500 --opts A1 A2 A3 --rounds 10
+```
+
+详见[采样窗口、输出字段与验收记录](../docs/experiments/04_bench_pipeline.md)与
+[优化实验方案](../docs/experiments/05_optimization_plan.md)。
 
 ---
 
@@ -319,6 +327,7 @@ Code/
 │   ├── bench_massprops.py         质量属性误差研究（N 的影响、修正公式极限）
 │   ├── bench_warm_start.py        暖启动 A/B 对照（开/关 × 迭代次数）
 │   ├── bench_pipeline.py          逐子步分阶段计时与工作量（E1–E7）
+│   ├── bench_paired.py            V0/候选交替配对、置信区间与逐步一致性
 │   ├── bench_formal.py            正式统计、加速比与四类图表
 │   ├── bench_contact_load.py      接触负载基准（原始/独占阶段/cProfile 三遍）
 │   └── sync_docs.py               把能力表 / 基准数字 / 产物大小同步进文档

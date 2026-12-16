@@ -62,12 +62,19 @@ from src.physics.world import PhysicsWorld
 from src.scene.scene_spec import SceneSpec
 
 
-def config_fingerprint(scene: dict, seed: int, staggered: bool) -> str:
+def config_fingerprint(scene: dict, seed: int, staggered: bool,
+                       warmup: int, steps: int, scene_sha256: str,
+                       opt: list[str] | None = None) -> str:
+    """冻结输入指纹：仿真参数 + 种子 + 完整场景 + 窗口 + 优化开关。"""
     payload = {
         "simulation": scene["simulation"],
         "seed": seed,
         "staggered": staggered,
         "object_count": len(scene["objects"]),
+        "scene_sha256": scene_sha256,
+        "warmup_steps": warmup,
+        "steps": steps,
+        "optimization_flags": sorted(opt or ()),
     }
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
@@ -75,18 +82,29 @@ def config_fingerprint(scene: dict, seed: int, staggered: bool) -> str:
 
 
 def prepare(experiment: str, size: int, seed: int, staggered: bool,
-            warmup_steps, steps, *, broadphase: str | None = None):
+            warmup_steps, steps, *, broadphase: str | None = None,
+            opt: list[str] | None = None):
     """构造世界、独立预热，返回预热快照与实际采样窗口。"""
     scene = make_scene(experiment, size, seed, staggered=staggered)
     if broadphase is not None:
         scene["simulation"]["broadphase"] = broadphase
+    scene_sha256 = hashlib.sha256(
+        json.dumps(scene, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
     world = PhysicsWorld.from_scene(SceneSpec.from_dict(scene))
+    for flag in opt or ():
+        setattr(world.solver, f"opt_{flag.lower()}", True)
     total = round(world.simulation.duration / world.simulation.physics_dt)
     warmup, length = measurement_window(experiment, total, warmup_steps, steps)
     for _ in range(warmup):
         world.step()
+    if world.step_count != warmup:
+        raise AssertionError(f"{experiment}: warmup step_count mismatch")
     world.check_finite()
-    return world, length, config_fingerprint(scene, seed, staggered), scene
+    fingerprint = config_fingerprint(
+        scene, seed, staggered, warmup, length, scene_sha256, opt,
+    )
+    return world, length, warmup, fingerprint, scene_sha256, scene
 
 
 def raw_trial(base, steps: int) -> tuple[float, str]:
@@ -156,9 +174,9 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
     override = args.window_map.get(experiment, {})
     warmup_steps = override.get("warmup_steps", args.warmup_steps)
     steps = override.get("steps", args.steps)
-    base, length, fingerprint, scene = prepare(
+    base, length, warmup, fingerprint, scene_sha256, scene = prepare(
         experiment, size, args.seed, args.staggered,
-        warmup_steps, steps,
+        warmup_steps, steps, opt=args.opt,
     )
     samples = []
     digests = []
@@ -173,16 +191,26 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
 
     timing, _timing_ms, _workload_ms = stage_passes(base, length, digest, key)
     summary = timing.summary()
-    validate_load(experiment, summary["workload_total"])
+    try:
+        validate_load(experiment, summary["workload_total"])
+        load_validation = {"status": "ok", "error": None}
+    except ValueError as error:
+        load_validation = {"status": "failed", "error": str(error)}
+        if args.load_validation == "strict":
+            raise
     counts = summary["workload_total"]
     summary.update({
+        "load_validation": load_validation,
         "experiment": experiment,
         "size": size,
         "bodies": len(base.bodies),
         "staggered": args.staggered,
-        "warmup_steps": warmup_steps,
+        "warmup_steps": warmup,
         "steps": length,
         "config_fingerprint": fingerprint,
+        "scene_sha256": scene_sha256,
+        "optimization": sorted(args.opt),
+        "final_state_sha256": digest,
         "raw": raw_stats,
         "diagnostics": diagnose(base, length, digest),
         "toi_new_events_per_step": counts.get("toi_new_events", 0) / length,
@@ -199,9 +227,9 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
                 "reason": f"N={size} exceeds --baseline-max-size={args.baseline_max_size}",
             }
         else:
-            baseline_world, baseline_length, _, _ = prepare(
+            baseline_world, baseline_length, _, _, _, _ = prepare(
                 experiment, size, args.seed, args.staggered,
-                warmup_steps, steps, broadphase="brute",
+                warmup_steps, steps, broadphase="brute", opt=args.opt,
             )
             if baseline_length != length:
                 raise AssertionError(f"{key}: baseline window differs")
@@ -230,7 +258,7 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
 
 
 FORMAL_FIELDS = [
-    "experiment", "size", "bodies", "staggered", "steps", "config_fingerprint",
+    "experiment", "size", "bodies", "staggered", "steps", "config_fingerprint", "scene_sha256", "optimization", "final_state_sha256",
     "median_ms", "p95_ms", "min_ms", "max_ms", "range_ms", "samples",
     "peak_penetration_mm", "final_penetration_mm", "final_max_speed",
     "toi_new_events_per_step", "toi_new_events", "toi_empty_probes",
@@ -250,6 +278,9 @@ def _row(summary: dict) -> dict:
         "staggered": summary["staggered"],
         "steps": summary["steps"],
         "config_fingerprint": summary["config_fingerprint"],
+        "scene_sha256": summary["scene_sha256"],
+        "optimization": ",".join(summary["optimization"]),
+        "final_state_sha256": summary["final_state_sha256"],
         "median_ms": raw["median_ms"],
         "p95_ms": raw["p95_ms"],
         "min_ms": raw["min_ms"],
@@ -407,11 +438,15 @@ def main() -> int:
     parser.add_argument("--steps", type=int)
     parser.add_argument("--windows", help='按实验覆盖窗口，例如 \'{"E4":{"warmup_steps":0,"steps":60}}\'')
     parser.add_argument("--staggered", action="store_true")
+    parser.add_argument("--opt", nargs="+", choices=["A1", "A2", "A3"], default=[],
+                        help="P4 求解器优化开关；省略为 V0")
     parser.add_argument("--seed", type=int, default=BASE_SEED)
     parser.add_argument("--baseline", choices=["none", "brute"], default="brute")
     parser.add_argument("--baseline-max-size", type=int, default=50)
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--no-plots", action="store_true")
+    parser.add_argument("--load-validation", choices=["strict", "record"], default="strict",
+                        help="目标负载缺失时中止或仅记录（E4 后期窗口用 record）")
     parser.add_argument("--out", default="results/performance/formal")
     args = parser.parse_args()
     if args.trials < 5:

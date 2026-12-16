@@ -40,6 +40,8 @@ class RigidBody:
         "friction",
         "is_static",
         "_inverse_cache_key", "_inverse_cache_matrix",
+        "_omega_cache_key", "_omega_cache_value",
+        "angular_velocity_cache_enabled",
         "_support_rotation",
     )
 
@@ -105,6 +107,8 @@ class RigidBody:
         self.angular_momentum = (0.0, 0.0, 0.0)
         self.force = (0.0, 0.0, 0.0)
         self.torque = (0.0, 0.0, 0.0)
+        # P4-A1：按刚体实例控制，仅由 solve() 在本世界的作用域内临时打开
+        self.angular_velocity_cache_enabled = False
 
     # -- 构造 -------------------------------------------------------------
 
@@ -163,6 +167,16 @@ class RigidBody:
     @property
     def angular_velocity(self):
         """世界角速度是当前姿态与世界角动量的派生量，避免重复状态失同步。"""
+        if self.is_static:
+            return (0.0, 0.0, 0.0)
+        if getattr(self, "angular_velocity_cache_enabled", False):
+            key = (self.orientation, self.inv_inertia_local, self.angular_momentum)
+            if getattr(self, "_omega_cache_key", None) == key:
+                return self._omega_cache_value
+            value = self.inverse_inertia_world(self.angular_momentum)
+            self._omega_cache_key = key
+            self._omega_cache_value = value
+            return value
         return self.inverse_inertia_world(self.angular_momentum)
 
     @angular_velocity.setter

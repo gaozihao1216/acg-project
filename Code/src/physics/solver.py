@@ -123,6 +123,34 @@ def _relative_velocity(
     return vec3.sub(vb, va)
 
 
+def _relative_velocity_fast(
+    body_a: RigidBody, body_b: RigidBody, r_a, r_b
+) -> tuple[float, float, float]:
+    """A2：内联 ``v + ω × r``，避免两次 velocity_at 元组与一次 sub 元组。
+
+    运算顺序与 ``velocity_at`` + ``vec3.sub`` 逐项一致，不改变浮点结果。
+    """
+    va = (0.0, 0.0, 0.0) if body_a.is_static else None
+    vb = (0.0, 0.0, 0.0) if body_b.is_static else None
+    if va is None:
+        w = body_a.angular_velocity
+        v = body_a.linear_velocity
+        va = (
+            v[0] + (w[1] * r_a[2] - w[2] * r_a[1]),
+            v[1] + (w[2] * r_a[0] - w[0] * r_a[2]),
+            v[2] + (w[0] * r_a[1] - w[1] * r_a[0]),
+        )
+    if vb is None:
+        w = body_b.angular_velocity
+        v = body_b.linear_velocity
+        vb = (
+            v[0] + (w[1] * r_b[2] - w[2] * r_b[1]),
+            v[1] + (w[2] * r_b[0] - w[0] * r_b[2]),
+            v[2] + (w[0] * r_b[1] - w[1] * r_b[0]),
+        )
+    return (vb[0] - va[0], vb[1] - va[1], vb[2] - va[2])
+
+
 def _apply_pair_impulse(
     body_a: RigidBody,
     body_b: RigidBody,
@@ -156,6 +184,7 @@ class SequentialImpulseSolver:
         "restitution_threshold",
         "warm_start",
         "contacts",
+        "opt_a1", "opt_a2", "opt_a3",
     )
 
     def __init__(
@@ -182,6 +211,10 @@ class SequentialImpulseSolver:
         self.slop = float(slop)
         self.restitution_threshold = float(restitution_threshold)
         self.warm_start = bool(warm_start)
+        # P4 A1–A3 实验开关，默认全部关闭（V0）
+        self.opt_a1 = False
+        self.opt_a2 = False
+        self.opt_a3 = False
 
         #: 键 = (body_a 索引, body_b 索引, feature_id)
         #: 值 = (法向累积冲量, 时间戳, 子步号)
@@ -202,10 +235,18 @@ class SequentialImpulseSolver:
         constraints: list[_Constraint] = []
         self.contacts.slop = self.slop
         self.contacts.begin_query()
+        relative = _relative_velocity_fast if self.opt_a2 else _relative_velocity
 
         for manifold in manifolds:
             body_a = get_body(manifold.body_a)
             body_b = get_body(manifold.body_b)
+            # A3：同一流形内这些量不随接触点变化，按流形取一次
+            friction = manifold.friction
+            restitution = manifold.restitution
+            cached_radii = (
+                [b.bounding_radius for b in (body_a, body_b) if b.geometry is not None]
+                if self.opt_a3 else None
+            )
 
             for point in manifold.points:
                 constraint = _Constraint()
@@ -213,7 +254,7 @@ class SequentialImpulseSolver:
                 constraint.body_a = body_a
                 constraint.body_b = body_b
                 constraint.normal = point.normal
-                constraint.friction = manifold.friction
+                constraint.friction = friction
                 constraint.h = h
                 constraint.cache_entry = self.contacts.bind(point, constraint.key, body_a, body_b)
                 constraint.anchor_a, constraint.anchor_b = point.local_anchor_a, point.local_anchor_b
@@ -246,18 +287,21 @@ class SequentialImpulseSolver:
                     continue
 
                 # --- 捕获碰撞前的接近速度 ---
-                v_rel = _relative_velocity(body_a, body_b, constraint.r_a, constraint.r_b)
+                v_rel = relative(body_a, body_b, constraint.r_a, constraint.r_b)
                 initial_normal_velocity = vec3.dot(v_rel, constraint.normal)
 
                 # 恢复系数只在"撞得够快"时生效，否则静置物体会无限微弹
                 if initial_normal_velocity < -self.restitution_threshold:
-                    bounce = -manifold.restitution * initial_normal_velocity
+                    bounce = -restitution * initial_normal_velocity
                 else:
                     bounce = 0.0
 
                 # Baumgarte：把超出容差的穿透，按比例转成"分离速度"
                 excess = max(0.0, point.penetration - self.slop)
-                radii = [b.bounding_radius for b in (body_a, body_b) if b.geometry is not None]
+                radii = (
+                    cached_radii if self.opt_a3
+                    else [b.bounding_radius for b in (body_a, body_b) if b.geometry is not None]
+                )
                 correction_limit = min(.05, .2 * min(radii, default=1))
                 bias = min(self.baumgarte * excess, correction_limit) / h
 
@@ -273,8 +317,9 @@ class SequentialImpulseSolver:
         """求解一次法向约束（单侧，只能推开）。"""
         body_a = constraint.body_a
         body_b = constraint.body_b
+        relative = _relative_velocity_fast if self.opt_a2 else _relative_velocity
 
-        v_rel = _relative_velocity(body_a, body_b, constraint.r_a, constraint.r_b)
+        v_rel = relative(body_a, body_b, constraint.r_a, constraint.r_b)
         vn = vec3.dot(v_rel, constraint.normal)
 
         # 需要补上的速度差，除以有效质量得到冲量增量
@@ -317,7 +362,8 @@ class SequentialImpulseSolver:
                 constraint.accumulated_t2 = 0.0
             return
 
-        v_rel = _relative_velocity(body_a, body_b, constraint.r_a, constraint.r_b)
+        relative = _relative_velocity_fast if self.opt_a2 else _relative_velocity
+        v_rel = relative(body_a, body_b, constraint.r_a, constraint.r_b)
 
         vt1 = vec3.dot(v_rel, constraint.t1)
         vt2 = vec3.dot(v_rel, constraint.t2)
@@ -499,6 +545,30 @@ class SequentialImpulseSolver:
         ----
         int : 实际参与求解的接触点数量，可用于日志与性能统计
         """
+        touched = self._enable_a1_cache(manifolds, get_body) if self.opt_a1 else []
+        try:
+            return self._solve_impl(manifolds, get_body, h)
+        finally:
+            for body, previous in touched:
+                body.angular_velocity_cache_enabled = previous
+
+    def _enable_a1_cache(self, manifolds, get_body) -> list:
+        """只在本次求解涉及的刚体实例上临时开启角速度缓存。"""
+        touched = []
+        seen = set()
+        for manifold in manifolds:
+            for index in (manifold.body_a, manifold.body_b):
+                body = get_body(index)
+                if id(body) in seen:
+                    continue
+                seen.add(id(body))
+                previous = getattr(body, "angular_velocity_cache_enabled", False)
+                if not previous:
+                    body.angular_velocity_cache_enabled = True
+                    touched.append((body, previous))
+        return touched
+
+    def _solve_impl(self, manifolds, get_body, h: float) -> int:
         constraints = self._build_constraints(manifolds, get_body, h)
         if not constraints:
             return 0
