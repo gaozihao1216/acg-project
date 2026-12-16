@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.make_bench_scenes import make_scene
+from scripts.bench_pipeline import flatten, run_case, write_outputs
 from src.physics.profiler import MODULES, StepProfiler
 from src.physics.world import PhysicsWorld
 from src.scene.scene_spec import SceneSpec
@@ -106,6 +107,147 @@ class StageProfilerTests(unittest.TestCase):
             payload = json.loads(json_path.read_text(encoding="utf-8"))
             self.assertEqual(payload["method"], "step_profiler/1")
             self.assertEqual(payload["summary"]["substeps"], len(profiler.records))
+
+    def test_summary_csv_percentages(self):
+        result = run_case("E5", 5, steps=6)
+        rows = [flatten(r, "E5", 5) for r in result["records"]]
+        with tempfile.TemporaryDirectory() as directory:
+            write_outputs(Path(directory), {"results": [result]}, rows)
+            with (Path(directory) / "summary.csv").open(encoding="utf-8-sig") as handle:
+                row = next(csv.DictReader(handle))
+            pct = [float(v) for k, v in row.items() if k.startswith("pct_")]
+            self.assertEqual(len(pct), len(MODULES))
+            self.assertAlmostEqual(sum(pct), 100)
+            self.assertEqual(int(row["new_contact_pairs"]), 4)
+            self.assertGreater(int(row["event_velocity_changed_bodies"]), 0)
+            self.assertEqual(result["summary"]["mode"], "separate")
+
+    def test_redetected_body_count_includes_misses(self):
+        # 首次触地时，全部 25 个动态体都做地面检测，只有 1 个命中。
+        event = collect("E4", 25, 36).summary()["events"][0]
+        self.assertEqual(event["redetected_bodies"], 25)
+        self.assertEqual(event["contacting_bodies"], 1)
+        self.assertEqual(event["resolved_bodies"], 1)
+        self.assertEqual(event["velocity_changed_bodies"], 1)
+
+    def test_redetected_without_ground(self):
+        world = make_world("E5", 20)
+        world.ground = None
+        with StepProfiler(world, "workload") as profiler:
+            world.step()
+        event = profiler.summary()["events"][0]
+        self.assertEqual(event["redetected_bodies"], 2)
+        self.assertEqual(event["contacting_bodies"], 2)
+
+    def test_measurement_window(self):
+        result = run_case("E2", 4)
+        self.assertEqual(result["records"][0]["step"], 130)
+        self.assertEqual(len(result["records"]), 30 * 3)
+        self.assertGreaterEqual(result["summary"]["workload_total"]["new_ground_pairs"], 4)
+        with self.assertRaisesRegex(ValueError, "new_ground_pairs"):
+            run_case("E2", 4, warmup_steps=0, steps=12)
+        with self.assertRaisesRegex(ValueError, "target load"):
+            run_case("E6", 10, steps=12)
+        with self.assertRaisesRegex(ValueError, "invalid window"):
+            run_case("E1", 10, warmup_steps=120)
+
+    def test_e2_initial_overlap(self):
+        world = make_world("E2", 10)
+        self.assertEqual(world.max_penetration(), 0.0)
+        self.assertEqual(world._current_contacts(), [])
+        for _ in range(12):
+            self.assertEqual(world.step(), 0)
+
+    def test_e7_exact_body_count(self):
+        for count in range(1, 16):
+            with self.subTest(count=count):
+                self.assertEqual(len(make_scene("E7", count)["objects"]), count)
+
+    def test_e7_contact_components(self):
+        world = make_world("E7", 10)
+        for _ in range(180):
+            world.step()
+        edges = {(m.body_a, m.body_b) for m in world._current_contacts()
+                 if not world.get_body(m.body_a).is_static and not world.get_body(m.body_b).is_static}
+        self.assertEqual(edges, {(1, 2), (2, 3), (3, 4), (6, 7), (7, 8), (8, 9)})
+        # 只扰动第一组，第二组的状态应与无扰动对照逐位一致。
+        import copy
+        reference = copy.deepcopy(world)
+        world.bodies[4].linear_velocity = (1.0, 0.0, 0.0)
+        for _ in range(5):
+            world.step()
+            reference.step()
+        self.assertNotEqual(state(world)[:5], state(reference)[:5])
+        self.assertEqual(state(world)[5:], state(reference)[5:])
+
+    def test_world_isolation_and_attachment_guard(self):
+        world, other = make_world("E1", 10), make_world("E3", 10)
+        with StepProfiler(world) as profiler:
+            other.step()
+            self.assertFalse(profiler.records)
+            with self.assertRaises(RuntimeError):
+                StepProfiler(other).attach()
+            with self.assertRaises(RuntimeError):
+                with profiler:
+                    self.fail("nested profiler was accepted")
+            world.step()
+            self.assertEqual(len(profiler.records), 1)
+        with StepProfiler(other) as profiler:
+            other.step()
+        self.assertEqual(len(profiler.records), 3)
+
+    def test_simultaneous_collisions(self):
+        for staggered, expected in ((False, 19), (True, 47)):
+            world = PhysicsWorld.from_scene(SceneSpec.from_dict(
+                make_scene("E5", 50, staggered=staggered)))
+            with StepProfiler(world, "workload") as profiler:
+                world.run()
+            counts = profiler.summary()["workload_total"]
+            self.assertEqual(counts["new_contact_pairs"], 47)
+            self.assertEqual(counts["toi_new_events"], expected)
+
+    def test_legacy_snapshot(self):
+        import pickle
+        from scripts.bench_contact_load import build, measure
+        world = build("stack", 10)
+        del world.profiler, world.last_probe_count, world.solver.contacts.stats
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            snapshot = base / "stack_10.pickle"
+            data = pickle.dumps(world)
+            snapshot.write_bytes(data)
+            result = measure("stack", 10, 1, base, False, inputs=base, stage_profile=True)
+            self.assertTrue(result["deterministic"])
+            self.assertEqual(result["stage_profile"]["mode"], "separate")
+            self.assertEqual(snapshot.read_bytes(), data)
+
+    def test_exception_restores_bindings(self):
+        from unittest.mock import patch
+        from src.physics import narrowphase
+        world = make_world("E1", 10)
+        original = PhysicsWorld.substep, narrowphase.detect_pair
+        with patch.object(PhysicsWorld, "_integrate_positions", side_effect=RuntimeError("test")):
+            with self.assertRaisesRegex(RuntimeError, "test"):
+                with StepProfiler(world) as profiler:
+                    world.step()
+        self.assertEqual((PhysicsWorld.substep, narrowphase.detect_pair), original)
+        self.assertFalse(profiler.records)
+        self.assertIsNone(world.profiler)
+        self.assertIsNone(world.solver.contacts.stats)
+
+    def test_separate_modes(self):
+        from unittest.mock import patch
+        world = make_world("E5", 5)
+        with patch("src.physics.profiler._body_snapshot", side_effect=AssertionError):
+            with StepProfiler(world, "timing") as timing:
+                self.assertIsNone(world.profiler)
+                world.step()
+        self.assertFalse(timing.summary()["workload_total"])
+        self.assertTrue(timing.records[0]["percent"])
+        with StepProfiler(make_world("E5", 5), "workload") as workload:
+            workload.world.step()
+        self.assertFalse(workload.summary()["percent_by_module"])
+        self.assertTrue(workload.summary()["events"])
 
 
 if __name__ == "__main__":

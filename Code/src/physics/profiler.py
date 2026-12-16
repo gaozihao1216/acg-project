@@ -40,14 +40,20 @@
     prof.summary()
     prof.to_csv("per_substep.csv")
 
-采集器只在 attach 期间改变函数绑定，detach 后逐项还原；挂上/摘下均不改
-物理状态。同一时刻只应有一个世界处于采集状态（wrapper 是模块级的）。
+默认 full 用于调试。timing 不做事件快照，workload 不给各模块计时。
+每次仅允许挂载一个采集器，且只采集挂载线程中指定世界的子步。
+new_contact_pairs 统计相邻全局扫描间新增的接触对，包含地面接触。
+redetected_bodies 覆盖探测及随后的全局复核，按实际窄相入口去重，
+contacting_bodies 只统计全局复核命中的刚体，两者均排除地面。
 """
 from __future__ import annotations
 
+import copy
 import csv
 import json
 from pathlib import Path
+from enum import Enum
+from threading import Lock, get_ident
 import time
 
 from . import narrowphase as narrowphase_module
@@ -57,6 +63,14 @@ from .broadphase import BruteForceBroadphase, SpatialHashBroadphase
 from .contact import GROUND_BODY
 from .contact_cache import ContactManager
 from .solver import SequentialImpulseSolver
+
+class ProfilerMode(str, Enum):
+    TIMING = "timing"
+    WORKLOAD = "workload"
+    FULL = "full"
+
+
+_ATTACH_LOCK = Lock()
 
 MODULES = (
     "Integration",
@@ -97,6 +111,10 @@ def _new_workload() -> dict:
         "detect_pair_queries": 0,
         "detect_pair_confirmed": 0,
         "global_scan_calls": 0,
+        "new_contact_pairs": 0,
+        "new_ground_pairs": 0,
+        "ground_manifolds": 0,
+        "dynamic_pair_manifolds": 0,
         "global_manifolds_total": 0,
         "global_contact_points_total": 0,
         "global_manifolds_last": 0,
@@ -118,6 +136,7 @@ def _new_workload() -> dict:
         "event_state_changed_bodies": 0,
         "event_velocity_changed_bodies": 0,
         "event_redetected_bodies": 0,
+        "event_contacting_bodies": 0,
         "event_resolved_bodies": 0,
     }
     data.update({key: 0 for key in _CACHE_KEYS})
@@ -127,7 +146,11 @@ def _new_workload() -> dict:
 class StepProfiler:
     """采集一个 ``PhysicsWorld`` 的逐子步模块耗时与工作量。"""
 
-    def __init__(self, world) -> None:
+    def __init__(self, world, mode: ProfilerMode | str = ProfilerMode.FULL) -> None:
+        self.mode = ProfilerMode(mode)
+        self.timing = self.mode != ProfilerMode.WORKLOAD
+        self.counting = self.mode != ProfilerMode.TIMING
+        self._previous_pairs = set()
         self.world = world
         self.records: list[dict] = []
         self._stack: list[list] = []
@@ -144,7 +167,31 @@ class StepProfiler:
     def attach(self) -> "StepProfiler":
         if self._attached:
             return self
+        if not _ATTACH_LOCK.acquire(blocking=False):
+            raise RuntimeError("已有活动的 StepProfiler，请先退出其采集上下文")
+        try:
+            self._thread = get_ident()
+            self._old_profiler = self.world.profiler
+            self._old_stats = self.world.solver.contacts.stats
+        except BaseException:
+            _ATTACH_LOCK.release()
+            raise
+        self._attached = True
+        try:
+            self._install()
+        except BaseException:
+            self.detach()
+            raise
+        return self
+
+    def _install(self) -> None:
         world = self.world
+        if self.counting:
+            # 预热结束时已有的接触不算窗口内新出现的物体对。
+            # 隔离这次基线扫描，保留世界上一子步的宽阶段统计和候选计数。
+            candidates = copy.deepcopy(world.broadphase).candidate_pairs(world.bodies)
+            initial = narrowphase_module.detect_contacts(world.bodies, world.ground, candidates)
+            self._previous_pairs = {(m.body_a, m.body_b) for m in initial}
         # PhysicsWorld / broadphase / solver 都用了 __slots__，只能改类方法。
         # 因此同一时刻只允许一个 StepProfiler 处于 attach 状态。
         world_cls = world_module.PhysicsWorld
@@ -165,10 +212,14 @@ class StepProfiler:
                               on_result=self._count_global_manifolds)
             self._wrap_module(module, "detect_pair", "Narrowphase",
                               on_result=self._count_pair_manifold)
-        for name, kind in (("_collide_points", "narrowphase_object_checks"),
-                           ("_part_ground_points", "narrowphase_ground_checks")):
-            self._wrap_module(narrowphase_module, name, "Narrowphase",
-                              on_result=lambda _result, _args, k=kind: self._count_narrow_check(k))
+        if self.counting:
+            # 以下入口都在上层窄相查询内部，纯计时遍无需重复包装。
+            self._wrap_module(narrowphase_module, "_collide_pair", "Narrowphase",
+                              on_result=self._count_object_pair)
+            for name, kind in (("_collide_points", "narrowphase_object_checks"),
+                               ("_part_ground_points", "narrowphase_ground_checks")):
+                self._wrap_module(narrowphase_module, name, "Narrowphase",
+                                  on_result=lambda _result, _args, k=kind: self._count_narrow_check(k))
         for name in ("collide_sphere_sphere", "collide_sphere_box", "collide_sphere_hull"):
             self._wrap_module(toi_module, name, "Narrowphase",
                               on_result=lambda _result, _args: self._count_narrow_check(
@@ -182,22 +233,24 @@ class StepProfiler:
         self._wrap_instance(SequentialImpulseSolver, "_warm_start_impulses", "Contact Cache")
         for name in ("bind", "store", "begin_query", "begin_substep"):
             self._wrap_instance(ContactManager, name, "Contact Cache")
-        world.solver.contacts.stats = self._cache_stats
-        world.profiler = self
-        self._attached = True
-        return self
+        if self.counting:
+            world.solver.contacts.stats = self._cache_stats
+            world.profiler = self
 
     def detach(self) -> None:
         if not self._attached:
             return
         for target, name, original in reversed(self._restore):
             setattr(target, name, original)
-        self.world.solver.contacts.stats = None
-        self.world.profiler = None
+        self.world.solver.contacts.stats = self._old_stats
+        self.world.profiler = self._old_profiler
         self._restore.clear()
         self._attached = False
+        _ATTACH_LOCK.release()
 
     def __enter__(self) -> "StepProfiler":
+        if self._attached:
+            raise RuntimeError("StepProfiler 上下文不可嵌套")
         return self.attach()
 
     def __exit__(self, *_exc) -> None:
@@ -207,18 +260,38 @@ class StepProfiler:
 
     def _wrap_instance(self, target, name: str, label: str | None, *,
                        on_result=None, boundary: bool = False) -> None:
+        if not self.counting:
+            on_result = None
+        if not boundary and not self.timing and on_result is None:
+            return
         original = getattr(target, name)
 
         def measured(*args, **kwargs):
+            if get_ident() != self._thread:
+                return original(*args, **kwargs)
             if boundary:
+                if args[0] is not self.world:
+                    current, self._current = self._current, None
+                    try:
+                        return original(*args, **kwargs)
+                    finally:
+                        self._current = current
                 self._start_substep()
                 started = time.perf_counter()
                 try:
-                    return original(*args, **kwargs)
-                finally:
-                    self._finish_substep(time.perf_counter() - started)
+                    result = original(*args, **kwargs)
+                except BaseException:
+                    self._current = self._pending = None
+                    self._stack.clear()
+                    raise
+                self._finish_substep(time.perf_counter() - started)
+                return result
             if self._current is None:
                 return original(*args, **kwargs)
+            if not self.timing:
+                result = original(*args, **kwargs)
+                on_result(result, args)
+                return result
             frame = [time.perf_counter(), 0.0]   # 耗时统一换算成毫秒存入记录
             self._stack.append(frame)
             try:
@@ -268,13 +341,31 @@ class StepProfiler:
 
     def _count_global_manifolds(self, result, _args) -> None:
         workload = self._workload()
+        # 按完整扫描之间的接触集合差分，同一 TOI 时刻可产生多个新接触。
+        pairs = {(m.body_a, m.body_b) for m in result}
+        new = pairs - self._previous_pairs
+        workload["new_contact_pairs"] += len(new)
+        workload["new_ground_pairs"] += sum(GROUND_BODY in pair for pair in new)
+        self._previous_pairs = pairs
+        for i, j in pairs:
+            if GROUND_BODY in (i, j):
+                workload["ground_manifolds"] += 1
+            elif not self.world.bodies[i].is_static and not self.world.bodies[j].is_static:
+                workload["dynamic_pair_manifolds"] += 1
         workload["global_scan_calls"] += 1
         workload["global_manifolds_total"] += len(result)
         workload["global_contact_points_total"] += sum(len(m.points) for m in result)
         workload["global_manifolds_last"] = len(result)
         workload["global_contact_points_last"] = sum(len(m.points) for m in result)
 
-    def _count_pair_manifold(self, result, _args) -> None:
+    def _count_object_pair(self, _result, args) -> None:
+        # 在实际窄相入口统计，包含未命中的物体对。组合体按父刚体去重。
+        if self._pending is not None:
+            self._pending["redetected"].update((args[0], args[2]))
+
+    def _count_pair_manifold(self, result, args) -> None:
+        if self._pending is not None and args[2][0] == GROUND_BODY:
+            self._pending["redetected"].add(args[2][1])
         workload = self._workload()
         workload["detect_pair_queries"] += 1
         if result is not None:
@@ -316,6 +407,7 @@ class StepProfiler:
             "label": label,
             "before": _body_snapshot(self.world.bodies),
             "constraint_bodies": set(),
+            "redetected": set(),
         }
 
     def record_persistent_contacts(self, manifolds) -> None:
@@ -335,24 +427,27 @@ class StepProfiler:
         if self._current is None:
             return
         self._workload()["toi_empty_probes"] += 1
+        self._pending = None
 
     def record_toi_event(self, pair, kind: str, manifolds, predicted_time: float) -> None:
         if self._current is None:
             return
         workload = self._workload()
         workload["toi_new_events" if kind == "new" else "toi_persistent_events"] += 1
-        redetected = set()
+        contacting = set()
         for manifold in manifolds:
             for index in (manifold.body_a, manifold.body_b):
                 if index != GROUND_BODY:
-                    redetected.add(index)
-        pending = self._pending or {"event": None, "constraint_bodies": set()}
+                    contacting.add(index)
+        pending = self._pending
+        if pending is None:
+            raise RuntimeError("TOI event without probe")
         pending["event"] = {
             "pair": self._pair_label(pair),
             "kind": kind,
             "predicted_time": predicted_time,
             "label": pending.get("label", ""),
-            "redetected": redetected,
+            "contacting": contacting,
         }
         self._pending = pending
 
@@ -373,7 +468,8 @@ class StepProfiler:
         workload = self._workload()
         workload["event_state_changed_bodies"] += changed
         workload["event_velocity_changed_bodies"] += velocity_changed
-        workload["event_redetected_bodies"] += len(event["redetected"])
+        workload["event_redetected_bodies"] += len(pending["redetected"])
+        workload["event_contacting_bodies"] += len(event["contacting"])
         resolved = len(pending.get("constraint_bodies", ()))
         workload["event_resolved_bodies"] += resolved
         self._current["events"].append({
@@ -382,7 +478,8 @@ class StepProfiler:
             "predicted_time": event["predicted_time"],
             "state_changed_bodies": changed,
             "velocity_changed_bodies": velocity_changed,
-            "redetected_bodies": len(event["redetected"]),
+            "redetected_bodies": len(pending["redetected"]),
+            "contacting_bodies": len(event["contacting"]),
             "resolved_bodies": resolved,
         })
         self._pending = None
@@ -411,7 +508,7 @@ class StepProfiler:
             "wall_ms": 0.0,
             "seconds": {name: 0.0 for name in MODULES if name != "Other"},
             "percent": {},
-            "workload": _new_workload(),
+            "workload": _new_workload() if self.counting else {},
             "events": [],
         }
         self._cache_start = dict(self._cache_stats)
@@ -424,12 +521,21 @@ class StepProfiler:
             return
         wall_ms = wall_seconds * 1000.0
         record["wall_ms"] = wall_ms
+        if not self.timing:
+            record["seconds"] = {}
         measured_ms = sum(record["seconds"].values())
-        record["seconds"]["Other"] = max(0.0, wall_ms - measured_ms)
-        for name in MODULES:
-            seconds_ms = record["seconds"][name]
-            record["percent"][name] = seconds_ms / wall_ms * 100.0 if wall_ms > 0 else 0.0
-        workload = record["workload"]
+        if self.timing:
+            record["seconds"]["Other"] = max(0.0, wall_ms - measured_ms)
+            for name in MODULES:
+                ms = record["seconds"][name]
+                record["percent"][name] = ms / wall_ms * 100.0 if wall_ms > 0 else 0.0
+        if self.counting:
+            self._finish_workload(record["workload"])
+        self.records.append(record)
+        self._current = self._pending = None
+        self._stack.clear()
+
+    def _finish_workload(self, workload) -> None:
         for key in _CACHE_KEYS:
             workload[key] = self._cache_stats[key] - self._cache_start[key]
         workload["cache_hit_rate"] = (
@@ -440,26 +546,23 @@ class StepProfiler:
             workload["warm_hits"] / workload["warm_candidates"]
             if workload["warm_candidates"] else 0.0
         )
-        self.records.append(record)
-        self._current = None
-        self._pending = None
-        self._stack.clear()
 
     # -- 输出 -------------------------------------------------------------
 
     def summary(self) -> dict:
-        seconds = {name: 0.0 for name in MODULES}
+        seconds = {name: 0.0 for name in MODULES} if self.timing else {}
         counts: dict[str, float] = {}
         events = []
         for record in self.records:
-            for name in MODULES:
+            for name in seconds:
                 seconds[name] += record["seconds"][name]
             for key, value in record["workload"].items():
                 if isinstance(value, (int, float)) and not key.endswith("_rate") and not key.endswith("_last"):
                     counts[key] = counts.get(key, 0) + value
             events.extend(record["events"])
-        total_ms = sum(seconds.values())
+        total_ms = sum(r["wall_ms"] for r in self.records)
         return {
+            "mode": self.mode.value,
             "substeps": len(self.records),
             "wall_ms": total_ms,
             "ms_per_substep": total_ms / len(self.records) if self.records else 0.0,
@@ -496,22 +599,19 @@ class StepProfiler:
                 "sim_time_s": record["sim_time"],
                 "wall_ms": record["wall_ms"],
             }
-            for name in MODULES:
+            for name in record["seconds"]:
                 row[f"ms_{_slug(name)}"] = record["seconds"][name]
                 row[f"pct_{_slug(name)}"] = record["percent"][name]
             for key, value in record["workload"].items():
                 row[f"wl_{key}"] = value
             row["events_json"] = json.dumps(record["events"], ensure_ascii=False)
             rows.append(row)
-        if not rows:
-            rows = [{
-                "step": 0, "substep": 0, "global_substep": 0,
-                "sim_time_s": 0.0, "wall_ms": 0.0, "events_json": "[]",
-            }]
+        fields = sorted(rows[0]) if rows else ["step", "substep", "global_substep",
+                                                  "sim_time_s", "wall_ms", "events_json"]
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=sorted(rows[0]))
+            writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             writer.writerows(rows)
 

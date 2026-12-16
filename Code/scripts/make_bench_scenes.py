@@ -103,12 +103,12 @@ DESCRIPTIONS = {
 
 COUNT_SEMANTICS = {
     "E1": "全部刚体数；全程零接触",
-    "E2": "全部刚体数；落地时同时撞地且彼此相接",
+    "E2": "全部刚体数；相邻盒子留 0.5 mm 间隙，同步触地",
     "E3": "全部刚体数；每 5 个堆成一列",
     "E4": "动态物体数；另有 4 面静态墙，文件内容为 count+4 个刚体",
     "E5": "全部刚体数；每 20 个组成一条球链",
     "E6": "全部刚体数；10 种几何轮转",
-    "E7": "全部刚体数；每 5 个里有 1 块静态托盘 + 4 个球",
+    "E7": "全部刚体数；每 5 个为 1 块静态托盘和一列 4 个球，末组按余数截断",
 }
 
 BUILDERS = {}
@@ -229,10 +229,8 @@ def build_e1(count: int, seed: int = BASE_SEED) -> dict:
 
 def build_e2(count: int, seed: int = BASE_SEED) -> dict:
     size = 0.5
-    # 留 0.5 mm 间隙：AABB 已经相交（宽相有候选对），落地瞬间彼此也与地面同时接触，
-    # 求解器才真正承受"瞬时 + 多体"压力。间隙为正，因此不会触发初始穿透校验；
-    # 不能再收紧到 1 mm 以内，窄相会把浮点误差判成 >1 mm 的初始嵌入。
-    spacing = size - 0.0005
+    # 保持正间隙，避免下落阶段出现侧向接触。
+    spacing = size + 0.0005
     side = max(1, math.ceil(math.sqrt(count)))
     objects = []
     for index in range(count):
@@ -335,7 +333,7 @@ def build_e4(count: int, seed: int = BASE_SEED) -> dict:
 # E5 高速连锁碰撞：多条彼此独立的球链，首球高速撞入，逐次传递
 # ---------------------------------------------------------------------------
 
-def build_e5(count: int, seed: int = BASE_SEED) -> dict:
+def build_e5(count: int, seed: int = BASE_SEED, *, staggered: bool = False) -> dict:
     radius = 0.12
     gap = 0.03
     pitch = 2.0 * radius + gap
@@ -347,6 +345,9 @@ def build_e5(count: int, seed: int = BASE_SEED) -> dict:
         lane, slot = divmod(index, lane_size)
         size_this_lane = min(lane_size, count - lane * lane_size)
         x = (slot - (size_this_lane - 1) / 2.0) * pitch
+        if staggered and slot == 0:
+            # 每条球链增加 1 ms 的名义入射延迟，保留初速度和碰撞材料。
+            x -= 12.0 * 0.001 * lane
         y = (lane - (lanes - 1) / 2.0) * lane_gap
         velocity = (12.0, 0.0, 0.0) if slot == 0 else (0.0, 0.0, 0.0)
         objects.append(_object(
@@ -425,7 +426,7 @@ def build_e7(count: int, seed: int = BASE_SEED) -> dict:
         remaining = count - cluster * group_size
         if remaining <= 0:
             break
-        dynamic_count = min(group_size - 1, remaining)
+        dynamic_count = min(group_size - 1, remaining - 1)
         ox = (cluster % side) * cluster_gap
         oy = (cluster // side) * cluster_gap
         objects.append(_object(
@@ -434,12 +435,11 @@ def build_e7(count: int, seed: int = BASE_SEED) -> dict:
             mass=500.0, restitution=0.05, friction=0.7, static=True,
         ))
         for slot in range(dynamic_count):
-            offset_x = -0.25 if slot % 2 == 0 else 0.25
-            offset_y = -0.25 if slot < 2 else 0.25
+            # 竖直排列，同组内动态球相互支撑。静态托盘不连接独立接触岛。
             objects.append(_object(
                 len(objects), f"island_{cluster:03d}_ball_{slot}",
                 {"type": "sphere", "radius": 0.15},
-                (ox + offset_x, oy + offset_y, 1.0 + slot * 0.25),
+                (ox, oy, 1.0 + slot * 0.302),
                 velocity=(0.0, 0.0, -1.0), mass=1.0,
                 restitution=0.10, friction=0.6,
             ))
@@ -460,13 +460,17 @@ BUILDERS = {
 }
 
 
-def make_scene(experiment: str, count: int, seed: int = BASE_SEED) -> dict:
+def make_scene(experiment: str, count: int, seed: int = BASE_SEED, *, staggered: bool = False) -> dict:
     """按实验编号与规模构造场景字典（bench 脚本可直接导入使用）。"""
     code = str(experiment).upper()
     if code not in BUILDERS:
         raise ValueError(f"未知实验编号 {experiment!r}，可用：{', '.join(BUILDERS)}")
     if count < 1:
         raise ValueError(f"刚体数量必须为正，收到：{count}")
+    if staggered:
+        if code != "E5":
+            raise ValueError("只有 E5 支持错峰入射")
+        return build_e5(count, seed, staggered=True)
     return BUILDERS[code](count, seed)
 
 

@@ -34,7 +34,7 @@ from src.physics.body import RigidBody
 from src.physics.broadphase import SpatialHashBroadphase, BruteForceBroadphase
 from src.physics.contact_cache import ContactManager
 from src.physics.narrowphase import GroundPlane
-from src.physics.profiler import StepProfiler
+from src.physics.profiler import ProfilerMode, StepProfiler
 from src.physics.solver import SequentialImpulseSolver
 from src.physics.world import PhysicsWorld
 from src.scene.scene_spec import SimulationSpec, load_scene
@@ -48,6 +48,31 @@ def state_hash(world):
               e.seen_epoch, e.warm_epoch) for key, e in sorted(world.solver.contacts.entries.items())]
     payload = [state, cache, world.time, world.step_count, world.solver.contacts.epoch]
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def stage_passes(base, steps, digest, key):
+    """从同一份快照独立采集模块耗时和工作量，两次都核对原始运行末态。"""
+    def collect(mode):
+        world = copy.deepcopy(base)
+        with StepProfiler(world, mode) as profiler:
+            start = time.perf_counter()
+            for _ in range(steps):
+                world.step()
+            elapsed_ms = (time.perf_counter() - start) * 1000.0
+        if state_hash(world) != digest:
+            raise AssertionError(f"{key}: {mode} changed physics state")
+        return profiler, elapsed_ms
+
+    timing, timing_ms = collect(ProfilerMode.TIMING)
+    workload, workload_ms = collect(ProfilerMode.WORKLOAD)
+    # 按相同的绝对物理步和子步对齐。耗时字段仅来自 timing 遍。
+    for measured, counted in zip(timing.records, workload.records, strict=True):
+        if any(measured[k] != counted[k] for k in ("step", "substep", "sim_time")):
+            raise AssertionError("Profiler passes disagree on substep")
+        measured["workload"] = counted["workload"]
+        measured["events"] = counted["events"]
+
+    return timing, timing_ms, workload_ms
 
 
 def build(case, count):
@@ -185,6 +210,11 @@ def measure(case, count, trials, directory, profile, inputs=None, write_inputs=F
     if snapshot is not None and not write_inputs:
         # These snapshots are generated locally by this script at the baseline stage.
         base = pickle.loads(snapshot.read_bytes())
+        # Pickle restores attributes without invoking __init__. Supply the
+        # optional profiling fields absent in the archived November inputs.
+        base.profiler = None
+        base.last_probe_count = 0
+        base.solver.contacts.stats = None
     else:
         base = build(case, count)
         if snapshot is not None:
@@ -245,14 +275,8 @@ def measure(case, count, trials, directory, profile, inputs=None, write_inputs=F
         if profile_hash != trial_hashes[0]:
             raise AssertionError(f"{key}: cProfile changed physics")
     if stage_profile:
-        # 与 Stage 独占计时不同的第二套口径：逐子步记录七个模块与工作量。
-        profiled = copy.deepcopy(base)
-        with StepProfiler(profiled) as collector:
-            for _ in range(steps):
-                profiled.step()
-        if state_hash(profiled) != trial_hashes[0]:
-            raise AssertionError(f"{key}: stage profiling changed physics")
-        result["stage_profile"] = collector.summary()
+        collector, _, _ = stage_passes(base, steps, trial_hashes[0], key)
+        result["stage_profile"] = {**collector.summary(), "mode": "separate"}
         collector.to_csv(directory / f"{key}.per_substep.csv")
     return result
 

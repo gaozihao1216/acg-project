@@ -19,7 +19,7 @@
       "id": "E2",
       "name": "大规模同时落地",
       "research_question": "瞬时接触与求解器性能",
-      "count_semantics": "全部刚体数；落地时同时撞地且彼此相接",
+      "count_semantics": "全部刚体数；相邻盒子留 0.5 mm 间隙，同步触地",
       "sizes": [
         10,
         50,
@@ -79,7 +79,7 @@
       "id": "E7",
       "name": "多组独立碰撞系统",
       "research_question": "接触岛与局部更新收益",
-      "count_semantics": "全部刚体数；每 5 个里有 1 块静态托盘 + 4 个球",
+      "count_semantics": "全部刚体数；每 5 个为 1 块静态托盘和一列 4 个球，末组按余数截断",
       "sizes": [
         10,
         50,

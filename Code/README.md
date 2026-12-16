@@ -27,11 +27,16 @@ W4 暖启动 + 文档守卫 ✅ / W5 曲面与参数化图元 + 动力学修复 
 编号、研究问题、规模与文件清单见 `scenes/bench/manifest.json`。E4 的核心验收场景
 仍是 `scenes/demo_pile.json`，生成脚本只产出同构的规模变体。
 
-分阶段计时由 `scripts/bench_pipeline.py` 执行：`python Code/scripts/bench_pipeline.py --steps 12`。
-它先无插桩测原始耗时，再用 `src/physics/profiler.py` 采集每个子步的 Integration /
-Broadphase / TOI / Narrowphase / Solver / Contact Cache / Other 独占耗时与工作量，
-并逐位比对两遍末态；输出 `per_substep.csv`、`summary.csv`、`measurements.json`、`summary.txt`。
-空探测、持续接触与新事件由引擎钩子直接分类，不能用 `探测数 - 事件数` 反推。
+性能采样按场景预运行，再从相同状态分别测量原始耗时、七个模块的独占耗时和工作量。
+从仓库根目录可用以下命令快速检查同步落地、连锁碰撞、独立接触岛。
+
+```powershell
+python Code/scripts/bench_pipeline.py --experiments E2 E5 E7 --sizes 10
+```
+
+`--warmup-steps` 与 `--steps` 分别覆盖预运行和采样步数。未覆盖目标负载会报错。
+无参数会遍历全部 29 个规模档，含大规模密集堆积，运行时间较长。
+详见[采样窗口、输出字段与验收记录](../docs/experiments/04_bench_pipeline.md)。
 
 ---
 
@@ -45,7 +50,7 @@ Broadphase / TOI / Narrowphase / Solver / Contact Cache / Other 独占耗时与�
 python Code\tests\run_all.py
 ```
 
-34 个模块共 315 项检查，含 23 组碰撞可靠性回归、7 项分阶段计时检查和 2 项 Blender 后台测试。
+34 个模块共 327 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查和 2 项 Blender 后台测试。
 可用 `BLENDER_EXE` 指定可执行文件。未找到 Blender 时仅跳过这两项，物理测试仍可独立运行。
 `run_all.py` 启动时会核对清单与 `tests/test_*.py` 是否一一对应，漏登记时直接报错。
 
@@ -79,7 +84,7 @@ python Code\tests\run_all.py
 | `test_support_patch.py` | **端面 patch 按半径自适应且内缩 ≤ 0.5 mm**、圆台两端各按自身半径取边数、**盒端面按环序给出**、点/线段分类、**高密度 patch 不带身份标签**（身份路径仍是 0..3 / 4..7）、`mesh_error` 是实参、**边数上限是已记录的边界**、零方向退化 |
 | `test_patch.py` | **P0-1 场景的交集落在搭接带内**（x∈[0.8,1.0]、深度 0.1）、**退化类别以投影结果为准**（三维多边形压成线段）、交换 A/B 位置一致、**稀疏到 4 点且确定性**（射线插值，不是极值顶点）、空交集原因可区分（`disjoint` / `missing_patch`）、**标签一对一分配**、接触路径的边数预算、**倾斜 2° 端面逐点深度（高侧不建约束）**、**近边缘交换后回退不偏力臂**、**倾斜母线按端点插值算深度（分离端不建约束）**、**两点裁剪不产生重合锚点** |
 | `test_diagnostics.py` | **自由空间两球重叠 0.05 m 量得出来**、自由空间不接触才是 0、有地面时地面穿透仍被报出、**地面与物-物同时存在时取二者最大值**（两组数据互为对照，防止"只取地面"或"只取物体对"）、**多点流形取最深点**（倾斜盒四角两档深度 15.9 / 3.9 mm，指标必须等于最深那档） |
-| `test_profiler.py` | 采集器不改变物理末态且能还原绑定、七个模块独占耗时相加为 100%、候选对/窄相/流形工作量、空探测与持续接触和新事件三分、逐事件状态变化与重测重解刚体数、缓存命中率、CSV/JSON 输出 |
+| `test_profiler.py` | 场景与采样窗口、三遍末态、独占耗时、碰撞计数、世界隔离、异常恢复、历史快照和 CSV/JSON 输出 |
 | `test_object_input.py` | OBJ 负索引/多面写法/三角化、**二进制 STL 头部写 solid 也能识别**、STL 顶点去重、开网格诊断、点云 `auto` 修正判定、点云文件格式容错、**命令生成的场景可加载并静置** |
 | `test_asset.py` | **QΛQᵀ 还原张量**、**两个四元数互为共轭**、主轴 det=+1、碰撞点在 body 系（体积自洽）、贴地高度精确、**资产 → 引擎主惯量一致且静置**、碰撞点未经二次变换、点云无碰撞代理、**JSON 逐字节确定**、读写无损、未知版本被拒绝、案例目录 input/output 约定、源文件复制进 input 且自包含、**空心盒的真实惯量能传到引擎**、输入卡记录不可复现的输入、**场景资产只存引用**、材质分量数 RGBA→RGB |
 | `test_capabilities.py` | 能力矩阵自洽、**表里的函数名真实存在**、`is_supported`/`supported_pair`/`body_toi`/`ground_toi` 逐格与表一致（含双向）、未支持几何在加载阶段被拒绝、**文档生成块与表逐字一致** |
