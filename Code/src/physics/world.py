@@ -26,6 +26,7 @@ from .narrowphase import (
     supported_pair,
 )
 from .solver import SequentialImpulseSolver
+from .sleep import SleepManager, SleepSettings
 from .toi import earliest_toi_event
 from .validate import find_initial_overlaps, format_violations
 
@@ -67,7 +68,7 @@ class PhysicsWorld:
         "last_probe_count",
         "last_candidate_count",
         "profiler",
-        "event_island_mode", "event_island_stats",
+        "event_island_mode", "event_island_stats", "sleep",
         "islands_enabled", "island_tracker", "last_island_stats", "_island_manifolds",
         "_ground_proxy",
         "_name_to_index",
@@ -119,10 +120,10 @@ class PhysicsWorld:
         self.last_candidate_count = 0
         #: 可选性能采集器；None 时 CCD 路径不产生任何额外调用
         self.profiler = None
-        #: P4-B2 事件级求解模式，默认关闭
+        #: P4-B3 近似睡眠独立于 B1 统计和 B2 事件求解，默认关闭
+        self.sleep = None
         self.event_island_mode = "off"
         self.event_island_stats = None
-        #: P4-B1 接触岛统计，默认关闭
         self.islands_enabled = False
         self.island_tracker = IslandTracker()
         self.last_island_stats = None
@@ -137,7 +138,7 @@ class PhysicsWorld:
             setattr(self, key, value)
         for key, value in slots.items():
             setattr(self, key, value)
-        for key, value in (("profiler", None), ("last_probe_count", 0),
+        for key, value in (("profiler", None), ("last_probe_count", 0), ("sleep", None),
                            ("event_island_mode", "off"), ("event_island_stats", None),
                            ("islands_enabled", False), ("last_island_stats", None),
                            ("_island_manifolds", [])):
@@ -150,6 +151,21 @@ class PhysicsWorld:
                 setattr(self.solver, flag, False)
         if not hasattr(self.solver.contacts, "stats"):
             self.solver.contacts.stats = None
+
+    def configure_sleep(self, settings: SleepSettings | None = None):
+        """启用整岛睡眠。传入 None 恢复默认全局求解并丢弃计时状态。"""
+        if settings is not None and not isinstance(settings, SleepSettings):
+            raise TypeError("expected SleepSettings or None")
+        self.sleep = SleepManager(settings) if settings is not None else None
+
+    def _moving_bodies(self):
+        if self.sleep is None or not self.sleep.sleepers:
+            return self.bodies
+        return (b for i, b in enumerate(self.bodies) if i not in self.sleep.sleepers)
+
+    def _solver_contacts(self, pairs=None):
+        contacts = self._current_contacts(pairs)
+        return contacts if self.sleep is None else self.sleep.active_contacts(self, contacts)
 
     def configure_event_islands(self, mode="off", *, collect=False):
         """B2 只作用于确认 TOI 后的速度迭代。工作量统计可独立关闭。"""
@@ -284,7 +300,7 @@ class PhysicsWorld:
         linear_decay = math.exp(-self.simulation.linear_damping * h)
         angular_decay = math.exp(-self.simulation.angular_damping * h)
 
-        for body in self.bodies:
+        for body in self._moving_bodies():
             if body.is_static:
                 continue
             body.linear_velocity = (
@@ -296,7 +312,7 @@ class PhysicsWorld:
 
     def _integrate_positions(self, h: float) -> None:
         """用线速度与固定世界角动量推进位姿；旋转由 RigidBody 的中点积分承担。"""
-        for body in self.bodies:
+        for body in self._moving_bodies():
             if body.is_static:
                 continue
             body.integrate_pose(h)
@@ -322,7 +338,7 @@ class PhysicsWorld:
             （真实接触的超集），这里再用"此刻"的真实 AABB 筛一遍。
             传 None 时自行调用宽阶段，保持"一子步一次检测"的老路径不变。
         """
-        manifolds = self._current_contacts(pairs)
+        manifolds = self._solver_contacts(pairs)
         if self.profiler is not None:
             self.profiler.record_persistent_contacts(manifolds)
         if not manifolds:
@@ -363,6 +379,16 @@ class PhysicsWorld:
         默认走 TOI 分段流程（见 ``_solve_with_toi``）；
         若场景里关闭了 ``use_toi_splitting``，则退化为"一次检测 + 一次联立求解"。
         """
+        if self.sleep is not None and self.sleep.begin(self):
+            self.solver.begin_substep()
+            self.last_candidate_count = self.last_event_count = self.last_probe_count = 0
+            if self.islands_enabled:
+                self._island_manifolds = []
+                self.last_island_stats = self.island_tracker.update(self._current_contacts(), self.bodies)
+            else:
+                self.last_island_stats = None
+            self.time += h
+            return 0
         self._integrate_velocities(h)
         # 一个子步内可能求解多次（TOI 切分），但暖启动只允许发生一次
         self.solver.begin_substep()
@@ -376,17 +402,22 @@ class PhysicsWorld:
         else:
             contact_count = self._solve_with_toi(h)
 
-        if self.solver.baumgarte > 0:
-            self.solver.solve_positions(self._current_contacts(), self.get_body, h)
+        if self.solver.baumgarte > 0 or self.sleep is not None:
+            contacts = self._solver_contacts()
+            if self.solver.baumgarte > 0:
+                self.solver.solve_positions(contacts, self.get_body, h)
+            if self.sleep is not None:
+                self.sleep.finish(self, contacts, h)
         if self.islands_enabled:
             flat_manifolds = [
                 manifold
                 for batch in self._island_manifolds
                 for manifold in batch
             ]
-            self.last_island_stats = self.island_tracker.update(
-                flat_manifolds, self.bodies,
-            )
+            if self.sleep is not None and self.sleep.sleepers:
+                flat_manifolds.extend(m for m in self._current_contacts()
+                                      if m.body_a in self.sleep.sleepers or m.body_b in self.sleep.sleepers)
+            self.last_island_stats = self.island_tracker.update(flat_manifolds, self.bodies)
         else:
             self.last_island_stats = None
         self.time += h
@@ -459,7 +490,7 @@ class PhysicsWorld:
         # 速度有效；包括阶段 A 在内，任何接触求解都可能使它失效。
         pairs = self._swept_pairs(h)
 
-        initial = self._current_contacts(pairs)
+        initial = self._solver_contacts(pairs)
         if self.profiler is not None:
             self.profiler.record_persistent_contacts(initial)
         active = {(m.body_a, m.body_b) for m in initial}
@@ -528,7 +559,7 @@ class PhysicsWorld:
                     kind = "persistent"
                 # 联立求解也覆盖经其他物体传来的冲量。用本次流形替换旧集合，
                 # 这样已经分开的物体对在下次撞击时可以重新计数。
-                manifolds = self._current_contacts(pairs)
+                manifolds = self._solver_contacts(pairs)
                 if profiler is not None:
                     profiler.record_toi_event(pair, kind, manifolds, hit.time)
                 plan = None

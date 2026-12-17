@@ -53,6 +53,7 @@ TEST_MODULES = [
     "test_profiler",
     "test_islands",
     "test_event_islands",
+    "test_sleep",
     "test_world_output",
     "test_object_input",
     "test_asset",
