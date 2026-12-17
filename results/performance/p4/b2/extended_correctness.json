@@ -1,0 +1,50 @@
+{
+  "E7-500": {
+    "warmup_steps": 180,
+    "initial_hash": "5f594de4ba259cca234841095b02da48d9fad5ef938a07754c4d0cc85be3437f",
+    "steps_checked": 12,
+    "peak_mm": [
+      2.0000000000002793,
+      2.0000000000002793
+    ],
+    "final_hash": "4bf00bf2da8699538fb272ec7b4b7cfa43ef081d32a3eb3550f81bb8c931e6af",
+    "events": 6,
+    "components": 602,
+    "constraints": 2398,
+    "outside_affected": 2378,
+    "safe_to_skip": 1190,
+    "skipped": 1190
+  },
+  "E4-25": {
+    "warmup_steps": 0,
+    "initial_hash": "55d715f9952ce9ac3234dec2d5d337303638da8382bfb0c1d21531766777ab93",
+    "steps_checked": 360,
+    "peak_mm": [
+      2.311525963741958,
+      2.311525963741958
+    ],
+    "final_hash": "0d0e3bea23cbab85407ae5f702e3cd76b62b9faf261d394d0d1b6a35d55e02c8",
+    "events": 1875,
+    "components": 17120,
+    "constraints": 80536,
+    "outside_affected": 66289,
+    "safe_to_skip": 3061,
+    "skipped": 3061
+  },
+  "E5-100": {
+    "warmup_steps": 0,
+    "initial_hash": "94edbf51b7352cfb3a7d5d3f658886765dc5b3e53214069d2c1cb051776f2666",
+    "steps_checked": 96,
+    "peak_mm": [
+      0.0,
+      0.0
+    ],
+    "final_hash": "8bb74e11ebcb6394b5b6ef0b19c1e616c40b983a9ad47ea0bece1cfbabf9450c",
+    "events": 95,
+    "components": 95,
+    "constraints": 95,
+    "outside_affected": 0,
+    "safe_to_skip": 0,
+    "skipped": 0
+  }
+}

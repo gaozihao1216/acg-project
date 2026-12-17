@@ -532,7 +532,7 @@ class SequentialImpulseSolver:
         """把本次求解的法向累积冲量写回缓存，并清理久未出现的键。"""
         self.contacts.store(constraints, constraints[0].h)
 
-    def solve(self, manifolds, get_body, h: float) -> int:
+    def solve(self, manifolds, get_body, h: float, *, event_plan=None) -> int:
         """求解一批接触。
 
         参数
@@ -547,7 +547,7 @@ class SequentialImpulseSolver:
         """
         touched = self._enable_a1_cache(manifolds, get_body) if self.opt_a1 else []
         try:
-            return self._solve_impl(manifolds, get_body, h)
+            return self._solve_impl(manifolds, get_body, h, event_plan)
         finally:
             for body, previous in touched:
                 body.angular_velocity_cache_enabled = previous
@@ -568,7 +568,7 @@ class SequentialImpulseSolver:
                     touched.append((body, previous))
         return touched
 
-    def _solve_impl(self, manifolds, get_body, h: float) -> int:
+    def _solve_impl(self, manifolds, get_body, h: float, event_plan=None) -> int:
         constraints = self._build_constraints(manifolds, get_body, h)
         if not constraints:
             return 0
@@ -579,8 +579,17 @@ class SequentialImpulseSolver:
             # 运行中把暖启动关掉时必须丢弃旧冲量，否则 A/B 对照会被残留状态污染
             self.reset_cache()
 
+        # 仍对完整列表匹配、暖启动和写回缓存，只筛选重复迭代的约束。
+        to_iterate = constraints
+        if event_plan is not None:
+            relative = _relative_velocity_fast if self.opt_a2 else _relative_velocity
+
+            def normal_velocity(c):
+                return vec3.dot(relative(c.body_a, c.body_b, c.r_a, c.r_b), c.normal)
+
+            to_iterate = event_plan.select(constraints, normal_velocity)
         for _ in range(self.iterations):
-            for constraint in constraints:
+            for constraint in to_iterate:
                 self._solve_normal(constraint)
                 self._solve_friction(constraint)
 

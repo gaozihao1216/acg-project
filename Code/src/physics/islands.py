@@ -95,3 +95,58 @@ class IslandTracker:
     def reset(self) -> None:
         self._previous.clear()
         self.last_stats = None
+
+
+class EventIslands:
+    """只对本次 TOI 复核的流形分组。静态支撑不把两个动态连通分量相连。"""
+
+    def __init__(self, manifolds, bodies, pair, previous, mode, stats):
+        self.mode = mode
+        self.stats = stats
+        parent = {}
+        for m in manifolds:
+            i, j = m.body_a, m.body_b
+            for index in (i, j):
+                if index >= 0 and not bodies[index].is_static:
+                    parent.setdefault(index, index)
+            if i in parent and j in parent:
+                IslandTracker._union(parent, i, j)
+        self.roots = {i: IslandTracker._find(parent, i) for i in parent}
+        self.affected = set()
+        if mode != "build":
+            current = {(m.body_a, m.body_b) for m in manifolds}
+            # 包含同时接触、分离后拆开的两侧以及这次预测命中的持续接触。
+            for edge in (current ^ previous) | {pair}:
+                self.affected.update(self.roots[i] for i in edge if i in self.roots)
+        if stats is not None:
+            stats["events"] += 1
+            stats["components"] += len(set(self.roots.values()))
+
+    def select(self, constraints, normal_velocity):
+        """按岛保留全部可能产生冲量的约束，保持原有遍历顺序。"""
+        if self.stats is not None:
+            self.stats["constraints"] += len(constraints)
+        if self.mode == "build":
+            return constraints
+        roots = []
+        active = self.affected.copy()
+        for c in constraints:
+            i, j = c.key[:2]
+            root = self.roots.get(i, self.roots.get(j))
+            if root is None:
+                return constraints
+            roots.append(root)
+            if root in active:
+                continue
+            # 暖启动后再检查。任一点有累积冲量或法向速度未达目标，整岛继续迭代。
+            if (c.accumulated_normal or c.accumulated_t1 or c.accumulated_t2
+                    or not normal_velocity(c) >= c.target_normal_velocity):
+                active.add(root)
+        selected = [c for c, root in zip(constraints, roots) if root in active]
+        skipped = len(constraints) - len(selected)
+        if self.stats is not None:
+            self.stats["outside_affected"] += sum(r not in self.affected for r in roots)
+            self.stats["safe_to_skip"] += skipped
+            if self.mode == "local":
+                self.stats["skipped"] += skipped
+        return selected if self.mode == "local" else constraints

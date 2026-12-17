@@ -61,6 +61,7 @@ from . import toi as toi_module
 from . import world as world_module
 from .broadphase import BruteForceBroadphase, SpatialHashBroadphase
 from .contact import GROUND_BODY
+from .islands import EventIslands
 from .contact_cache import ContactManager
 from .solver import SequentialImpulseSolver
 
@@ -224,6 +225,9 @@ class StepProfiler:
             self._wrap_module(toi_module, name, "Narrowphase",
                               on_result=lambda _result, _args: self._count_narrow_check(
                                   "narrowphase_toi_checks"))
+        if self.counting:
+            self._wrap_instance(EventIslands, "select", "Solver",
+                                on_result=self._count_iterated)
         self._wrap_instance(SequentialImpulseSolver, "solve", "Solver",
                             on_result=self._count_solver)
         self._wrap_instance(SequentialImpulseSolver, "_build_constraints", "Solver",
@@ -381,9 +385,13 @@ class StepProfiler:
     def _count_constraints(self, result, _args) -> None:
         workload = self._workload()
         workload["constraints_built"] += len(result)
+        self._count_iterated(result, _args)
+
+    def _count_iterated(self, result, _args):
+        # B2 在暖启动后筛选，覆盖预处理阶段的全集。
         pending = self._pending
         if pending is not None and pending.get("event") is not None:
-            bodies = pending.setdefault("constraint_bodies", set())
+            bodies = pending["constraint_bodies"] = set()
             for constraint in result:
                 for body in (constraint.body_a, constraint.body_b):
                     index = self._id_to_index.get(id(body))

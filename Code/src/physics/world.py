@@ -17,7 +17,7 @@ from ..scene.scene_spec import SceneSpec, SimulationSpec
 from .body import RigidBody, make_ground_proxy
 from .broadphase import BruteForceBroadphase, SpatialHashBroadphase, world_aabb
 from .contact import GROUND_BODY
-from .islands import IslandTracker
+from .islands import EventIslands, IslandTracker
 from .narrowphase import (
     GroundPlane,
     detect_contacts,
@@ -67,6 +67,7 @@ class PhysicsWorld:
         "last_probe_count",
         "last_candidate_count",
         "profiler",
+        "event_island_mode", "event_island_stats",
         "islands_enabled", "island_tracker", "last_island_stats", "_island_manifolds",
         "_ground_proxy",
         "_name_to_index",
@@ -118,6 +119,9 @@ class PhysicsWorld:
         self.last_candidate_count = 0
         #: 可选性能采集器；None 时 CCD 路径不产生任何额外调用
         self.profiler = None
+        #: P4-B2 事件级求解模式，默认关闭
+        self.event_island_mode = "off"
+        self.event_island_stats = None
         #: P4-B1 接触岛统计，默认关闭
         self.islands_enabled = False
         self.island_tracker = IslandTracker()
@@ -134,6 +138,7 @@ class PhysicsWorld:
         for key, value in slots.items():
             setattr(self, key, value)
         for key, value in (("profiler", None), ("last_probe_count", 0),
+                           ("event_island_mode", "off"), ("event_island_stats", None),
                            ("islands_enabled", False), ("last_island_stats", None),
                            ("_island_manifolds", [])):
             if key not in slots:
@@ -145,6 +150,15 @@ class PhysicsWorld:
                 setattr(self.solver, flag, False)
         if not hasattr(self.solver.contacts, "stats"):
             self.solver.contacts.stats = None
+
+    def configure_event_islands(self, mode="off", *, collect=False):
+        """B2 只作用于确认 TOI 后的速度迭代。工作量统计可独立关闭。"""
+        if mode not in ("off", "build", "shadow", "local"):
+            raise ValueError(f"unknown event island mode: {mode}")
+        self.event_island_mode = mode
+        self.event_island_stats = (dict(events=0, components=0, constraints=0,
+                                        outside_affected=0, safe_to_skip=0, skipped=0)
+                                   if collect else None)
 
     # -- 构建 -------------------------------------------------------------
 
@@ -517,11 +531,18 @@ class PhysicsWorld:
                 manifolds = self._current_contacts(pairs)
                 if profiler is not None:
                     profiler.record_toi_event(pair, kind, manifolds, hit.time)
+                plan = None
+                if self.event_island_mode != "off":
+                    plan = EventIslands(manifolds, self.bodies, pair, active,
+                                        self.event_island_mode, self.event_island_stats)
                 active = {(m.body_a, m.body_b) for m in manifolds}
                 previous_contacts.update(active)
                 if self.islands_enabled:
                     self._island_manifolds.append(manifolds)
-                total += self.solver.solve(manifolds, self.get_body, h)
+                if plan is None:
+                    total += self.solver.solve(manifolds, self.get_body, h)
+                else:
+                    total += self.solver.solve(manifolds, self.get_body, h, event_plan=plan)
                 if profiler is not None:
                     profiler.finish_toi_event()
             if remaining > _MIN_TIME:

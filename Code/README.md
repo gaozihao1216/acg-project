@@ -57,6 +57,19 @@ python Code/scripts/bench_paired.py --experiment E7 --size 500 --opts A1 A2 A3 -
 
 ---
 
+### P4-B2 事件级接触岛
+
+默认仍使用全局求解。`bench_formal.py --opt` 和 `bench_paired.py --opts` 均支持
+`B2-build`、`B2-shadow`、`B2-local` 三选一，可叠加 A1–A3。B1 子步末统计独立开关，
+B2 只使用当前事件的接触图。复现实验时先统计可省的约束，再做六路径对照。
+
+```powershell
+python Code/scripts/bench_event_islands.py --shadow-only --out results/performance/p4/recheck_shadow
+python Code/scripts/bench_event_islands.py --rounds 10 --out results/performance/p4/recheck_local
+```
+
+见[第 10 节的窗口与验收结果](../docs/experiments/05_optimization_plan.md#10-p4-b2-事件级局部约束求解)。
+
 ## 快速开始
 
 在 `project/` 目录下执行（不是 `Code/` 里）。
@@ -67,7 +80,7 @@ python Code/scripts/bench_paired.py --experiment E7 --size 500 --opts A1 A2 A3 -
 python Code\tests\run_all.py
 ```
 
-35 个模块共 336 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、9 项接触岛检查和 2 项 Blender 后台测试。
+36 个模块共 345 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、18 项接触岛检查和 2 项 Blender 后台测试。
 可用 `BLENDER_EXE` 指定可执行文件。未找到 Blender 时仅跳过这两项，物理测试仍可独立运行。
 `run_all.py` 启动时会核对清单与 `tests/test_*.py` 是否一一对应，漏登记时直接报错。
 
@@ -103,6 +116,7 @@ python Code\tests\run_all.py
 | `test_diagnostics.py` | **自由空间两球重叠 0.05 m 量得出来**、自由空间不接触才是 0、有地面时地面穿透仍被报出、**地面与物-物同时存在时取二者最大值**（两组数据互为对照，防止"只取地面"或"只取物体对"）、**多点流形取最深点**（倾斜盒四角两档深度 15.9 / 3.9 mm，指标必须等于最深那档） |
 | `test_profiler.py` | 场景与采样窗口、三遍末态、独占耗时、碰撞计数、世界隔离、异常恢复、历史快照和 CSV/JSON 输出 |
 | `test_islands.py` | 静态支撑与地面不连接接触岛、孤立体统计、合并/拆分计数、规模分布确定性、默认关闭时物理状态一致 |
+| `test_event_islands.py` | TOI 事件建图、同时碰撞、拆分、非零冲量保护、局部迭代与全局求解逐子步等价 |
 | `test_object_input.py` | OBJ 负索引/多面写法/三角化、**二进制 STL 头部写 solid 也能识别**、STL 顶点去重、开网格诊断、点云 `auto` 修正判定、点云文件格式容错、**命令生成的场景可加载并静置** |
 | `test_asset.py` | **QΛQᵀ 还原张量**、**两个四元数互为共轭**、主轴 det=+1、碰撞点在 body 系（体积自洽）、贴地高度精确、**资产 → 引擎主惯量一致且静置**、碰撞点未经二次变换、点云无碰撞代理、**JSON 逐字节确定**、读写无损、未知版本被拒绝、案例目录 input/output 约定、源文件复制进 input 且自包含、**空心盒的真实惯量能传到引擎**、输入卡记录不可复现的输入、**场景资产只存引用**、材质分量数 RGBA→RGB |
 | `test_capabilities.py` | 能力矩阵自洽、**表里的函数名真实存在**、`is_supported`/`supported_pair`/`body_toi`/`ground_toi` 逐格与表一致（含双向）、未支持几何在加载阶段被拒绝、**文档生成块与表逐字一致** |
