@@ -372,12 +372,16 @@ class PartView:
         "restitution",
         "is_static",
         "angular_speed_bound",
+        "_parent", "_part_index",
         "orbit_radius",
         "com_velocity",
         "_support_rotation",
     )
 
-    def __init__(self, body: "RigidBody", part) -> None:
+    def __init__(self, body: "RigidBody", part, index=None) -> None:
+        # TOI 和窄相分别创建临时视图，复用距离时用父体与部件编号标识同一部件。
+        self._parent = body
+        self._part_index = index
         offset = quat.quat_rotate_vector(body.orientation, part.position)
         self.geometry = part.geometry
         self.position = vec3.add(body.position, offset)
@@ -414,7 +418,7 @@ def iter_parts(body) -> list:
     """
     geometry = getattr(body, "geometry", None)
     if isinstance(geometry, CompoundGeometry):
-        return [(index, PartView(body, part)) for index, part in enumerate(geometry.parts)]
+        return [(index, PartView(body, part, index)) for index, part in enumerate(geometry.parts)]
     return [(0, body)]
 
 

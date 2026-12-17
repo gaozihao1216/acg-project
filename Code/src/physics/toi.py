@@ -529,7 +529,7 @@ def curved_pair_toi(
     ``curved_pair_toi(a, b)`` 与 ``curved_pair_toi(b, a)`` 逐位相等——
     能力表测试会检查这一点。
     """
-    gap, point_a, point_b, simplex = _gjk.distance(body_a, body_b)
+    gap, point_a, point_b, simplex = _gjk.distance(body_a, body_b, source="toi")
     delta = vec3.sub(point_b, point_a)
     length = vec3.length(delta)
     normal = None
@@ -624,7 +624,7 @@ def _compound_conservative_toi(
         return None
     if isinstance(view_a.geometry, CompoundGeometry) or isinstance(view_b.geometry, CompoundGeometry):
         return None
-    gap, point_a, point_b, _simplex = _gjk.distance(view_a, view_b)
+    gap, point_a, point_b, _simplex = _gjk.distance(view_a, view_b, source="compound")
     if gap <= 0.0:
         return None
     delta = vec3.sub(point_b, point_a)
@@ -679,6 +679,8 @@ def compound_pair_toi(
     window = max_time
     omega_a = _omega_bound(body_a, max_time)
     omega_b = _omega_bound(body_b, max_time)
+    batch = _gjk.query_scope.get()
+    record = getattr(batch.observer, "part_minimum", None) if batch is not None else None
 
     for _index_a, view_a in iter_parts(body_a):
         for _index_b, view_b in iter_parts(body_b):
@@ -690,6 +692,8 @@ def compound_pair_toi(
                 t = conservative
             if t is not None and (earliest is None or t < earliest):
                 earliest = t
+                if record is not None:
+                    record(body_a, _index_a, body_b, _index_b, t)
                 window = t    # 窗口收窄：后续只关心更早的事件
 
     return earliest

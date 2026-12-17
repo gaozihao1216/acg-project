@@ -1,0 +1,45 @@
+{
+  "environment": {
+    "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+    "executable": "D:\\Program Files\\Python310\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "git_head": "c5e15f91a9ca4e2961eebfca02c0a459f1f648ff",
+    "git_status": "M Code/README.md\n M Code/scripts/bench_formal.py\n M Code/scripts/bench_paired.py\n M Code/src/physics/body.py\n M Code/src/physics/gjk.py\n M Code/src/physics/islands.py\n M Code/src/physics/profiler.py\n M Code/src/physics/solver.py\n M Code/src/physics/toi.py\n M Code/src/physics/world.py\n M Code/tests/run_all.py\n M docs/00_INDEX.md\n M docs/experiments/05_optimization_plan.md\n M \"docs/user-guide/01_\\350\\277\\220\\350\\241\\214\\346\\214\\207\\345\\215\\227.md\"\n?? Code/scripts/bench_event_islands.py\n?? Code/scripts/bench_gjk.py\n?? Code/scripts/bench_sleep.py\n?? Code/scripts/check_sleep.py\n?? Code/src/physics/sleep.py\n?? Code/tests/test_event_islands.py\n?? Code/tests/test_sleep.py\n?? results/performance/p4/b2/\n?? results/performance/p4/b3/"
+  },
+  "command": [
+    "Code/scripts/bench_gjk.py",
+    "--out",
+    "results/performance/p4/c",
+    "--rounds",
+    "10",
+    "--phase",
+    "diagnose"
+  ],
+  "sources": {
+    "Code\\scripts\\bench_gjk.py": "8e44be3a43c553d5854e00c5f47266ebdaf96adbba89e5765c87e59f6a1cad0b",
+    "Code\\scripts\\make_bench_scenes.py": "709ce1179a2705aea60362d8baf3cec6c0e9a679c6c2a5859c28fab7f62b1427",
+    "Code\\src\\physics\\__init__.py": "f492826dd60a2d6550fd50c6101c59aa28935893f72932e9504e43039e674b55",
+    "Code\\src\\physics\\body.py": "8988fde4e8ddfde062c9bd0b1117953f5ddbd938295bd1dec69a1453c13cf4d2",
+    "Code\\src\\physics\\broadphase.py": "2e72b6cad1ec06b6c7731e8b44bce6e3c6a5ed0bdedbdf29ac53ff3527ef11ca",
+    "Code\\src\\physics\\capabilities.py": "bf1f69070890f32526e24ed2fd625cb2a68bca82f5a98a90013ac2baf9e1369f",
+    "Code\\src\\physics\\contact.py": "d7c2df3c425d17ab9e238b2a8c4d032d674dad2487605fa3587c9faecc141c78",
+    "Code\\src\\physics\\contact_cache.py": "b26ff7531a9ee88dc94e3f7b1f3e98d2ad4c220160801e2ff2b3cdce2ce38c3d",
+    "Code\\src\\physics\\convex_sat.py": "926ba6dcdf2e9af4cb365a37273bd28a1bcfda425770eda58621c380e3659a24",
+    "Code\\src\\physics\\gjk.py": "4b1b1dfd0534fe15afba65a5b4e1f51dfed272002d3d06f6671dd51bc9a056a0",
+    "Code\\src\\physics\\islands.py": "7a6c70eaf34d0c88001f6dbe4ebc1f7a12060e7be68347d6b719505bb35b3597",
+    "Code\\src\\physics\\narrowphase.py": "8d9457fed737f5219cf5ab5532d209bdffa757080c8e271a906d26e84186ae7f",
+    "Code\\src\\physics\\patch.py": "749017b240be03bf14afc84bf5a268c965edc829f3426007b962896740f0089e",
+    "Code\\src\\physics\\profiler.py": "8cf662669112e063b4c69c2fc8759e7914234c3ace84526e771bcd84f2ef7341",
+    "Code\\src\\physics\\sat.py": "81dd3bf32bfa4fe069bf13861a270f869e4651caa2c7cc96cb35b17e2ea5e8c1",
+    "Code\\src\\physics\\sleep.py": "b20813dcf879dea409c578e05789fe26c1223bff65d48676404fa542b07e6cc8",
+    "Code\\src\\physics\\solver.py": "c080f2566c41383073fd5af07073fee28de96aa9631e8046a783509a6e5519bd",
+    "Code\\src\\physics\\support.py": "e6ae110ac404d8340ca904bab9025220ff9b0ba3af54264b3e5dfccf41fc8951",
+    "Code\\src\\physics\\toi.py": "8ad37d06fb51ddff67f2db5ce5cb47766ea5b66f4c05794be757cded32d5dc3b",
+    "Code\\src\\physics\\validate.py": "8d7fdc9ee6add97f387de09c39fe57c60425e1dcffc565fb8550c656c4946dbd",
+    "Code\\src\\physics\\world.py": "0131f1c25e5d19a2febc12900aa00773e2fd6282d0ea750f42122c65913f076c"
+  },
+  "seed": 20261216,
+  "scene_sha256": "ca0a5572b486f597b8f26cf9aea6c5aecd6e4b93832826a9b1f46dea2901343c",
+  "baseline_fingerprint": "0c2ae51a6f85fbc60aac1e0e1e617911c9fb7ace3c408f2b0e5b33d67c90acec"
+}

@@ -104,7 +104,7 @@ docs/
 
 ## 4. 数值入口
 
-- 一键测试：`python Code/tests/run_all.py`（37 个模块、365 项检查，含碰撞可靠性回归、`demo_pile` 场景回归、19 项性能接口、18 项接触岛检查、20 项睡眠检查；
+- 一键测试：`python Code/tests/run_all.py`（38 个模块、380 项检查，含碰撞可靠性回归、`demo_pile` 场景回归、19 项性能接口、18 项接触岛检查、20 项睡眠检查与 15 项 GJK 检查；
   P0-1 的 4 项已于 2026-11-15 转正）。`run_all.py` 会先核对清单与
   `tests/test_*.py` 是否一一对应，漏登记直接失败。
 - 文档同步：`python Code/scripts/sync_docs.py`（改能力矩阵 / 重跑基准后必须执行）。

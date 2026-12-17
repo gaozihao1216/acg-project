@@ -1,0 +1,33 @@
+[
+  {
+    "case": "E5",
+    "n": 50,
+    "staggered": true,
+    "steps": 96,
+    "scene_sha256": "c6d3fff1eec77363075ba9feba993bc1539da09cbc41cb2ab6602b6e0f410e81",
+    "gjk_requests": 0,
+    "probes": 47,
+    "kinds": {
+      "new": 47
+    },
+    "final_sha256": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+    "stepwise_equal": true,
+    "probe_trace_equal": true
+  },
+  {
+    "case": "E4",
+    "n": 25,
+    "staggered": false,
+    "steps": 360,
+    "scene_sha256": "24085e939b890f7178bf05341d367f808fdfc0ed74e3bb04d67ca02b752c4261",
+    "gjk_requests": 0,
+    "probes": 2267,
+    "kinds": {
+      "new": 1875,
+      "empty": 392
+    },
+    "final_sha256": "0d0e3bea23cbab85407ae5f702e3cd76b62b9faf261d394d0d1b6a35d55e02c8",
+    "stepwise_equal": true,
+    "probe_trace_equal": true
+  }
+]

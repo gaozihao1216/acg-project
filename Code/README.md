@@ -92,6 +92,20 @@ python Code/scripts/check_sleep.py results/performance/p4/recheck_sleep --rerun-
 独立脚本导出逐步误差汇总、阈值扫描、配对样本和置信区间，口径见
 [实验方案第 11 节](../docs/experiments/05_optimization_plan.md#11-p4-b3-整岛睡眠与唤醒)。
 
+### P4-C GJK 距离查询
+
+`world.configure_gjk(c1=True, c2=True)` 开启等价内核和物理步内距离复用。
+`world.configure_gjk()` 恢复默认路径。正式脚本的 `--opt` 及配对脚本的 `--opts`
+也接受 `C1`、`C2`，两个开关互相独立。上次分离方向只用于诊断对照。
+
+```powershell
+python Code/tests/test_gjk_queries.py
+python Code/scripts/bench_gjk.py --out results/performance/p4/recheck_gjk --rounds 10
+python Code/scripts/check_gjk.py results/performance/p4/recheck_gjk --replay --extras --sensitivity
+```
+
+见[实验方案第 12 节](../docs/experiments/05_optimization_plan.md#12-p4-c-gjk-距离查询与空探测)。
+
 ## 快速开始
 
 在 `project/` 目录下执行（不是 `Code/` 里）。
@@ -102,7 +116,7 @@ python Code/scripts/check_sleep.py results/performance/p4/recheck_sleep --rerun-
 python Code\tests\run_all.py
 ```
 
-37 个模块共 365 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、18 项接触岛检查、20 项睡眠检查和 2 项 Blender 后台测试。
+38 个模块共 380 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、18 项接触岛检查、20 项睡眠检查、15 项 GJK 检查和 2 项 Blender 后台测试。
 可用 `BLENDER_EXE` 指定可执行文件。未找到 Blender 时仅跳过这两项，物理测试仍可独立运行。
 `run_all.py` 启动时会核对清单与 `tests/test_*.py` 是否一一对应，漏登记时直接报错。
 
@@ -138,6 +152,7 @@ python Code\tests\run_all.py
 | `test_diagnostics.py` | **自由空间两球重叠 0.05 m 量得出来**、自由空间不接触才是 0、有地面时地面穿透仍被报出、**地面与物-物同时存在时取二者最大值**（两组数据互为对照，防止"只取地面"或"只取物体对"）、**多点流形取最深点**（倾斜盒四角两档深度 15.9 / 3.9 mm，指标必须等于最深那档） |
 | `test_profiler.py` | 场景与采样窗口、三遍末态、独占耗时、碰撞计数、世界隔离、异常恢复、历史快照和 CSV/JSON 输出 |
 | `test_islands.py` | 静态支撑与地面不连接接触岛、孤立体统计、合并/拆分计数、规模分布确定性、默认关闭时物理状态一致 |
+| `test_gjk_queries.py` | GJK 退化解、缓存失效、部件身份、跨世界隔离、空探测轨迹与历史快照 |
 | `test_sleep.py` | 整岛入睡、连续静置、唤醒与再入睡、慢运动反例、历史快照与误差统计 |
 | `test_event_islands.py` | TOI 事件建图、同时碰撞、拆分、非零冲量保护、局部迭代与全局求解逐子步等价 |
 | `test_object_input.py` | OBJ 负索引/多面写法/三角化、**二进制 STL 头部写 solid 也能识别**、STL 顶点去重、开网格诊断、点云 `auto` 修正判定、点云文件格式容错、**命令生成的场景可加载并静置** |

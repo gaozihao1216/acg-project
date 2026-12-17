@@ -32,13 +32,17 @@ GJK 给出的是**精确**的分离距离（迭代收敛到 1e-9 米）；EPA �
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 import math
+import time
+
+from ..mathutils import quaternion as quat
 
 from ..mathutils import vec3
 from .contact_cache import local_point
 from . import patch as patch_module
 from .contact import ContactPoint
-from .support import TAG_LIMIT, feature_world_tagged, support_world
+from .support import TAG_LIMIT, _rotation, feature_world_tagged, support_world
 
 #: GJK 迭代上限。凸体问题通常 5–10 次收敛，40 次是防御性的兜底。
 _MAX_GJK_ITERATIONS = 40
@@ -182,7 +186,7 @@ def _triangle_closest(points, indices):
     return best[1]
 
 
-def _tetrahedron_closest(points, indices):
+def _tetrahedron_closest(points, indices, fast=False):
     """四面体上离原点最近的点；原点在内部时距离为 0（即两物体重叠）。"""
     first, second, third, fourth = indices
     head = points[first]
@@ -220,7 +224,7 @@ def _tetrahedron_closest(points, indices):
         -(head[0] * edge_b[0] + head[1] * edge_b[1] + head[2] * edge_b[2]),
         -(head[0] * edge_c[0] + head[1] * edge_c[1] + head[2] * edge_c[2]),
     ]
-    solution = _solve_linear(matrix, rhs)
+    solution = _solve_three(matrix, rhs) if fast else _solve_linear(matrix, rhs)
     if solution is not None:
         weight_b, weight_c, weight_d = solution
         weight_a = 1.0 - weight_b - weight_c - weight_d
@@ -250,7 +254,7 @@ def _tetrahedron_closest(points, indices):
     return best[1]
 
 
-def closest_point_on_simplex(points):
+def closest_point_on_simplex(points, fast=False):
     """单纯形（点集凸包）上离原点最近的点。
 
     按顶点数走分支：线段解一元二次、三角形解 2×2、四面体解 3×3；重心坐标
@@ -273,7 +277,10 @@ def closest_point_on_simplex(points):
     elif count == 3:
         closest, indices, weights = _triangle_closest(points, (0, 1, 2))
     else:
-        closest, indices, weights = _tetrahedron_closest(points, (0, 1, 2, 3))
+        closest, indices, weights = _tetrahedron_closest(points, (0, 1, 2, 3), fast)
+
+    if fast and min(weights) > 0.0 and abs(sum(weights) - 1.0) <= 1e-12:
+        return closest, indices, weights
 
     # 丢掉权重为 0 的顶点：否则单纯形不会收缩，迭代会白白多跑几轮
     kept_indices = []
@@ -323,7 +330,122 @@ def _witnesses(simplex, indices, weights):
     return (x, y, z), (u, v, w)
 
 
-def distance(body_a, body_b):
+
+def _solve_three(matrix, rhs):
+    """与 _solve_linear 相同的主元、乘减次序和奇异阈值，展开固定 3×3 的循环。"""
+    a, b, c = matrix
+    x, y, z = rhs
+    if abs(c[0]) > max(abs(a[0]), abs(b[0])):
+        a, c, x, z = c, a, z, x
+    elif abs(b[0]) > abs(a[0]):
+        a, b, x, y = b, a, y, x
+    if abs(a[0]) < 1e-14:
+        return None
+    inv = 1. / a[0]
+    b1, b2 = b[1], b[2]
+    c1, c2 = c[1], c[2]
+    f = b[0] * inv
+    if f:
+        b1 -= f * a[1]
+        b2 -= f * a[2]
+        y -= f * x
+    f = c[0] * inv
+    if f:
+        c1 -= f * a[1]
+        c2 -= f * a[2]
+        z -= f * x
+    if abs(c1) > abs(b1):
+        b1, c1, b2, c2, y, z = c1, b1, c2, b2, z, y
+    if abs(b1) < 1e-14:
+        return None
+    f = c1 * (1. / b1)
+    if f:
+        c2 -= f * b2
+        z -= f * y
+    if abs(c2) < 1e-14:
+        return None
+    z /= c2
+    y = (y - b2*z) / b1
+    x = (x - a[1]*y - a[2]*z) / a[0]
+    return [x, y, z]
+
+
+def _support_pair(a, b):
+    """一次距离查询的所有迭代共用两套旋转和局部支撑函数。"""
+    forward_a, inverse_a = _rotation(a)
+    forward_b, inverse_b = _rotation(b)
+    support_a, support_b = a.geometry.support, b.geometry.support
+    pa, pb = a.position, b.position
+    rotate = quat.quat_rotate_vector_unit
+
+    def sample(direction):
+        negative = (-direction[0], -direction[1], -direction[2])
+        u = rotate(forward_a, support_a(rotate(inverse_a, direction)))
+        v = rotate(forward_b, support_b(rotate(inverse_b, negative)))
+        p = (u[0]+pa[0], u[1]+pa[1], u[2]+pa[2])
+        q = (v[0]+pb[0], v[1]+pb[1], v[2]+pb[2])
+        return (p[0]-q[0], p[1]-q[1], p[2]-q[2]), p, q
+    return sample
+
+
+# 查询作用域由 PhysicsWorld 的整步或独立子步设置并在 finally 中恢复。缓存属于该世界。
+query_scope = ContextVar("gjk_query_scope", default=None)
+
+
+def component(body):
+    index = getattr(body, "_part_index", None)
+    return (body, None) if index is None else (body._parent, index)
+
+
+def _pose_key(body):
+    # 部件视图的世界姿态已含父体旋转和偏移。几何参数快照还能捕获原地改尺寸。
+    return tuple(body.position), tuple(body.orientation), body.geometry.to_dict()
+
+
+class QueryBatch:
+    """每个有序部件对只保留最近一次距离。不缓存速度、TOI、EPA 或接触流形。"""
+
+    def __init__(self, c1=False, c2=False, observer=None):
+        self.c1, self.c2, self.observer = c1, c2, observer
+        self.cache = {}
+
+    def clear(self):
+        self.cache.clear()
+
+    def query(self, a, b, source):
+        if self.c2:
+            key = component(a), component(b)
+            pose = (_pose_key(a), _pose_key(b), _GJK_TOL, _DUPLICATE_TOL, _MAX_GJK_ITERATIONS)
+            cached = self.cache.get(key)
+            if cached is not None and cached[0] == pose:
+                if self.observer is not None:
+                    self.observer(a, b, source, cached[1], None)
+                gap, p, q, simplex = cached[1]
+                return gap, p, q, list(simplex)
+
+        if self.observer is None:
+            result = _distance(a, b, self.c1)
+        else:
+            metrics = {}
+            start = time.perf_counter_ns()
+            result = _distance(a, b, self.c1, metrics=metrics)
+            metrics["ns"] = time.perf_counter_ns() - start
+            self.observer(a, b, source, result, metrics)
+        if self.c2:
+            gap, p, q, simplex = result
+            self.cache[key] = pose, (gap, p, q, tuple(simplex))
+        return result
+
+
+def distance(body_a, body_b, *, source="narrow"):
+    """查询当前姿态的距离、见证点与单纯形。世界作用域以外始终使用原始算法。"""
+    batch = query_scope.get()
+    if batch is None:
+        return _distance(body_a, body_b)
+    return batch.query(body_a, body_b, source)
+
+
+def _distance(body_a, body_b, fast=False, *, metrics=None, seed=None):
     """两凸体的最近距离（GJK）。
 
     返回
@@ -342,34 +464,37 @@ def distance(body_a, body_b):
         initial = (1.0, 0.0, 0.0)
 
     # 差集在"B 相对 A 的反方向"一侧，所以先朝 -initial 取支撑
-    simplex = [_minkowski(body_a, body_b, (-initial[0], -initial[1], -initial[2]))]
+    direction = seed if seed is not None else (-initial[0], -initial[1], -initial[2])
+    sample = _support_pair(body_a, body_b) if fast else None
+    simplex = [sample(direction) if fast else _minkowski(body_a, body_b, direction)]
 
-    def result(gap_value):
-        """用当前单纯形打包返回值。"""
-        points = [item[0] for item in simplex]
-        closest_point, kept, kept_weights = closest_point_on_simplex(points)
+    def result(gap_value, reason):
+        if metrics is not None:
+            metrics["iterations"] = iteration + 1
+            metrics["supports"] = 2 * (iteration + 1 + (reason != "overlap"))
+            metrics["exit"] = reason
+        if fast:
+            # 当前 simplex 未变，最近点与重心坐标已经求出。
+            kept, kept_weights = indices, weights
+        else:
+            _, kept, kept_weights = closest_point_on_simplex([item[0] for item in simplex])
         point_a, point_b = _witnesses(simplex, kept, kept_weights)
-        return (
-            gap_value,
-            point_a,
-            point_b,
-            [simplex[index] for index in kept],
-        )
+        return gap_value, point_a, point_b, [simplex[index] for index in kept]
 
-    for _ in range(_MAX_GJK_ITERATIONS):
+    for iteration in range(_MAX_GJK_ITERATIONS):
         points = [item[0] for item in simplex]
-        closest, indices, weights = closest_point_on_simplex(points)
+        closest, indices, weights = closest_point_on_simplex(points, fast)
         gap = math.sqrt(
             closest[0] * closest[0] + closest[1] * closest[1] + closest[2] * closest[2]
         )
 
         if gap <= _GJK_TOL:
             # 原点被单纯形包住 ⇒ 重叠
-            return result(0.0)
+            return result(0.0, "overlap")
 
         # 朝原点方向继续搜索
         direction = (-closest[0] / gap, -closest[1] / gap, -closest[2] / gap)
-        new_vertex = _minkowski(body_a, body_b, direction)
+        new_vertex = sample(direction) if fast else _minkowski(body_a, body_b, direction)
 
         # 支撑面已经"够不着"原点：这就是最终距离
         support_projection = (
@@ -378,19 +503,19 @@ def distance(body_a, body_b):
             + new_vertex[0][2] * direction[2]
         )
         if support_projection + gap <= _GJK_TOL:
-            return result(gap)
+            return result(gap, "converged")
 
         reduced = _dedupe([simplex[index] for index in indices], new_vertex)
         if len(reduced) == len(indices):
             # 新点与已有顶点重合：无法再靠近
-            return result(gap)
+            return result(gap, "duplicate")
         simplex = reduced
 
     # 迭代用尽：用当前最近点作为答案（保守，不会漏接触）
     points = [item[0] for item in simplex]
-    closest, _indices, _weights = closest_point_on_simplex(points)
+    closest, indices, weights = closest_point_on_simplex(points, fast)
     return result(
-        math.sqrt(closest[0] * closest[0] + closest[1] * closest[1] + closest[2] * closest[2])
+        math.sqrt(closest[0] * closest[0] + closest[1] * closest[1] + closest[2] * closest[2]), "limit"
     )
 
 

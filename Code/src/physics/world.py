@@ -14,6 +14,7 @@ import math
 from ..mathutils import quaternion as quat
 from ..mathutils import vec3
 from ..scene.scene_spec import SceneSpec, SimulationSpec
+from .gjk import QueryBatch, query_scope
 from .body import RigidBody, make_ground_proxy
 from .broadphase import BruteForceBroadphase, SpatialHashBroadphase, world_aabb
 from .contact import GROUND_BODY
@@ -68,7 +69,7 @@ class PhysicsWorld:
         "last_probe_count",
         "last_candidate_count",
         "profiler",
-        "event_island_mode", "event_island_stats", "sleep",
+        "event_island_mode", "event_island_stats", "sleep", "gjk_queries",
         "islands_enabled", "island_tracker", "last_island_stats", "_island_manifolds",
         "_ground_proxy",
         "_name_to_index",
@@ -121,6 +122,7 @@ class PhysicsWorld:
         #: 可选性能采集器；None 时 CCD 路径不产生任何额外调用
         self.profiler = None
         #: P4-B3 近似睡眠独立于 B1 统计和 B2 事件求解，默认关闭
+        self.gjk_queries = None
         self.sleep = None
         self.event_island_mode = "off"
         self.event_island_stats = None
@@ -139,7 +141,7 @@ class PhysicsWorld:
         for key, value in slots.items():
             setattr(self, key, value)
         for key, value in (("profiler", None), ("last_probe_count", 0), ("sleep", None),
-                           ("event_island_mode", "off"), ("event_island_stats", None),
+                           ("gjk_queries", None), ("event_island_mode", "off"), ("event_island_stats", None),
                            ("islands_enabled", False), ("last_island_stats", None),
                            ("_island_manifolds", [])):
             if key not in slots:
@@ -151,6 +153,10 @@ class PhysicsWorld:
                 setattr(self.solver, flag, False)
         if not hasattr(self.solver.contacts, "stats"):
             self.solver.contacts.stats = None
+
+    def configure_gjk(self, *, c1=False, c2=False, observer=None):
+        """C1 等价内核、C2 物理步内距离复用。诊断回调不参与无插桩计时。"""
+        self.gjk_queries = QueryBatch(c1, c2, observer) if c1 or c2 or observer else None
 
     def configure_sleep(self, settings: SleepSettings | None = None):
         """启用整岛睡眠。传入 None 恢复默认全局求解并丢弃计时状态。"""
@@ -379,6 +385,19 @@ class PhysicsWorld:
         默认走 TOI 分段流程（见 ``_solve_with_toi``）；
         若场景里关闭了 ``use_toi_splitting``，则退化为"一次检测 + 一次联立求解"。
         """
+        if self.gjk_queries is query_scope.get():
+            return self._substep(h)
+        # 嵌套运行的另一个世界即使未启用 C，也不能读写外层世界的缓存。
+        batch = self.gjk_queries
+        token = query_scope.set(batch)
+        try:
+            return self._substep(h)
+        finally:
+            query_scope.reset(token)
+            if batch is not None:
+                batch.clear()
+
+    def _substep(self, h: float) -> int:
         if self.sleep is not None and self.sleep.begin(self):
             self.solver.begin_substep()
             self.last_candidate_count = self.last_event_count = self.last_probe_count = 0
@@ -601,8 +620,16 @@ class PhysicsWorld:
         h = dt / substeps
 
         total = 0
-        for _ in range(substeps):
-            total += self.substep(h)
+        # 相邻子步共用位置修正后的姿态时可命中；独立调用 substep 仍独立清理。
+        batch = self.gjk_queries
+        token = query_scope.set(batch) if batch is not None else None
+        try:
+            for _ in range(substeps):
+                total += self.substep(h)
+        finally:
+            if token is not None:
+                query_scope.reset(token)
+                batch.clear()
 
         for body in self.bodies:
             body.clear_forces()

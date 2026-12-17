@@ -94,6 +94,8 @@ def prepare(experiment: str, size: int, seed: int, staggered: bool,
     world = PhysicsWorld.from_scene(SceneSpec.from_dict(scene))
     if sum(flag.startswith("B2-") for flag in opt or ()) > 1:
         raise ValueError("B2 modes are mutually exclusive")
+    if opt and ("C1" in opt or "C2" in opt):
+        world.configure_gjk(c1="C1" in opt, c2="C2" in opt)
     for flag in opt or ():
         if flag.startswith("A"):
             setattr(world.solver, f"opt_{flag.lower()}", True)
@@ -487,8 +489,8 @@ def main() -> int:
     parser.add_argument("--steps", type=int)
     parser.add_argument("--windows", help='按实验覆盖窗口，例如 \'{"E4":{"warmup_steps":0,"steps":60}}\'')
     parser.add_argument("--staggered", action="store_true")
-    parser.add_argument("--opt", nargs="+", choices=["A1", "A2", "A3", "B1", "B2-build", "B2-shadow", "B2-local"], default=[],
-                        help="P4 求解器优化开关；省略为 V0")
+    parser.add_argument("--opt", nargs="+", choices=["A1", "A2", "A3", "B1", "B2-build", "B2-shadow", "B2-local", "C1", "C2"], default=[],
+                        help="P4 优化开关；省略为 V0")
     parser.add_argument("--seed", type=int, default=BASE_SEED)
     parser.add_argument("--baseline", choices=["none", "brute"], default="brute")
     parser.add_argument("--baseline-max-size", type=int, default=50)

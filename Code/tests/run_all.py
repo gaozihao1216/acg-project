@@ -54,6 +54,7 @@ TEST_MODULES = [
     "test_islands",
     "test_event_islands",
     "test_sleep",
+    "test_gjk_queries",
     "test_world_output",
     "test_object_input",
     "test_asset",

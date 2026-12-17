@@ -1,0 +1,6 @@
+start,end,a,part_a,b,part_b,source,empty
+156,216,5,0,6,0,toi,7
+156,216,5,0,9,0,compound,1676
+156,216,5,0,9,0,toi,3
+216,288,5,0,9,0,compound,913
+216,288,6,0,9,1,compound,6
