@@ -210,11 +210,6 @@ def measure(case, count, trials, directory, profile, inputs=None, write_inputs=F
     if snapshot is not None and not write_inputs:
         # These snapshots are generated locally by this script at the baseline stage.
         base = pickle.loads(snapshot.read_bytes())
-        # Pickle restores attributes without invoking __init__. Supply the
-        # optional profiling fields absent in the archived November inputs.
-        base.profiler = None
-        base.last_probe_count = 0
-        base.solver.contacts.stats = None
     else:
         base = build(case, count)
         if snapshot is not None:

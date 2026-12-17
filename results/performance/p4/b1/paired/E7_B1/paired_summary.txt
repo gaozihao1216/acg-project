@@ -1,0 +1,10 @@
+P4-A paired measurement
+
+case: E7 N=500 opts=B1
+rounds: 10 (alternating V0/candidate order)
+V0 median: 145.996 ms/step
+candidate median: 145.558 ms/step
+paired ratio: 1.0009 [95% CI 0.9724, 1.0267]
+step P95: V0 182.762 ms (step 31), candidate 184.682 ms (step 46)
+stepwise: checked 120 steps, divergence=none
+scene sha256: 77ad8115d87102524fe7ad6ac6c2d4d67bc698456b7c85d7c0a319ef4561b992

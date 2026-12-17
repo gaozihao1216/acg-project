@@ -521,6 +521,8 @@ class StepProfiler:
             return
         wall_ms = wall_seconds * 1000.0
         record["wall_ms"] = wall_ms
+        if self.world.islands_enabled and self.world.last_island_stats is not None:
+            record["islands"] = self.world.last_island_stats.copy()
         if not self.timing:
             record["seconds"] = {}
         measured_ms = sum(record["seconds"].values())

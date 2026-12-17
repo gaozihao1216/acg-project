@@ -17,6 +17,7 @@ from ..scene.scene_spec import SceneSpec, SimulationSpec
 from .body import RigidBody, make_ground_proxy
 from .broadphase import BruteForceBroadphase, SpatialHashBroadphase, world_aabb
 from .contact import GROUND_BODY
+from .islands import IslandTracker
 from .narrowphase import (
     GroundPlane,
     detect_contacts,
@@ -66,6 +67,7 @@ class PhysicsWorld:
         "last_probe_count",
         "last_candidate_count",
         "profiler",
+        "islands_enabled", "island_tracker", "last_island_stats", "_island_manifolds",
         "_ground_proxy",
         "_name_to_index",
     )
@@ -116,8 +118,33 @@ class PhysicsWorld:
         self.last_candidate_count = 0
         #: 可选性能采集器；None 时 CCD 路径不产生任何额外调用
         self.profiler = None
+        #: P4-B1 接触岛统计，默认关闭
+        self.islands_enabled = False
+        self.island_tracker = IslandTracker()
+        self.last_island_stats = None
+        self._island_manifolds = []
         self._ground_proxy = make_ground_proxy()
         self._name_to_index = {b.name: i for i, b in enumerate(self.bodies)}
+
+    def __setstate__(self, state):
+        """旧版 slots 快照没有采集器、优化开关和岛状态。兼容加载且保留新版状态。"""
+        attrs, slots = state
+        for key, value in (attrs or {}).items():
+            setattr(self, key, value)
+        for key, value in slots.items():
+            setattr(self, key, value)
+        for key, value in (("profiler", None), ("last_probe_count", 0),
+                           ("islands_enabled", False), ("last_island_stats", None),
+                           ("_island_manifolds", [])):
+            if key not in slots:
+                setattr(self, key, value)
+        if "island_tracker" not in slots:
+            self.island_tracker = IslandTracker()
+        for flag in ("opt_a1", "opt_a2", "opt_a3"):
+            if not hasattr(self.solver, flag):
+                setattr(self.solver, flag, False)
+        if not hasattr(self.solver.contacts, "stats"):
+            self.solver.contacts.stats = None
 
     # -- 构建 -------------------------------------------------------------
 
@@ -286,6 +313,8 @@ class PhysicsWorld:
             self.profiler.record_persistent_contacts(manifolds)
         if not manifolds:
             return 0
+        if self.islands_enabled:
+            self._island_manifolds.append(manifolds)
         return self.solver.solve(manifolds, self.get_body, h)
 
     def _pairs_inside_now(self, pairs: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -324,6 +353,8 @@ class PhysicsWorld:
         # 一个子步内可能求解多次（TOI 切分），但暖启动只允许发生一次
         self.solver.begin_substep()
         self.last_event_count = self.last_probe_count = 0
+        if self.islands_enabled:
+            self._island_manifolds = []
 
         if not self.simulation.use_toi_splitting:
             contact_count = self._solve_current_contacts(h)
@@ -333,6 +364,17 @@ class PhysicsWorld:
 
         if self.solver.baumgarte > 0:
             self.solver.solve_positions(self._current_contacts(), self.get_body, h)
+        if self.islands_enabled:
+            flat_manifolds = [
+                manifold
+                for batch in self._island_manifolds
+                for manifold in batch
+            ]
+            self.last_island_stats = self.island_tracker.update(
+                flat_manifolds, self.bodies,
+            )
+        else:
+            self.last_island_stats = None
         self.time += h
         return contact_count
 
@@ -410,6 +452,8 @@ class PhysicsWorld:
         previous_contacts = active.copy()
         total = 0
         if initial:
+            if self.islands_enabled:
+                self._island_manifolds.append(initial)
             total = self.solver.solve(initial, self.get_body, h)
             pairs = self._swept_pairs(h)
 
@@ -475,6 +519,8 @@ class PhysicsWorld:
                     profiler.record_toi_event(pair, kind, manifolds, hit.time)
                 active = {(m.body_a, m.body_b) for m in manifolds}
                 previous_contacts.update(active)
+                if self.islands_enabled:
+                    self._island_manifolds.append(manifolds)
                 total += self.solver.solve(manifolds, self.get_body, h)
                 if profiler is not None:
                     profiler.finish_toi_event()

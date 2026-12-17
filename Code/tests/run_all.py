@@ -51,6 +51,7 @@ TEST_MODULES = [
     "test_patch",
     "test_diagnostics",
     "test_profiler",
+    "test_islands",
     "test_world_output",
     "test_object_input",
     "test_asset",

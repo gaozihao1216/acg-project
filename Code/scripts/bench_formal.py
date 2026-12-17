@@ -93,7 +93,11 @@ def prepare(experiment: str, size: int, seed: int, staggered: bool,
     ).hexdigest()
     world = PhysicsWorld.from_scene(SceneSpec.from_dict(scene))
     for flag in opt or ():
-        setattr(world.solver, f"opt_{flag.lower()}", True)
+        if flag.startswith("A"):
+            setattr(world.solver, f"opt_{flag.lower()}", True)
+        elif flag == "B1":
+            world.islands_enabled = True
+            world.island_tracker.reset()
     total = round(world.simulation.duration / world.simulation.physics_dt)
     warmup, length = measurement_window(experiment, total, warmup_steps, steps)
     for _ in range(warmup):
@@ -169,6 +173,42 @@ def summarize(values: list[float]) -> dict:
     }
 
 
+ISLAND_FIELDS = (
+    "island_count", "largest_island_size", "mean_island_size", "isolated_body_count",
+    "island_build_ms", "island_build_total_ms", "island_build_p95_ms",
+    "island_build_median_ms", "island_build_calls", "island_merge_count",
+    "island_split_count", "island_count_mean", "island_count_min", "island_count_max",
+)
+
+
+def island_window(records):
+    """拓扑字段保留末子步快照。计时按物理步求和后汇总，合并和拆分累计。"""
+    if not records or "islands" not in records[0]:
+        return None
+    by_step = {}
+    snapshots = []
+    for record in records:
+        stats = record["islands"]
+        snapshots.append(stats)
+        step = record["step"]
+        by_step[step] = by_step.get(step, 0.0) + stats["island_build_ms"]
+    costs = list(by_step.values())
+    counts = [s["island_count"] for s in snapshots]
+    return {
+        **snapshots[-1],
+        "island_build_ms": sum(costs) / len(costs),
+        "island_build_total_ms": sum(costs),
+        "island_build_median_ms": float(np.median(costs)),
+        "island_build_p95_ms": float(np.percentile(costs, 95)),
+        "island_build_calls": len(snapshots),
+        "island_merge_count": sum(s["island_merge_count"] for s in snapshots),
+        "island_split_count": sum(s["island_split_count"] for s in snapshots),
+        "island_count_mean": sum(counts) / len(counts),
+        "island_count_min": min(counts),
+        "island_count_max": max(counts),
+    }
+
+
 def run_formal_case(experiment: str, size: int, args) -> dict:
     key = f"{experiment}_n{size:04d}"
     override = args.window_map.get(experiment, {})
@@ -191,6 +231,7 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
 
     timing, _timing_ms, _workload_ms = stage_passes(base, length, digest, key)
     summary = timing.summary()
+    summary["islands"] = island_window(timing.records)
     try:
         validate_load(experiment, summary["workload_total"])
         load_validation = {"status": "ok", "error": None}
@@ -259,6 +300,7 @@ def run_formal_case(experiment: str, size: int, args) -> dict:
 
 FORMAL_FIELDS = [
     "experiment", "size", "bodies", "staggered", "steps", "config_fingerprint", "scene_sha256", "optimization", "final_state_sha256",
+    *ISLAND_FIELDS,
     "median_ms", "p95_ms", "min_ms", "max_ms", "range_ms", "samples",
     "peak_penetration_mm", "final_penetration_mm", "final_max_speed",
     "toi_new_events_per_step", "toi_new_events", "toi_empty_probes",
@@ -299,6 +341,9 @@ def _row(summary: dict) -> dict:
         "speedup_ratio": speedup.get("ratio"),
         "speedup_status": speedup.get("status", ""),
     }
+    islands = summary.get("islands") or {}
+    for key in ISLAND_FIELDS:
+        row[key] = islands.get(key, "")
     for name in MODULES:
         row[f"pct_{_slug(name)}"] = summary["percent_by_module"][name]
     return row
@@ -438,7 +483,7 @@ def main() -> int:
     parser.add_argument("--steps", type=int)
     parser.add_argument("--windows", help='按实验覆盖窗口，例如 \'{"E4":{"warmup_steps":0,"steps":60}}\'')
     parser.add_argument("--staggered", action="store_true")
-    parser.add_argument("--opt", nargs="+", choices=["A1", "A2", "A3"], default=[],
+    parser.add_argument("--opt", nargs="+", choices=["A1", "A2", "A3", "B1"], default=[],
                         help="P4 求解器优化开关；省略为 V0")
     parser.add_argument("--seed", type=int, default=BASE_SEED)
     parser.add_argument("--baseline", choices=["none", "brute"], default="brute")
@@ -476,7 +521,7 @@ def main() -> int:
     directory = ROOT / args.out
     directory.mkdir(parents=True, exist_ok=True)
     payload = {
-        "method": "bench_formal/1",
+        "method": "bench_formal/2",
         "environment": environment(),
         "arguments": vars(args),
         "control_variables": {

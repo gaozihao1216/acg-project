@@ -167,7 +167,10 @@ def stepwise_compare(args, v0_base, candidate_base, steps: int) -> dict:
             candidate.step()
             checked = step + 1
             if state_hash(reference) != state_hash(candidate):
-                divergence = first_difference(reference, candidate, step)
+                divergence = first_difference(reference, candidate, step) or {
+                    "step": step, "kind": "state_hash",
+                    "v0": state_hash(reference), "candidate": state_hash(candidate),
+                }
                 break
     return {
         "warmup_state_equal": warmup_equal,
@@ -231,7 +234,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment", choices=sorted(DEFAULT_SIZES), default="E7")
     parser.add_argument("--size", type=int, required=True)
-    parser.add_argument("--opts", nargs="+", choices=["A1", "A2", "A3"], default=[])
+    parser.add_argument("--opts", nargs="+", choices=["A1", "A2", "A3", "B1"], default=[])
     parser.add_argument("--rounds", type=int, default=10)
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--warmup-steps", type=int)
