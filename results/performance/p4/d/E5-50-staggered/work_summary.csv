@@ -1,0 +1,6 @@
+start,end,mode,current,swept,aabb_requests,aabb,rebuilds,incremental,fallbacks,changed,bucket_writes,bucket_removals,neighbour_queries,candidates,filters,tested,retained
+0,96,V0,288,335,47900,47900,623,0,0,0,249716,0,0,170,335,214,47
+0,96,D1,288,335,31574,14780,623,0,0,0,249716,0,0,170,335,214,47
+0,96,D2,288,335,47900,47900,1,622,0,282,864,464,451,170,335,214,47
+0,96,D1+grid,288,335,31574,14780,1,622,0,282,864,464,0,170,335,214,47
+0,96,D1+D2,288,335,31574,14780,1,622,0,282,864,464,451,170,335,214,47

@@ -154,6 +154,12 @@ class PhysicsWorld:
         if not hasattr(self.solver.contacts, "stats"):
             self.solver.contacts.stats = None
 
+    def configure_broadphase(self, *, d1=False, d2=False, collect=False, reuse_neighbours=True):
+        """P4-D 只作用于空间哈希，保留 brute 作为独立全枚举对照。"""
+        if isinstance(self.broadphase, SpatialHashBroadphase):
+            self.broadphase.configure(d1=d1, d2=d2, collect=collect,
+                                      reuse_neighbours=reuse_neighbours)
+
     def configure_gjk(self, *, c1=False, c2=False, observer=None):
         """C1 等价内核、C2 物理步内距离复用。诊断回调不参与无插桩计时。"""
         self.gjk_queries = QueryBatch(c1, c2, observer) if c1 or c2 or observer else None
@@ -372,6 +378,8 @@ class PhysicsWorld:
         空间哈希便宜得多。顺序保持不变：``detect_contacts`` 靠 (i, j) 的字典序
         决定求解次序，重排会让数值结果漂移。
         """
+        if isinstance(self.broadphase, SpatialHashBroadphase):
+            return self.broadphase.filter_pairs(self.bodies, pairs)
         boxes = [world_aabb(body) for body in self.bodies]
         return [
             (index_a, index_b)

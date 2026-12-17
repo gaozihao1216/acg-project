@@ -106,6 +106,21 @@ python Code/scripts/check_gjk.py results/performance/p4/recheck_gjk --replay --e
 
 见[实验方案第 12 节](../docs/experiments/05_optimization_plan.md#12-p4-c-gjk-距离查询与空探测)。
 
+### P4-D 宽阶段增量更新
+
+`world.configure_broadphase(d1=True, d2=True)` 开启真实 AABB 复用与空间哈希增量维护。
+`world.configure_broadphase()` 恢复全量路径。两个开关默认关闭，暴力枚举路径独立。
+正式脚本的 `--opt` 与配对脚本的 `--opts` 支持 `D1`、`D2`。
+
+```powershell
+python Code/tests/test_incremental_broadphase.py
+python Code/scripts/bench_incremental.py --out results/performance/p4/recheck_d --rounds 10
+python Code/scripts/check_incremental.py results/performance/p4/recheck_d --churn --memory --profile
+```
+
+原有 `bench_broadphase.py` 继续用于空间哈希和暴力枚举的比较。宽阶段消融与各场景窗口见
+[实验方案第 13 节](../docs/experiments/05_optimization_plan.md#13-p4-d-宽阶段增量更新)。
+
 ## 快速开始
 
 在 `project/` 目录下执行（不是 `Code/` 里）。
@@ -116,7 +131,7 @@ python Code/scripts/check_gjk.py results/performance/p4/recheck_gjk --replay --e
 python Code\tests\run_all.py
 ```
 
-38 个模块共 380 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、18 项接触岛检查、20 项睡眠检查、15 项 GJK 检查和 2 项 Blender 后台测试。
+39 个模块共 395 项检查，含 23 组碰撞可靠性回归、19 项性能接口检查、18 项接触岛检查、20 项睡眠检查、15 项 GJK 检查、15 项增量宽阶段检查和 2 项 Blender 后台测试。
 可用 `BLENDER_EXE` 指定可执行文件。未找到 Blender 时仅跳过这两项，物理测试仍可独立运行。
 `run_all.py` 启动时会核对清单与 `tests/test_*.py` 是否一一对应，漏登记时直接报错。
 
@@ -152,6 +167,7 @@ python Code\tests\run_all.py
 | `test_diagnostics.py` | **自由空间两球重叠 0.05 m 量得出来**、自由空间不接触才是 0、有地面时地面穿透仍被报出、**地面与物-物同时存在时取二者最大值**（两组数据互为对照，防止"只取地面"或"只取物体对"）、**多点流形取最深点**（倾斜盒四角两档深度 15.9 / 3.9 mm，指标必须等于最深那档） |
 | `test_profiler.py` | 场景与采样窗口、三遍末态、独占耗时、碰撞计数、世界隔离、异常恢复、历史快照和 CSV/JSON 输出 |
 | `test_islands.py` | 静态支撑与地面不连接接触岛、孤立体统计、合并/拆分计数、规模分布确定性、默认关闭时物理状态一致 |
+| `test_incremental_broadphase.py` | AABB 复用、格子迁移、大物体、稠密桶回退、扫掠回筛、逐次穷举与快照兼容 |
 | `test_gjk_queries.py` | GJK 退化解、缓存失效、部件身份、跨世界隔离、空探测轨迹与历史快照 |
 | `test_sleep.py` | 整岛入睡、连续静置、唤醒与再入睡、慢运动反例、历史快照与误差统计 |
 | `test_event_islands.py` | TOI 事件建图、同时碰撞、拆分、非零冲量保护、局部迭代与全局求解逐子步等价 |

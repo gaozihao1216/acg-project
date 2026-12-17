@@ -1,0 +1,38 @@
+{
+  "E1-10": {
+    "steps": 65,
+    "probes": 0,
+    "candidate_sha256": "5e4dc5c1ffce77a2745e6850e91289e1333a4d539e299a394a5c8028b09975aa",
+    "state_sha256": "fa61c4e64d68161a178a129891873de1da61d2a45064859dc60e522bcb0bd975"
+  },
+  "E1-1000": {
+    "steps": 65,
+    "probes": 0,
+    "candidate_sha256": "5e4dc5c1ffce77a2745e6850e91289e1333a4d539e299a394a5c8028b09975aa",
+    "state_sha256": "5150c095e575a91cef52aa5787de3aa5207725d48ebba4cc26aac548668d1f75"
+  },
+  "E5-50": {
+    "steps": 96,
+    "probes": 19,
+    "candidate_sha256": "94d440891967a22aa52f48c715643d009239c5295795a09a4a986d94c797b093",
+    "state_sha256": "6fc22496cad216893c8d4c2c277574003dc7267d8f6c15df54e3ed1afa809645"
+  },
+  "E5-50-staggered": {
+    "steps": 96,
+    "probes": 47,
+    "candidate_sha256": "b1a292273b2928aeb7e3de30983d8faf5156f75532c401718d8c8f20542424ec",
+    "state_sha256": "52449c90806821b3494d8770ba0e5a026d4528fc835fa2939a3f85a57f9c6259"
+  },
+  "E4-25": {
+    "steps": 360,
+    "probes": 2267,
+    "candidate_sha256": "8433dd623b57633635a00006a243f284b757f6951d829af640a517c41cefc7a3",
+    "state_sha256": "1c34718a5d792337d269736d9e03ad7ba73fa7c29b0f6737740d99a09b4a1964"
+  },
+  "E4-50": {
+    "steps": 360,
+    "probes": 5465,
+    "candidate_sha256": "e4c931df393919f44da34e2d6bcec10854e4db3dfd867c017acb6c71bcb9f22a",
+    "state_sha256": "26238de502ebab15697ece58571b9a4175840278710b466916eb42627777aeab"
+  }
+}

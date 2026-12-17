@@ -48,6 +48,8 @@ AABB 的保守性
 from __future__ import annotations
 
 import math
+from collections import Counter
+from itertools import combinations
 from dataclasses import dataclass
 
 from ..geom.geometry import (
@@ -203,6 +205,133 @@ class BruteForceBroadphase:
         return [(i, j) for i in range(count) for j in range(i + 1, count)]
 
 
+def _shape_key(geometry):
+    """按 world_aabb 实际读取的几何参数创建快照，包含归一化后的部件和凸包顶点。"""
+    if isinstance(geometry, SphereGeometry):
+        return "sphere", geometry.radius
+    if isinstance(geometry, BoxGeometry):
+        return "box", tuple(geometry.size)
+    if isinstance(geometry, ConvexHullGeometry):
+        return "hull", tuple(tuple(v) for v in geometry.vertices)
+    if isinstance(geometry, CompoundGeometry):
+        return "compound", tuple((tuple(p.position), tuple(p.orientation), _shape_key(p.geometry))
+                                 for p in geometry.parts)
+    return "radius", geometry.bounding_radius()
+
+
+class _Bounds:
+    """D1 每个索引保留一份真实包围盒。值签名兼容直接赋值和求解器位置纠正。"""
+
+    def __init__(self):
+        self.keys = []
+        self.boxes = []
+        self.computed = 0
+
+    def resize(self, n):
+        if n != len(self.keys):
+            self.keys = [None] * n
+            self.boxes = [None] * n
+
+    def get(self, i, body):
+        shape = body.geometry
+        if isinstance(shape, SphereGeometry):
+            # 球体自转不改变 AABB。
+            key = (tuple(body.position), shape.radius)
+        else:
+            key = (tuple(body.position), tuple(body.orientation), _shape_key(shape))
+        if self.keys[i] != key:
+            self.boxes[i] = world_aabb(body)
+            self.keys[i] = key
+            self.computed += 1
+        return self.boxes[i]
+
+
+def _span(box, cell):
+    # 与 V0 一样先除后 floor，不能用乘倒数替代，负坐标和临界格线的舍入会改变。
+    lo, hi = box.lower, box.upper
+    x, y, z = math.floor(lo[0]/cell), math.floor(lo[1]/cell), math.floor(lo[2]/cell)
+    u, v, w = math.floor(hi[0]/cell), math.floor(hi[1]/cell), math.floor(hi[2]/cell)
+    if (u-x+1)*(v-y+1)*(w-z+1) > _MAX_CELLS_PER_BODY:
+        return None
+    return x, y, z, u, v, w
+
+
+def _cells(span):
+    x, y, z, u, v, w = span
+    return [(i, j, k) for i in range(x, u+1) for j in range(y, v+1) for k in range(z, w+1)]
+
+
+class _Occupancy:
+    """D2 维护膨胀后的格子归属。无论桶是否变化，都用本次盒子判交。"""
+
+    def __init__(self, reuse_neighbours=True):
+        self.reuse_neighbours = reuse_neighbours
+        self.spans = []
+        self.cell = None
+        self.neighbours = None
+
+    def update(self, grid, large, boxes, cell, work):
+        spans = [_span(box, cell) for box in boxes]
+        n = len(spans)
+        cold = len(self.spans) != n or self.cell != cell
+        changed = [] if cold else [i for i in range(n) if self.spans[i] != spans[i]]
+        rebuild = cold or len(changed) * 2 >= n
+        if work is not None:
+            work["changed"] += n if cold else len(changed)
+            work["rebuilds"] += int(rebuild)
+            work["fallbacks"] += int(rebuild and not cold)
+            work["incremental"] += int(not rebuild)
+        if rebuild:
+            grid.clear()
+            large.clear()
+            changed = range(n)
+
+        for i in changed:
+            new = spans[i]
+            add = [] if new is None else _cells(new)
+            if not rebuild:
+                old = self.spans[i]
+                if old is None:
+                    large.remove(i)
+                else:
+                    old_keys = set(_cells(old))
+                    remove = old_keys.difference(add)
+                    add = [key for key in add if key not in old_keys]
+                    for key in remove:
+                        bucket = grid[key]
+                        bucket.remove(i)
+                        if not bucket:
+                            del grid[key]
+                    if work is not None:
+                        work["bucket_removals"] += len(remove)
+            if new is None:
+                large.append(i)
+            for key in add:
+                grid.setdefault(key, []).append(i)
+            if work is not None:
+                work["bucket_writes"] += len(add)
+        self.spans, self.cell = spans, cell
+        if changed:
+            self.neighbours = None
+        elif self.reuse_neighbours and self.neighbours is None:
+            # 缓存同格对的超集，禁止缓存上次通过 AABB 的结果。
+            # 限制临时集合的规模，密集桶和过多大物体沿用逐桶判交。
+            budget = 32*n
+            upper = len(large)*(n-1) + sum(len(b)*(len(b)-1)//2 for b in grid.values())
+            if upper > budget:
+                self.neighbours = False
+            else:
+                edges = set()
+                for bucket in grid.values():
+                    if len(bucket) > 1:
+                        edges.update(combinations(sorted(bucket), 2))
+                for i in large:
+                    edges.update((min(i, j), max(i, j)) for j in range(n) if i != j)
+                self.neighbours = sorted(edges)
+        if work is not None and isinstance(self.neighbours, list):
+            work["neighbour_queries"] += 1
+
+
 class SpatialHashBroadphase:
     """均匀网格空间哈希宽阶段。
 
@@ -214,7 +343,8 @@ class SpatialHashBroadphase:
     同一步内可以反复调用；内部容器会复用而不是每次重新分配。
     """
 
-    __slots__ = ("cell_size", "margin", "_grid", "_large", "_stats")
+    __slots__ = ("cell_size", "margin", "_grid", "_large", "_stats",
+                 "_bounds", "_occupancy", "work")
 
     def __init__(
         self,
@@ -232,6 +362,7 @@ class SpatialHashBroadphase:
                     AABB 相交是接触的必要条件，不加余量也不会漏。
                     加余量只会让候选对变多，一般用于"提前一帧预判"。
         """
+        self._bounds = self._occupancy = self.work = None
         self.margin = max(0.0, float(margin))
         self._grid: dict[tuple[int, int, int], list[int]] = {}
         self._large: list[int] = []
@@ -247,6 +378,56 @@ class SpatialHashBroadphase:
         else:
             # 没有物体时给一个占位值，首次调用 candidate_pairs 时会重估
             self.cell_size = 1.0
+
+    def __setstate__(self, state):
+        """旧版 slots 快照默认按全量路径继续。"""
+        _, slots = state
+        self._bounds = self._occupancy = self.work = None
+        for name, value in slots.items():
+            setattr(self, name, value)
+
+    def configure(self, *, d1=False, d2=False, collect=False, reuse_neighbours=True):
+        """独立开启真实盒复用、增量桶维护和诊断计数。重配后首次查询重建。"""
+        self._bounds = _Bounds() if d1 else None
+        self._occupancy = _Occupancy(reuse_neighbours) if d2 else None
+        self.work = Counter() if collect else None
+        self._grid.clear()
+        self._large.clear()
+        self._stats = {"cells": 0, "large": 0, "pairs": 0}
+
+    def _real_boxes(self, bodies):
+        cache = self._bounds
+        if cache is None:
+            return [world_aabb(body) for body in bodies]
+        cache.resize(len(bodies))
+        for i, body in enumerate(bodies):
+            cache.get(i, body)
+        return cache.boxes
+
+    def filter_pairs(self, bodies, pairs):
+        """扫掠候选回筛。D1 仅需刷新参与筛选的物体，真实盒不含 margin。"""
+        cache = self._bounds
+        work = self.work
+        if work is not None:
+            before = cache.computed if cache else 0
+        if cache is not None and len(pairs)*2 < len(bodies):
+            cache.resize(len(bodies))
+            boxes = {}
+            for i, j in pairs:
+                if i not in boxes:
+                    boxes[i] = cache.get(i, bodies[i])
+                if j not in boxes:
+                    boxes[j] = cache.get(j, bodies[j])
+        else:
+            boxes = self._real_boxes(bodies)
+        result = [(i, j) for i, j in pairs if boxes[i].overlaps(boxes[j])]
+        if work is not None:
+            work["filters"] += 1
+            work["tested"] += len(pairs)
+            work["retained"] += len(result)
+            work["aabb"] += cache.computed - before if cache else len(bodies)
+            work["aabb_requests"] += len(boxes)
+        return result
 
     @property
     def name(self) -> str:
@@ -322,11 +503,26 @@ class SpatialHashBroadphase:
             宽阶段会把真正要切的碰撞漏掉。默认 ``None`` 表示不膨胀，用于窄相。
         """
         count = len(bodies)
+        work = self.work
+        if work is not None:
+            work["swept" if inflation is not None else "current"] += 1
+            before = self._bounds.computed if self._bounds else 0
         if count < 2:
+            self._grid.clear()
+            self._large.clear()
+            if self._occupancy is not None:
+                self._occupancy = _Occupancy(self._occupancy.reuse_neighbours)
             self._stats = {"cells": 0, "large": 0, "pairs": 0}
             return []
+        if inflation is not None and not hasattr(inflation, '__len__'):
+            inflation = list(inflation)
+        if inflation is not None and len(inflation) != count:
+            raise ValueError("inflation must have one value per body")
 
-        boxes = [world_aabb(body) for body in bodies]
+        boxes = self._real_boxes(bodies)
+        if work is not None:
+            work["aabb_requests"] += count
+            work["aabb"] += self._bounds.computed - before if self._bounds else count
         if inflation is not None:
             boxes = [
                 AABB(
@@ -346,23 +542,36 @@ class SpatialHashBroadphase:
                 for box in boxes
             ]
 
-        grid = self._grid
-        grid.clear()
-        large = self._large
-        large.clear()
+        grid, large = self._grid, self._large
+        if self._occupancy is not None:
+            self._occupancy.update(grid, large, boxes, self.cell_size, work)
+            neighbours = self._occupancy.neighbours
+            if isinstance(neighbours, list):
+                result = [(i, j) for i, j in neighbours if boxes[i].overlaps(boxes[j])]
+                if work is not None:
+                    work["candidates"] += len(result)
+                self._stats = {"cells": len(grid), "large": len(large), "pairs": len(result)}
+                return result
+        else:
+            grid.clear()
+            large.clear()
+            if work is not None:
+                work["rebuilds"] += 1
+            for index, box in enumerate(boxes):
+                keys = self._keys_for(box)
+                if keys is None:
+                    # 跨格太多：放进全局列表，下面所有物体都会与它比较
+                    large.append(index)
+                    continue
+                for key in keys:
+                    bucket = grid.get(key)
+                    if bucket is None:
+                        grid[key] = [index]
+                    else:
+                        bucket.append(index)
 
-        for index, box in enumerate(boxes):
-            keys = self._keys_for(box)
-            if keys is None:
-                # 跨格太多：放进全局列表，下面所有物体都会与它比较
-                large.append(index)
-                continue
-            for key in keys:
-                bucket = grid.get(key)
-                if bucket is None:
-                    grid[key] = [index]
-                else:
-                    bucket.append(index)
+            if work is not None:
+                work["bucket_writes"] += sum(map(len, grid.values()))
 
         pairs: set[tuple[int, int]] = set()
 
@@ -397,4 +606,6 @@ class SpatialHashBroadphase:
                     pairs.add((low, high))
 
         self._stats = {"cells": len(grid), "large": len(large), "pairs": len(pairs)}
+        if work is not None:
+            work["candidates"] += len(pairs)
         return sorted(pairs)

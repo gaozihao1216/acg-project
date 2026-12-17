@@ -35,6 +35,7 @@ TEST_MODULES = [
     "test_box_collision",
     "test_box_box",
     "test_broadphase",
+    "test_incremental_broadphase",
     "test_massprops",
     "test_primitive_geometry",
     "test_hull",
