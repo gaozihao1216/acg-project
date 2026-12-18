@@ -936,6 +936,7 @@ def earliest_toi_event(
     *,
     previous_contacts: set[tuple[int, int]] | None = None,
     slop: float = 0.0,
+    prediction_cache=None,
 ) -> TOIEvent | None:
     """找出整个场景中最早发生的接触事件。
 
@@ -983,7 +984,8 @@ def earliest_toi_event(
         for index, body in enumerate(bodies):
             if body.is_static:
                 continue
-            t = ground_toi(body, ground, max_time, cache)
+            t = (ground_toi(body, ground, max_time, cache) if prediction_cache is None else
+                 prediction_cache.ground(index, body, ground, max_time, cache, ground_toi))
             if (t is not None and previous_contacts and (-1, index) in previous_contacts
                     and isinstance(body.geometry, SphereGeometry)
                     and max(body.restitution, ground.restitution) < 1.0):
@@ -1022,7 +1024,8 @@ def earliest_toi_event(
         if dx * dx + dy * dy + dz * dz > limit * limit:
             continue
 
-        t = _dispatch_toi(bodies[i], bodies[j], window, cache)
+        t = (_dispatch_toi(bodies[i], bodies[j], window, cache) if prediction_cache is None else
+             prediction_cache.pair(i, j, bodies[i], bodies[j], window, cache, _dispatch_toi))
         if (t is not None and previous_contacts and (i, j) in previous_contacts
                 and isinstance(bodies[i].geometry, SphereGeometry)
                 and isinstance(bodies[j].geometry, SphereGeometry)

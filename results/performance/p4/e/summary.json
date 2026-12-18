@@ -1,0 +1,171 @@
+{
+  "environment": {
+    "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+    "executable": "D:\\Program Files\\Python310\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "git_head": "37f5583ffafa929135d435112fd5edba8cd6781d",
+    "git_status": "M Code/src/physics/toi.py\n?? Code/scripts/bench_toi_shadow.py\n?? Code/src/physics/toi_shadow.py"
+  },
+  "seed": 20261216,
+  "command": [
+    "Code/scripts/bench_toi_shadow.py",
+    "--out",
+    "results/performance/p4/e"
+  ],
+  "results": {
+    "E5-50-staggered": [
+      {
+        "start": 0,
+        "end": 96,
+        "searches": 335,
+        "empty": 0,
+        "confirmed": 47,
+        "changed_median": 2,
+        "candidate_bodies_median": 6,
+        "affected_fraction_median": 0.3333333333333333,
+        "ground_queries": 16750,
+        "ground_prefilter": 16750,
+        "pair_queries": 145,
+        "pair_uncached": 84,
+        "pair_state_changed": 61
+      }
+    ],
+    "E4-25": [
+      {
+        "start": 0,
+        "end": 360,
+        "searches": 3290,
+        "empty": 392,
+        "confirmed": 1875,
+        "changed_median": 21,
+        "candidate_bodies_median": 25,
+        "affected_fraction_median": 0.84,
+        "ground_queries": 82250,
+        "ground_prefilter": 25311,
+        "ground_uncached": 18206,
+        "ground_state_changed": 35899,
+        "ground_hits": 2823,
+        "ground_window_changed": 11,
+        "pair_queries": 61102,
+        "pair_uncached": 17935,
+        "pair_state_changed": 43167
+      },
+      {
+        "start": 120,
+        "end": 180,
+        "searches": 749,
+        "empty": 1,
+        "confirmed": 572,
+        "changed_median": 20.0,
+        "candidate_bodies_median": 25.0,
+        "affected_fraction_median": 0.8,
+        "ground_queries": 18725,
+        "ground_prefilter": 5992,
+        "ground_uncached": 3060,
+        "pair_queries": 12904,
+        "pair_uncached": 3125,
+        "ground_state_changed": 9164,
+        "ground_hits": 509,
+        "pair_state_changed": 9779
+      },
+      {
+        "start": 300,
+        "end": 360,
+        "searches": 513,
+        "empty": 63,
+        "confirmed": 273,
+        "changed_median": 22,
+        "candidate_bodies_median": 25,
+        "affected_fraction_median": 0.88,
+        "ground_queries": 12825,
+        "ground_prefilter": 3223,
+        "ground_uncached": 3385,
+        "pair_queries": 12560,
+        "pair_uncached": 4378,
+        "ground_state_changed": 5508,
+        "ground_hits": 709,
+        "pair_state_changed": 8182
+      }
+    ],
+    "E6-10": [
+      {
+        "start": 0,
+        "end": 288,
+        "searches": 3491,
+        "empty": 2605,
+        "confirmed": 22,
+        "changed_median": 2.0,
+        "candidate_bodies_median": 3.0,
+        "affected_fraction_median": 0.6666666666666666,
+        "ground_queries": 34910,
+        "ground_prefilter": 3491,
+        "ground_uncached": 864,
+        "ground_unsupported": 27928,
+        "pair_queries": 10075,
+        "pair_unsupported": 10075,
+        "ground_state_changed": 2627
+      },
+      {
+        "start": 156,
+        "end": 216,
+        "searches": 1873,
+        "empty": 1686,
+        "confirmed": 7,
+        "changed_median": 2,
+        "candidate_bodies_median": 3,
+        "affected_fraction_median": 0.6666666666666666,
+        "ground_queries": 18730,
+        "ground_prefilter": 1873,
+        "ground_uncached": 180,
+        "ground_unsupported": 14984,
+        "pair_queries": 5619,
+        "pair_unsupported": 5619,
+        "ground_state_changed": 1693
+      },
+      {
+        "start": 216,
+        "end": 288,
+        "searches": 1150,
+        "empty": 919,
+        "confirmed": 15,
+        "changed_median": 2,
+        "candidate_bodies_median": 3,
+        "affected_fraction_median": 0.6666666666666666,
+        "ground_queries": 11500,
+        "ground_prefilter": 1150,
+        "ground_uncached": 216,
+        "ground_unsupported": 9200,
+        "pair_queries": 4215,
+        "pair_unsupported": 4215,
+        "ground_state_changed": 934
+      }
+    ],
+    "demo_pile": [
+      {
+        "start": 0,
+        "end": 576,
+        "searches": 18372,
+        "empty": 3526,
+        "confirmed": 13795,
+        "changed_median": 37,
+        "candidate_bodies_median": 52,
+        "affected_fraction_median": 0.7115384615384616,
+        "ground_queries": 955344,
+        "ground_uncached": 37298,
+        "ground_prefilter": 510550,
+        "pair_queries": 1703343,
+        "pair_uncached": 125669,
+        "ground_state_changed": 316809,
+        "pair_state_changed": 1577670,
+        "ground_hits": 90687,
+        "pair_window_changed": 4
+      }
+    ]
+  },
+  "sources": {
+    "Code\\scripts\\bench_toi_shadow.py": "50b8702c46fe65f15bd4cf5aff53868943f6a987ee4665771fb21aa0d031f7b9",
+    "Code\\src\\physics\\toi.py": "c47b8b9bedf92a66f75e32009a52e7fe12b74c234ec89057905a9be0095c123a",
+    "Code\\src\\physics\\toi_shadow.py": "33b9676ce28112299e4753bd0b60278628762e82220ae0d9a53b1c31fd1f061f"
+  }
+}
