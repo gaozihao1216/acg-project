@@ -1,0 +1,10 @@
+{
+  "cases": 1,
+  "weighted_ratio": 1.2899913649900747,
+  "baseline_seconds": 0.39864945,
+  "candidate_seconds": 0.30903264999999996,
+  "scene_geomean": {
+    "E4": 1.2843076295023066
+  },
+  "equal_scene_geomean": 1.2843076295023066
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "round": 1,
+    "order": [
+      "V0",
+      "F",
+      "F+B3"
+    ],
+    "values": {
+      "V0": {
+        "ms": 58.986491666666666,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F": {
+        "ms": 40.86221666666667,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 16.924225,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 2,
+    "order": [
+      "F+B3",
+      "F",
+      "V0"
+    ],
+    "values": {
+      "F+B3": {
+        "ms": 17.263708333333334,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "F": {
+        "ms": 36.881616666666666,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "V0": {
+        "ms": 51.47275833333333,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 3,
+    "order": [
+      "F",
+      "F+B3",
+      "V0"
+    ],
+    "values": {
+      "F": {
+        "ms": 39.442575,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 15.747525000000001,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "V0": {
+        "ms": 49.93065000000001,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 4,
+    "order": [
+      "V0",
+      "F+B3",
+      "F"
+    ],
+    "values": {
+      "V0": {
+        "ms": 50.65135833333333,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 17.735558333333334,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "F": {
+        "ms": 37.49884166666667,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 5,
+    "order": [
+      "F+B3",
+      "V0",
+      "F"
+    ],
+    "values": {
+      "F+B3": {
+        "ms": 17.35976666666667,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "V0": {
+        "ms": 51.94275833333333,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F": {
+        "ms": 38.27185,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 6,
+    "order": [
+      "F",
+      "V0",
+      "F+B3"
+    ],
+    "values": {
+      "F": {
+        "ms": 40.243766666666666,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "V0": {
+        "ms": 56.19789166666666,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 17.071941666666667,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 7,
+    "order": [
+      "V0",
+      "F",
+      "F+B3"
+    ],
+    "values": {
+      "V0": {
+        "ms": 51.092983333333336,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F": {
+        "ms": 36.29980833333333,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 17.915783333333334,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 8,
+    "order": [
+      "F+B3",
+      "F",
+      "V0"
+    ],
+    "values": {
+      "F+B3": {
+        "ms": 17.747275,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "F": {
+        "ms": 37.38675833333333,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "V0": {
+        "ms": 49.611425,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 9,
+    "order": [
+      "F",
+      "F+B3",
+      "V0"
+    ],
+    "values": {
+      "F": {
+        "ms": 35.800783333333335,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 15.847700000000001,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "V0": {
+        "ms": 47.199466666666666,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  },
+  {
+    "round": 10,
+    "order": [
+      "V0",
+      "F+B3",
+      "F"
+    ],
+    "values": {
+      "V0": {
+        "ms": 46.766783333333336,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      },
+      "F+B3": {
+        "ms": 16.02675,
+        "state": "64efdfdb8cebae2f81ccb83beeea1cd10f9787923e205af380906378f0ab8110",
+        "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+      },
+      "F": {
+        "ms": 39.34444166666667,
+        "state": "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-8",
+    "core": 11
+  }
+]

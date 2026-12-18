@@ -1,0 +1,2 @@
+case,position_mm,angle_deg,velocity_m_s,omega_rad_s,unaffected_mm,peak_ref_mm,peak_sleep_mm,peak_delta_mm,final_ref_mm,final_sleep_mm,false_sleep_steps,sleeping_steps,active_fraction,wake_delay,sleeps,wakes,passed,digest
+E4-25,0.0,0.0,0.0,0.0,0.0,0.2435246739719843,0.2435246739719843,0.0,0.2435246739719843,0.2435246739719843,0,0,1.0,,0,0,True,da723a55c4435974c4519c5aa5b6be550423726e8afd0054ea907e324b048534

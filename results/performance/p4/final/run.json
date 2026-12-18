@@ -1,0 +1,1983 @@
+{
+  "configs": {
+    "V0": [],
+    "F": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "F+B3": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "A": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "AC": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2"
+    ],
+    "F+B1": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2",
+      "B1"
+    ],
+    "F+B2": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2",
+      "B2-local"
+    ],
+    "F+B1+B2": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2",
+      "B1",
+      "B2-local"
+    ],
+    "F-A1": [
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "F-A2": [
+      "A1",
+      "A3",
+      "C1",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "F-A3": [
+      "A1",
+      "A2",
+      "C1",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "F-C1": [
+      "A1",
+      "A2",
+      "A3",
+      "C2",
+      "D1",
+      "D2"
+    ],
+    "F-C2": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "D1",
+      "D2"
+    ],
+    "F-D1": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D2"
+    ],
+    "F-D2": [
+      "A1",
+      "A2",
+      "A3",
+      "C1",
+      "C2",
+      "D1"
+    ]
+  },
+  "cases": [
+    {
+      "name": "E1-10",
+      "scene": "E1",
+      "size": 10,
+      "start": 5,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E1-50",
+      "scene": "E1",
+      "size": 50,
+      "start": 5,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E1-100",
+      "scene": "E1",
+      "size": 100,
+      "start": 5,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E1-500",
+      "scene": "E1",
+      "size": 500,
+      "start": 5,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E1-1000",
+      "scene": "E1",
+      "size": 1000,
+      "start": 5,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E2-10",
+      "scene": "E2",
+      "size": 10,
+      "start": 130,
+      "steps": 30,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E2-50",
+      "scene": "E2",
+      "size": 50,
+      "start": 130,
+      "steps": 30,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E2-100",
+      "scene": "E2",
+      "size": 100,
+      "start": 130,
+      "steps": 30,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E2-500",
+      "scene": "E2",
+      "size": 500,
+      "start": 130,
+      "steps": 30,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E3-10",
+      "scene": "E3",
+      "size": 10,
+      "start": 60,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E3-50",
+      "scene": "E3",
+      "size": 50,
+      "start": 60,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E3-100",
+      "scene": "E3",
+      "size": 100,
+      "start": 60,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E3-500",
+      "scene": "E3",
+      "size": 500,
+      "start": 60,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-25",
+      "scene": "E4",
+      "size": 25,
+      "start": 0,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-50",
+      "scene": "E4",
+      "size": 50,
+      "start": 0,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-100",
+      "scene": "E4",
+      "size": 100,
+      "start": 0,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-200",
+      "scene": "E4",
+      "size": 200,
+      "start": 0,
+      "steps": 60,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E5-5",
+      "scene": "E5",
+      "size": 5,
+      "start": 0,
+      "steps": 96,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E5-20",
+      "scene": "E5",
+      "size": 20,
+      "start": 0,
+      "steps": 96,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E5-50",
+      "scene": "E5",
+      "size": 50,
+      "start": 0,
+      "steps": 96,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E5-100",
+      "scene": "E5",
+      "size": 100,
+      "start": 0,
+      "steps": 96,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E6-10",
+      "scene": "E6",
+      "size": 10,
+      "start": 0,
+      "steps": 288,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E6-30",
+      "scene": "E6",
+      "size": 30,
+      "start": 0,
+      "steps": 288,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E6-60",
+      "scene": "E6",
+      "size": 60,
+      "start": 0,
+      "steps": 288,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E6-100",
+      "scene": "E6",
+      "size": 100,
+      "start": 0,
+      "steps": 288,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-10",
+      "scene": "E7",
+      "size": 10,
+      "start": 60,
+      "steps": 120,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-50",
+      "scene": "E7",
+      "size": 50,
+      "start": 60,
+      "steps": 120,
+      "modes": [
+        "V0",
+        "F",
+        "A",
+        "AC",
+        "F-A1",
+        "F-A2",
+        "F-A3",
+        "F-C1",
+        "F-C2",
+        "F-D1",
+        "F-D2",
+        "F+B3"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-100",
+      "scene": "E7",
+      "size": 100,
+      "start": 60,
+      "steps": 120,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-500",
+      "scene": "E7",
+      "size": 500,
+      "start": 60,
+      "steps": 120,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": true,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E5-50-staggered",
+      "scene": "E5",
+      "size": 50,
+      "start": 0,
+      "steps": 96,
+      "modes": [
+        "V0",
+        "F",
+        "F+B1",
+        "F+B2",
+        "F+B1+B2"
+      ],
+      "original": false,
+      "staggered": true,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-25-mid",
+      "scene": "E4",
+      "size": 25,
+      "start": 120,
+      "steps": 12,
+      "modes": [
+        "V0",
+        "F",
+        "F+B1",
+        "F+B2",
+        "F+B1+B2"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E4-25-late",
+      "scene": "E4",
+      "size": 25,
+      "start": 300,
+      "steps": 12,
+      "modes": [
+        "V0",
+        "F"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-10-impulse",
+      "scene": "E7",
+      "size": 10,
+      "start": 0,
+      "steps": 960,
+      "modes": [
+        "V0",
+        "F",
+        "F+B3"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "impulse",
+      "event_step": 480
+    },
+    {
+      "name": "E7-10-support",
+      "scene": "E7",
+      "size": 10,
+      "start": 0,
+      "steps": 960,
+      "modes": [
+        "V0",
+        "F",
+        "F+B3"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "support",
+      "event_step": 480
+    },
+    {
+      "name": "E7-50-quiet",
+      "scene": "E7",
+      "size": 50,
+      "start": 460,
+      "steps": 20,
+      "modes": [
+        "V0",
+        "F",
+        "F+B3"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    {
+      "name": "E7-50-local-wake",
+      "scene": "E7",
+      "size": 50,
+      "start": 480,
+      "steps": 20,
+      "modes": [
+        "V0",
+        "F",
+        "F+B3"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "impulse",
+      "event_step": 480
+    },
+    {
+      "name": "E7-50-toi-wake",
+      "scene": "E7",
+      "size": 50,
+      "start": 480,
+      "steps": 12,
+      "modes": [
+        "V0",
+        "F",
+        "F+B3"
+      ],
+      "original": false,
+      "staggered": false,
+      "disturbance": "impact",
+      "event_step": 480
+    }
+  ],
+  "environment": {
+    "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+    "executable": "D:\\Program Files\\Python310\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "git_head": "c1e00273026ef20705ee7018da0ec1e6338577d1",
+    "git_status": "?? Code/scripts/bench_final.py"
+  },
+  "seed": 20261216,
+  "rounds": 10,
+  "cores": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "argv": [
+    "Code/scripts/bench_final.py",
+    "--out",
+    "results/performance/p4/final",
+    "--rounds",
+    "10",
+    "--cores",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+  ],
+  "sleep_settings": {
+    "linear": 0.005,
+    "angular": 0.01,
+    "specific_energy": 1.25e-05,
+    "delay": 0.2,
+    "singletons_only": false,
+    "max_drift": 2e-05,
+    "max_rotation": 8.726646259971648e-05,
+    "wake_all": false
+  },
+  "impulse": [
+    0.0,
+    0.0,
+    -0.5
+  ],
+  "sources": {
+    "Code\\scripts\\bench_final.py": "1665615314b0677185fcfdfc1eda0450bcf0b958c8e56550c022736af174ab54",
+    "Code\\src\\physics\\__init__.py": "f492826dd60a2d6550fd50c6101c59aa28935893f72932e9504e43039e674b55",
+    "Code\\src\\physics\\body.py": "8988fde4e8ddfde062c9bd0b1117953f5ddbd938295bd1dec69a1453c13cf4d2",
+    "Code\\src\\physics\\broadphase.py": "747c2201a035fc00f7c5be55ddefdf45c211d00232336e8c7e014125dabb639f",
+    "Code\\src\\physics\\capabilities.py": "bf1f69070890f32526e24ed2fd625cb2a68bca82f5a98a90013ac2baf9e1369f",
+    "Code\\src\\physics\\contact.py": "d7c2df3c425d17ab9e238b2a8c4d032d674dad2487605fa3587c9faecc141c78",
+    "Code\\src\\physics\\contact_cache.py": "b26ff7531a9ee88dc94e3f7b1f3e98d2ad4c220160801e2ff2b3cdce2ce38c3d",
+    "Code\\src\\physics\\convex_sat.py": "926ba6dcdf2e9af4cb365a37273bd28a1bcfda425770eda58621c380e3659a24",
+    "Code\\src\\physics\\gjk.py": "1e76ece65fbd7bcdf399dab594b5810ac66f9bf0ff645bdf6e792e29bbc17e11",
+    "Code\\src\\physics\\islands.py": "7a6c70eaf34d0c88001f6dbe4ebc1f7a12060e7be68347d6b719505bb35b3597",
+    "Code\\src\\physics\\narrowphase.py": "8d9457fed737f5219cf5ab5532d209bdffa757080c8e271a906d26e84186ae7f",
+    "Code\\src\\physics\\patch.py": "749017b240be03bf14afc84bf5a268c965edc829f3426007b962896740f0089e",
+    "Code\\src\\physics\\profiler.py": "8cf662669112e063b4c69c2fc8759e7914234c3ace84526e771bcd84f2ef7341",
+    "Code\\src\\physics\\sat.py": "81dd3bf32bfa4fe069bf13861a270f869e4651caa2c7cc96cb35b17e2ea5e8c1",
+    "Code\\src\\physics\\sleep.py": "b20813dcf879dea409c578e05789fe26c1223bff65d48676404fa542b07e6cc8",
+    "Code\\src\\physics\\solver.py": "c080f2566c41383073fd5af07073fee28de96aa9631e8046a783509a6e5519bd",
+    "Code\\src\\physics\\support.py": "e6ae110ac404d8340ca904bab9025220ff9b0ba3af54264b3e5dfccf41fc8951",
+    "Code\\src\\physics\\toi.py": "c47b8b9bedf92a66f75e32009a52e7fe12b74c234ec89057905a9be0095c123a",
+    "Code\\src\\physics\\toi_shadow.py": "33b9676ce28112299e4753bd0b60278628762e82220ae0d9a53b1c31fd1f061f",
+    "Code\\src\\physics\\validate.py": "8d7fdc9ee6add97f387de09c39fe57c60425e1dcffc565fb8550c656c4946dbd",
+    "Code\\src\\physics\\world.py": "8dbdb7f46ca2c142e3e23ba19da888b84ba6f2dcd8e4fef2e815ad13a2087b7c"
+  },
+  "inputs": {
+    "E6-10": {
+      "scene_sha256": "ca0a5572b486f597b8f26cf9aea6c5aecd6e4b93832826a9b1f46dea2901343c",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -5.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.2
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E6-60": {
+      "scene_sha256": "59bf5dbdb2dfd9c305053ea4361a860769000313440e04fea09f43bea7ea4189",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 60,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -5.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.2
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E6-100": {
+      "scene_sha256": "966c19a0a357b85ce8af306c373d84404080589e00606aaa1c2e88b1c5c289fe",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -5.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.2
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-500": {
+      "scene_sha256": "77ad8115d87102524fe7ad6ac6c2d4d67bc698456b7c85d7c0a319ef4561b992",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 500,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E2-100": {
+      "scene_sha256": "dcce59e05505c388ab35a934818d43610a2234a32ab726ba2311bc41fcf8afbb",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.0
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-100": {
+      "scene_sha256": "ecba61e535e48dd5a1c98492fa8b7a1f8db8bf5b7208eaf698a5fd29ce4116cc",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E6-30": {
+      "scene_sha256": "66392d4c542f02fd9842cafb89cf85f7948f06be1b3cc0a0d3fd9bf4b1ceb76c",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 30,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -5.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.2
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E2-50": {
+      "scene_sha256": "dbbda6e3646651dd93ed7c5090f354d7f9172dc1ddf17aa1cfa16f6791259e06",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.0
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-10-impulse": {
+      "scene_sha256": "08c70c0a3427ede14930fc67042f59fd72536462551b3f00592ff70506c2d893",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "impulse",
+      "event_step": 480
+    },
+    "E7-10-support": {
+      "scene_sha256": "08c70c0a3427ede14930fc67042f59fd72536462551b3f00592ff70506c2d893",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "support",
+      "event_step": 480
+    },
+    "E4-200": {
+      "scene_sha256": "dd8d1a1bea3b37d9eea7a85613609321a37f8922eb1d13d5fee2a74f5a3a5e3a",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 204,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-50": {
+      "scene_sha256": "7265141c8bea44dbcf94f89909acb2c590cc7a36f401dd03f67247e82a13bb9b",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E3-10": {
+      "scene_sha256": "2069156e20670796e1c5fb30367def5fe4be936a1e59f6afff27fd5e3e8fa0c9",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.8,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.6
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-50-toi-wake": {
+      "scene_sha256": "7265141c8bea44dbcf94f89909acb2c590cc7a36f401dd03f67247e82a13bb9b",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "impact",
+      "event_step": 480
+    },
+    "E7-50-quiet": {
+      "scene_sha256": "7265141c8bea44dbcf94f89909acb2c590cc7a36f401dd03f67247e82a13bb9b",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E4-100": {
+      "scene_sha256": "acdb32dc454bb8f44b4e93bad6f6fe3d15c0ebc9e2ad9b95e5d3f90c8c764f7e",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 104,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-50-local-wake": {
+      "scene_sha256": "7265141c8bea44dbcf94f89909acb2c590cc7a36f401dd03f67247e82a13bb9b",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "impulse",
+      "event_step": 480
+    },
+    "E1-500": {
+      "scene_sha256": "44cc8462433189a458fe90db73904c6403c27e2a71d96b310eb08b058e976dec",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 500,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 1,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": -50.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E2-10": {
+      "scene_sha256": "9235e68a52d0da32541bd732b81940b860fa053f3e79d6ea0528cef5d9e17807",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.0
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E4-50": {
+      "scene_sha256": "85a1ccad0c8ede96f37f365de1f14b352bae8d860b95061643aea61ae923cbf1",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 54,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E7-10": {
+      "scene_sha256": "08c70c0a3427ede14930fc67042f59fd72536462551b3f00592ff70506c2d893",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.8
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E5-100": {
+      "scene_sha256": "71d2a367b727dd3a1a9971c21db92e5d47a929f647f40c8bb609e39a68a39d26",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.0,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -10.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.4
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E4-25": {
+      "scene_sha256": "24085e939b890f7178bf05341d367f808fdfc0ed74e3bb04d67ca02b752c4261",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 29,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E5-50": {
+      "scene_sha256": "71b5bf0dcbe7f27a0ba6d2b6b9d8fe3dad5056e01a9d711d42ee88e94487e8bb",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.0,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -10.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.4
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E5-50-staggered": {
+      "scene_sha256": "c6d3fff1eec77363075ba9feba993bc1539da09cbc41cb2ab6602b6e0f410e81",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.0,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -10.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.4
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E1-100": {
+      "scene_sha256": "1d2024d7584bdfb17efd172414ebe5b788aa86a9976472e0e63c45ecd870b266",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 1,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": -50.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E5-20": {
+      "scene_sha256": "96c5670464c1ad47ce6fa889d3035c6c3f43f4e1856bc640c159e356f22852d5",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 20,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.0,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -10.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.4
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E1-50": {
+      "scene_sha256": "fc2d6c201e610ab57c4c935448de62925be5698a9cf929eca4ca6751681b91b8",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 1,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": -50.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E5-5": {
+      "scene_sha256": "fd0e8219e82031aba9a7a63bd3c4b860f95cd2201cf522785ce68a8201d84021",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 5,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.0,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ground_z": -10.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.4
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E1-10": {
+      "scene_sha256": "2a44fec610faffabd04db81aca22695903c3ba9191cb0c1074ca07478163e213",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 10,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 1,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": -50.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E1-1000": {
+      "scene_sha256": "78cac44cdfcb85c9a345b5857561a125b1f693751b768a45f087e4b6465b6d3f",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 1000,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 1,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": -50.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E3-100": {
+      "scene_sha256": "afcc959d8dd95d7ffe1692ec61385be1fd8ff9a87c772e762bccae48e5dc1205",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 100,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.8,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.6
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E2-500": {
+      "scene_sha256": "1bf9bc5c23ae11039a044cef21db68fd178c2ae7962bc97de86bca55b1f0840b",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 500,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.6,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.0
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E3-50": {
+      "scene_sha256": "2b4ff98e6b75ca077020a172baabe63d3f1c363f6e0f293c65df04680ca8be2d",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 50,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.8,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.6
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E4-25-mid": {
+      "scene_sha256": "24085e939b890f7178bf05341d367f808fdfc0ed74e3bb04d67ca02b752c4261",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 29,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E4-25-late": {
+      "scene_sha256": "24085e939b890f7178bf05341d367f808fdfc0ed74e3bb04d67ca02b752c4261",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 29,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.72,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": true,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 1.5
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    },
+    "E3-500": {
+      "scene_sha256": "6ec49e657e7320de45694de5f16b21c52d87f38323440bda3023d969169eb6c9",
+      "physics_dt": 0.004166666666666667,
+      "bodies": 500,
+      "simulation": {
+        "enabled": true,
+        "physics_dt": 0.004166666666666667,
+        "substeps": 3,
+        "iterations": 8,
+        "baumgarte": 0.25,
+        "slop": 0.002,
+        "restitution_threshold": 0.6,
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "ground_z": 0.0,
+        "ground_friction": 0.8,
+        "ground_restitution": 0.05,
+        "linear_damping": 0.05,
+        "angular_damping": 1.0,
+        "use_toi_splitting": false,
+        "warm_start": true,
+        "broadphase": "spatial_hash",
+        "render_fps": 24,
+        "duration": 0.6
+      },
+      "disturbance": "idle",
+      "event_step": 480
+    }
+  }
+}

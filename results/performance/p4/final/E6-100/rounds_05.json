@@ -1,0 +1,44 @@
+[
+  {
+    "round": 5,
+    "order": [
+      "V0",
+      "F"
+    ],
+    "values": {
+      "V0": {
+        "ms": 57.24408020833333,
+        "state": "3a9182f9915e42ff506cc01bc21aefefb17c1ea02ff1b126aa926151fc07d518",
+        "digest": null
+      },
+      "F": {
+        "ms": 36.31094513888889,
+        "state": "3a9182f9915e42ff506cc01bc21aefefb17c1ea02ff1b126aa926151fc07d518",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-4",
+    "core": 7
+  },
+  {
+    "round": 6,
+    "order": [
+      "F",
+      "V0"
+    ],
+    "values": {
+      "F": {
+        "ms": 35.78936006944444,
+        "state": "3a9182f9915e42ff506cc01bc21aefefb17c1ea02ff1b126aa926151fc07d518",
+        "digest": null
+      },
+      "V0": {
+        "ms": 57.18521770833334,
+        "state": "3a9182f9915e42ff506cc01bc21aefefb17c1ea02ff1b126aa926151fc07d518",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-4",
+    "core": 7
+  }
+]

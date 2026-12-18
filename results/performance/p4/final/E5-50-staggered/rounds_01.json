@@ -1,0 +1,392 @@
+[
+  {
+    "round": 1,
+    "order": [
+      "V0",
+      "F",
+      "F+B1",
+      "F+B2",
+      "F+B1+B2"
+    ],
+    "values": {
+      "V0": {
+        "ms": 6.009026041666666,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.2961781250000004,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.84508125,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.34330625,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.5851885416666662,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 2,
+    "order": [
+      "F+B1+B2",
+      "F+B2",
+      "F+B1",
+      "F",
+      "V0"
+    ],
+    "values": {
+      "F+B1+B2": {
+        "ms": 3.951228125,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.2550989583333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.7508458333333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.3114854166666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 6.0017885416666665,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 3,
+    "order": [
+      "F",
+      "F+B1",
+      "F+B2",
+      "F+B1+B2",
+      "V0"
+    ],
+    "values": {
+      "F": {
+        "ms": 3.3656520833333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.8502677083333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 2.9105791666666665,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.7054447916666664,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 5.641927083333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 4,
+    "order": [
+      "V0",
+      "F+B1+B2",
+      "F+B2",
+      "F+B1",
+      "F"
+    ],
+    "values": {
+      "V0": {
+        "ms": 6.036030208333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.3015833333333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.2667895833333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.53890625,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.241428125,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 5,
+    "order": [
+      "F+B1",
+      "F+B2",
+      "F+B1+B2",
+      "V0",
+      "F"
+    ],
+    "values": {
+      "F+B1": {
+        "ms": 2.810227083333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.408809375,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.6277458333333334,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 6.133696874999999,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.0783822916666668,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 6,
+    "order": [
+      "F",
+      "V0",
+      "F+B1+B2",
+      "F+B2",
+      "F+B1"
+    ],
+    "values": {
+      "F": {
+        "ms": 3.088020833333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 6.140160416666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.7220010416666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.4712093750000004,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.651478125,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 7,
+    "order": [
+      "F+B2",
+      "F+B1+B2",
+      "V0",
+      "F",
+      "F+B1"
+    ],
+    "values": {
+      "F+B2": {
+        "ms": 3.2088489583333337,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.8392520833333332,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 6.108516666666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.409169791666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.684746875,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 8,
+    "order": [
+      "F+B1",
+      "F",
+      "V0",
+      "F+B1+B2",
+      "F+B2"
+    ],
+    "values": {
+      "F+B1": {
+        "ms": 3.6250854166666664,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.3259895833333335,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 5.950280208333333,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.7795072916666665,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.3917187500000003,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 9,
+    "order": [
+      "F+B1+B2",
+      "V0",
+      "F",
+      "F+B1",
+      "F+B2"
+    ],
+    "values": {
+      "F+B1+B2": {
+        "ms": 3.4810593749999996,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 6.385679166666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 2.95570625,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.7472572916666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B2": {
+        "ms": 3.27904375,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  },
+  {
+    "round": 10,
+    "order": [
+      "F+B2",
+      "F+B1",
+      "F",
+      "V0",
+      "F+B1+B2"
+    ],
+    "values": {
+      "F+B2": {
+        "ms": 3.105326041666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1": {
+        "ms": 3.540982291666667,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F": {
+        "ms": 3.2802947916666665,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "V0": {
+        "ms": 5.6874875,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      },
+      "F+B1+B2": {
+        "ms": 3.5282083333333336,
+        "state": "2ce4d61dcaf8a1e226f9bd6add1ffa4f92b64cc67e0c8696e930cb141a0638f0",
+        "digest": null
+      }
+    },
+    "worker": "SpawnProcess-2",
+    "core": 8
+  }
+]

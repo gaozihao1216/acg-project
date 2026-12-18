@@ -1,0 +1,106 @@
+{
+  "equivalent": {
+    "V0": {
+      "states": [
+        "d565d13071b7ed96d477406a4fe1f3810d354c707d798078af8e474d6b2640b9",
+        "9933e771226ee5ade2e3987dabbde5d903633800307cf4adebf3035898949897",
+        "975fc34a3d5ce312750adb580e9cb1aebd4b8a9d5fbc55faa5a2903a28ba04f5",
+        "346ed64ef7a4cd7496bd60937adb51128f588e202e0604c7fce74ff53f93efcd",
+        "dc410478603503c346cf89562bbf27bc1ceb1875765b589d6505049c3f687131",
+        "ce7e24ba00537dbe3cf1200c2630497eaf6d0081c074799f362a9a7316c8e2d9",
+        "5c189b5da89c31fb935122e8ebb6436cd97450eb76e62687bf9a113ed85db1e0",
+        "e30edb5d4c8333d8a8e33d0e1650127c738320953f2dcfff35efe90045f74b40",
+        "d2ec218bcb7c83abf250d1427dd718afb3ec60281d58bbc52fc89df8b9233e91",
+        "73df92a3465078a50e811b84fbbe003bfad7edc645cc50f18e8a61eb38aabf85",
+        "7ffb39383ae7d33dac519de89b4e631610fc64d881964084741e58a399a2c1f0",
+        "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba"
+      ],
+      "events_sha256": "718a13f7cc11cba242f285d0f2e3d0574de1580be707c085fabb7c18e6f996dd",
+      "events": 6
+    },
+    "F": {
+      "states": [
+        "d565d13071b7ed96d477406a4fe1f3810d354c707d798078af8e474d6b2640b9",
+        "9933e771226ee5ade2e3987dabbde5d903633800307cf4adebf3035898949897",
+        "975fc34a3d5ce312750adb580e9cb1aebd4b8a9d5fbc55faa5a2903a28ba04f5",
+        "346ed64ef7a4cd7496bd60937adb51128f588e202e0604c7fce74ff53f93efcd",
+        "dc410478603503c346cf89562bbf27bc1ceb1875765b589d6505049c3f687131",
+        "ce7e24ba00537dbe3cf1200c2630497eaf6d0081c074799f362a9a7316c8e2d9",
+        "5c189b5da89c31fb935122e8ebb6436cd97450eb76e62687bf9a113ed85db1e0",
+        "e30edb5d4c8333d8a8e33d0e1650127c738320953f2dcfff35efe90045f74b40",
+        "d2ec218bcb7c83abf250d1427dd718afb3ec60281d58bbc52fc89df8b9233e91",
+        "73df92a3465078a50e811b84fbbe003bfad7edc645cc50f18e8a61eb38aabf85",
+        "7ffb39383ae7d33dac519de89b4e631610fc64d881964084741e58a399a2c1f0",
+        "bc274fbcbc24e967f64e0cb6170250c48588f417c8cc52fa556591362c4034ba"
+      ],
+      "events_sha256": "718a13f7cc11cba242f285d0f2e3d0574de1580be707c085fabb7c18e6f996dd",
+      "events": 6
+    }
+  },
+  "sleep": {
+    "case": "E7-50-toi-wake",
+    "position_mm": 0.0035999290747268375,
+    "angle_deg": 0.0,
+    "velocity_m_s": 0.0001364361200645002,
+    "omega_rad_s": 0.0,
+    "unaffected_mm": 0.0,
+    "peak_ref_mm": 2.0000000000002793,
+    "peak_sleep_mm": 2.0000000000002793,
+    "peak_delta_mm": 0.0,
+    "final_ref_mm": 2.0000000000002793,
+    "final_sleep_mm": 2.0000000000002793,
+    "false_sleep_steps": 0,
+    "sleeping_steps": 12,
+    "active_fraction": 0.09999999999999998,
+    "wake_delay": 0,
+    "sleeps": 0,
+    "wakes": 1,
+    "passed": true,
+    "digest": "0ad07631ccad0f6f01156c2b2a3a03fc7bb97f744da638edf3940676c4ad670c"
+  },
+  "step_ms": {
+    "V0": [
+      26.4695,
+      27.5249,
+      41.9635,
+      26.0683,
+      38.6316,
+      28.5784,
+      37.4088,
+      30.8777,
+      28.6618,
+      26.9264,
+      27.8055,
+      26.6458
+    ],
+    "F": [
+      21.7982,
+      23.0739,
+      34.1273,
+      19.9909,
+      31.0082,
+      20.3783,
+      29.4259,
+      22.7799,
+      20.1383,
+      20.1173,
+      19.9428,
+      22.0394
+    ],
+    "F+B3": [
+      9.2595,
+      10.7062,
+      15.8383,
+      8.5335,
+      14.2296,
+      9.9266,
+      13.8877,
+      9.1168,
+      9.4716,
+      9.0713,
+      9.6914,
+      9.9154
+    ]
+  },
+  "breakdown_ms": {}
+}
