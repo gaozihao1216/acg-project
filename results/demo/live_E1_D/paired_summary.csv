@@ -1,0 +1,2 @@
+﻿experiment,size,optimization,rounds,v0_median_ms,candidate_median_ms,median_ratio,ci95_low,ci95_high,v0_step_p95_ms,candidate_step_p95_ms,v0_slowest_step,candidate_slowest_step,scene_sha256,final_state_sha256,stepwise_checked,stepwise_divergence
+E1,10,"D1,D2",4,0.17080333394308883,0.07062250030382225,2.293683155947843,1.6989692398402851,3.033620517081232,0.21080997539684176,0.09011498186737296,53,18,2a44fec610faffabd04db81aca22695903c3ba9191cb0c1074ca07478163e213,08ae90ea0d7d01f2bd3385a93fccfa0b20e476b804a3f18b96e7027ca9e6b870,60,
